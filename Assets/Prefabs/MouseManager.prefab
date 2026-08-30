@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1643693038914950743
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7009203106864822963}
+  - component: {fileID: 3857557632390420658}
+  m_Layer: 0
+  m_Name: MouseManager
+  m_TagString: MouseManager
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &7009203106864822963
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1643693038914950743}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 4.65, y: 6.42, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3857557632390420658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1643693038914950743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 070989247cc4e6748b3f33337bb3488d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  minX: 2.25
+  maxX: 7.25
+  weapons:
+  - {fileID: 2985603598368906665, guid: 49a89ac482fd7404e9c2f8d59bd74e4e, type: 3}
+  - {fileID: 2985603598368906665, guid: 49a89ac482fd7404e9c2f8d59bd74e4e, type: 3}
+  - {fileID: 2985603598368906665, guid: 49a89ac482fd7404e9c2f8d59bd74e4e, type: 3}
+  audioClip: {fileID: 8300000, guid: ba39bf8baf6d13046889b2d64822381a, type: 3}
+  audioManager: {fileID: 0}
+  currentEnemy: {fileID: 0}
+  merges: 0
+  damage: 0
+  isCrit: 0

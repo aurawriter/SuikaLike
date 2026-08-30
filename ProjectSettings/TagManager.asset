@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 2
+  tags:
+  - Box
+  - Spell
+  - OverchargeLine
+  - AudioManager
+  - Enemy
+  - MouseManager
+  - mapRoom
+  - Grid
+  - Hand
+  - map
+  - HealthBar
+  - PlayerHealthBar
+  - GoldCounter
+  - MapManager
+  - LoseScreen
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - MapRoom
+  - Water
+  - UI
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Sky
+    uniqueID: 1295647933
+    locked: 0
+  - name: Clouds
+    uniqueID: 4259609131
+    locked: 0
+  - name: Background
+    uniqueID: 2038282787
+    locked: 0
+  - name: Foreground
+    uniqueID: 3819765931
+    locked: 0
+  - name: Path
+    uniqueID: 3238965519
+    locked: 0
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Box
+    uniqueID: 2419904323
+    locked: 0
+  - name: Spells
+    uniqueID: 1686700945
+    locked: 0
