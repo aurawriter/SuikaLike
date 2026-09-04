@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16979d6cfa1eed340bff5d3e3553fcf7, type: 3}
+  m_Name: Arcanist
+  m_EditorClassIdentifier: 
+  deckName: Arcanist
+  cards:
+  - {fileID: 11400000, guid: 0cf4521a5e35aba488663e5510362368, type: 2}
+  - {fileID: 11400000, guid: 0cf4521a5e35aba488663e5510362368, type: 2}
+  - {fileID: 11400000, guid: 0cf4521a5e35aba488663e5510362368, type: 2}
+  - {fileID: 11400000, guid: df53a296fb0b24c4f92a3641598a2e68, type: 2}
+  - {fileID: 11400000, guid: df53a296fb0b24c4f92a3641598a2e68, type: 2}
+  - {fileID: 11400000, guid: df53a296fb0b24c4f92a3641598a2e68, type: 2}
+  - {fileID: 11400000, guid: 513192d4cac626c4785201e8516fa88d, type: 2}
+  - {fileID: 11400000, guid: 513192d4cac626c4785201e8516fa88d, type: 2}
+  - {fileID: 11400000, guid: 513192d4cac626c4785201e8516fa88d, type: 2}
+  deckDescription: 'Basic Mage! '

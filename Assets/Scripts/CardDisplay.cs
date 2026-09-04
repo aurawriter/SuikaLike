@@ -11,10 +11,19 @@ public class CardDisplay : MonoBehaviour
     public TMP_Text nameText;
     public TMP_Text damageText;
     public TMP_Text critDamageText;
+    public TMP_Text healingText;
+    public TMP_Text critHealingText;
     public TMP_Text levelText;
+    public TMP_Text cardEffect;
     public Image[] typeImages;
     public Image damageImage;
     public Image critDamageImage;
+    public Image healingImage;
+    public Image critHealingImage;
+    public TMP_Text armorText;
+    public TMP_Text critArmorText;
+    public Image armorImage;
+    public Image critArmorImage;
 
     private Color[] typeColors =
     {
@@ -33,12 +42,6 @@ public class CardDisplay : MonoBehaviour
     {
         //Update card image and damage images based on first card type
         cardImage.color = typeColors[(int)cardData.cardType[0]];
-        damageImage.color = typeColors[(int)cardData.cardType[0]];
-        critDamageImage.color = typeColors[(int)cardData.cardType[0]];
-        nameText.text = cardData.cardName;
-        levelText.text = cardData.level.ToString();
-        damageText.text = cardData.normalDamage.ToString();
-        critDamageText.text = cardData.criticalDamage.ToString();
         //update type images
         for (int i = 0; i < typeImages.Length; i++)
         {
@@ -53,5 +56,83 @@ public class CardDisplay : MonoBehaviour
                 typeImages[i].gameObject.SetActive(false);
             }
         }
+        //Update the level text
+        nameText.text = cardData.cardName;
+        levelText.text = cardData.level.ToString();
+        cardEffect.text = cardData.effect;
+        //update the card based on what it does now:
+        if (cardData is DamageCard damageCard)
+        {
+            if(cardData is ArmorDamageCard armorDamageCard)
+            {
+                UpdateArmorDamageCardDisplay(armorDamageCard);
+            }
+            else  UpdateDamageCardDisplay(damageCard);
+        }
+        if (cardData is HealingCard healingCard)
+        {
+            UpdateHealingCardDisplay(healingCard);
+        }
+        if (cardData is ArmorCard armorCard)
+        {
+            UpdateArmorCardDisplay(armorCard); 
+        }
+    }
+    public void UpdateDamageCardDisplay(DamageCard damageCard)
+    {
+
+        damageImage.gameObject.SetActive(true);
+        critDamageImage.gameObject.SetActive(true);
+        damageText.gameObject.SetActive(true);
+        critDamageText.gameObject.SetActive(true);
+
+        damageImage.color = typeColors[(int)cardData.cardType[0]];
+        critDamageImage.color = typeColors[(int)cardData.cardType[0]];
+        damageText.text = damageCard.normalDamage.ToString();
+        critDamageText.text = damageCard.criticalDamage.ToString();
+    }
+
+    public void UpdateArmorDamageCardDisplay(DamageCard damageCard)
+    {
+
+        damageImage.gameObject.SetActive(true);
+        critDamageImage.gameObject.SetActive(true);
+        damageText.gameObject.SetActive(true);
+        critDamageText.gameObject.SetActive(true);
+
+        damageImage.color = typeColors[(int)cardData.cardType[0]];
+        critDamageImage.color = typeColors[(int)cardData.cardType[0]];
+        PlayerManager playerManager = FindObjectOfType<PlayerManager>();
+        damageText.text = playerManager.currentArmor.ToString();
+        int criticalDamage = (int)(playerManager.currentArmor * 1.5);
+        critDamageText.text = criticalDamage.ToString();
+    }
+
+    public void UpdateHealingCardDisplay(HealingCard healingCard)
+    {
+
+        healingImage.gameObject.SetActive(true);
+        critHealingImage.gameObject.SetActive(true);
+        healingText.gameObject.SetActive(true);
+        critHealingText.gameObject.SetActive(true);
+
+
+        healingImage.color = typeColors[(int)cardData.cardType[0]];
+        critHealingImage.color = typeColors[(int)cardData.cardType[0]];
+        healingText.text = healingCard.normalHealing.ToString();
+        critHealingText.text = healingCard.criticalHealing.ToString();
+    }
+
+    public void UpdateArmorCardDisplay(ArmorCard armorCard)
+    {
+        armorImage.gameObject.SetActive(true);
+        armorText.gameObject.SetActive(true);
+        critArmorText.gameObject.SetActive(true);
+        critArmorImage.gameObject.SetActive(true);
+
+        armorImage.color = typeColors[(int)cardData.cardType[0]];
+        critArmorImage.color = typeColors[(int)cardData.cardType[0]];
+        armorText.text = armorCard.normalArmor.ToString();
+        critArmorText.text = armorCard.criticalArmor.ToString();
     }
 }

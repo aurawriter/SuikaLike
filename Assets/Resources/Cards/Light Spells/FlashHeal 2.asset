@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f6f4e51e8a13124c91838067a5cf2a1, type: 3}
+  m_Name: FlashHeal 2
+  m_EditorClassIdentifier: 
+  spellPrefab: {fileID: 2985603598368906665, guid: 72379b5557fd5f34b86368717ec010e8, type: 3}
+  cardName: Flash Heal
+  cardType: 08000000
+  level: 3
+  effect: Restores health.
+  normalHealing: 2
+  criticalHealing: 5

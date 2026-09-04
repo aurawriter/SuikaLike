@@ -19,6 +19,7 @@ TagManager:
   - GoldCounter
   - MapManager
   - LoseScreen
+  - PlayerArmorBar
   layers:
   - Default
   - TransparentFX

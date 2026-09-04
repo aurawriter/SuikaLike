@@ -156,7 +156,7 @@ public class CardMovement : MonoBehaviour, IDragHandler, IPointerDownHandler, IP
                 GridCell cell = hit.collider.GetComponent<GridCell>();
                 Vector2 targetPos = cell.gridIndex;
                 Debug.Log($"Target Pos is" + targetPos);
-                if (gridManager.AddObjectToGrid(GetComponent<CardDisplay>().cardData.spellPrefab, targetPos))
+                if (gridManager.AddObjectToGrid(GetComponent<CardDisplay>().cardData.spellPrefab, targetPos,GetComponent<CardDisplay>().cardData))
                 {
                     DrawPileManager drawPileManager = FindAnyObjectByType<DrawPileManager>();
                     HandManager handManager = FindAnyObjectByType<HandManager>();
@@ -164,6 +164,10 @@ public class CardMovement : MonoBehaviour, IDragHandler, IPointerDownHandler, IP
                     BattleManager battleManager = FindObjectOfType<BattleManager>();
                     discardManager.AddToDiscard(GetComponent<CardDisplay>().cardData);
                     handManager.cardsInHand.Remove(gameObject);
+                    foreach (GameObject card in handManager.cardsInHand)
+                    {
+                        card.GetComponent<CardDisplay>().UpdateCardDisplay();
+                    }
                     handManager.UpdateHandVisuals();
                     //Draw a new card when old card is drawn, and lock the hand so no cards can be played until the cooldown is over
                     drawPileManager.DrawCard(handManager);

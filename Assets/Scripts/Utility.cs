@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-
+using System.Linq; 
 namespace MergeMage
 {
     public static class Utility
@@ -13,6 +13,19 @@ namespace MergeMage
                 int j = random.Next(i + 1);
                 (list[j], list[i]) = (list[i], list[j]);
             }
+        }
+
+        public static bool checkTypes<T>(List<T> list1, List<T> list2)
+        {
+            if (list1 == null || list2 == null)
+            {
+                return list1 == list2;
+            }
+            if (list1.Count != list2.Count)
+                return false;
+            list1.Sort();
+            list2.Sort();
+            return list1.SequenceEqual(list2);
         }
     }
 }

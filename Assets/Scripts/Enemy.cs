@@ -6,6 +6,8 @@ using TMPro;
 using UnityEngine.SceneManagement;
 public class Enemy : MonoBehaviour
 {
+    public SpriteRenderer enemySprite;
+
     [Header("Health")]
     public HealthBar healthBar;
     public int enemyHealth;
@@ -20,8 +22,12 @@ public class Enemy : MonoBehaviour
     public PlayerManager player;
     public GameObject winScreen;
 
+    public GameObject attack;
+    public GameObject enemydamage;
     public TextMeshPro attackCounter;
+    public TextMeshPro damageCounter;
 
+    [Header("Rewards")]
     public int minGoldReward;
     public int maxGoldReward;
     public int goldReward;
@@ -42,6 +48,7 @@ public class Enemy : MonoBehaviour
     void Update()
     {
         attackCounter.text = (attackTurn - turnsTaken).ToString();
+        damageCounter.text = startingDamage.ToString();
     }
 
     public void TakeDamage(int damage,bool crit)
@@ -54,7 +61,10 @@ public class Enemy : MonoBehaviour
         healthBar.SetHealth(currentHealth);
         if(currentHealth <= 0)
         {
-            
+            enemySprite.enabled = false;
+            attack.SetActive(false);
+            healthBar.gameObject.SetActive(false);
+            enemydamage.SetActive(false);
             winScreen.SetActive(true);
             FindObjectOfType<HandManager>().locked = true;
         }

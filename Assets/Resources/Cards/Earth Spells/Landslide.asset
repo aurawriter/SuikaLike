@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f3ef34abd1cd974ebd945b57bde4a12, type: 3}
+  m_Name: Landslide
+  m_EditorClassIdentifier: 
+  spellPrefab: {fileID: 2985603598368906665, guid: d039d2811a2c9884f8b165bda5c178f4, type: 3}
+  cardName: Landslide
+  cardType: 05000000
+  level: 1
+  effect: Deals damage based on armor.
+  normalDamage: 0
+  criticalDamage: 0
