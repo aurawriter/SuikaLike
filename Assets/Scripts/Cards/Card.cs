@@ -6,15 +6,15 @@ namespace MergeMage
 {
     public enum CardType
     {
-        Arcane,
-        Fire,
-        Frost,
-        Shock,
-        Shadow,
-        Earth,
-        Water,
-        Wind,
-        Light
+        Arcane, // Basic Spells
+        Fire, // Weaken, more dmg done
+        Frost, // Slow(give turns)
+        Shock, // Dmg Reduction
+        Shadow, // Double edge Sword
+        Earth, // Armor 
+        Water, // Shuffle Enemies
+        Wind, // Shuffle orbs?
+        Light // Healing
     }
     [CreateAssetMenu(fileName = "New Card", menuName = "Card")]
    
