@@ -17,7 +17,7 @@ public class ArmorDamageWeapon : DamageWeapon
         int newLevel = level + 1;
         GameObject mergedObject = Instantiate(gameObject, transform.position, transform.rotation);
         mergedObject.GetComponent<MergeWeapon>().level = newLevel;
-        mergedObject.gameObject.transform.localScale = new Vector3(.5f * newLevel, .5f * newLevel, .5f * newLevel);
+        mergedObject.gameObject.transform.localScale = new Vector3(newLevel, newLevel, newLevel);
         mergedObject.GetComponent<MergeWeapon>().created = true;
         Destroy(otherObject.gameObject);
         Destroy(gameObject);

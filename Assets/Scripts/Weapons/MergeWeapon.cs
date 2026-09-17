@@ -26,7 +26,7 @@ public class MergeWeapon : MonoBehaviour
 
     private void Awake()
     {
-        gameObject.transform.localScale = new Vector3(.5f * level, .5f * level, .5f * level);
+        gameObject.transform.localScale = new Vector3(level,level,level);
         audioSource = GameObject.FindWithTag("AudioManager").GetComponent<AudioSource>();
         enemy = FindAnyObjectByType<Enemy>();
         player = FindAnyObjectByType<Player>();
@@ -82,7 +82,7 @@ public class MergeWeapon : MonoBehaviour
         int newLevel = level + 1;
         GameObject mergedObject = Instantiate(gameObject, transform.position, transform.rotation);
         mergedObject.GetComponent<MergeWeapon>().level = newLevel;
-        mergedObject.gameObject.transform.localScale = new Vector3(.5f * newLevel, .5f * newLevel, .5f * newLevel);
+        mergedObject.gameObject.transform.localScale = new Vector3(newLevel,newLevel,newLevel);
         mergedObject.GetComponent<MergeWeapon>().created = true;
         Destroy(otherObject.gameObject);
         Destroy(gameObject);
