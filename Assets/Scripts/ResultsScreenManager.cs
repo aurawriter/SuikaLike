@@ -7,6 +7,7 @@ public class ResultsScreenManager : MonoBehaviour
 {
     public int goldReward;
     public GameObject goldRewardButton;
+    public GameObject spellsScreen;
 
     public void GoldRewardButton()
     {
@@ -24,5 +25,9 @@ public class ResultsScreenManager : MonoBehaviour
     {
         SceneManager.LoadScene(0);
         Destroy(FindObjectOfType<GameManager>().gameObject);
+    }
+    public void SpellsButton()
+    {
+        spellsScreen.SetActive(true);
     }
 }
