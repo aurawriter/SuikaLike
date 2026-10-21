@@ -1463,6 +1463,7 @@ RectTransform:
   - {fileID: 988579874}
   - {fileID: 1302754484}
   - {fileID: 348708366}
+  - {fileID: 2011544419}
   m_Father: {fileID: 1787003368}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -1484,6 +1485,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   goldReward: 0
   goldRewardButton: {fileID: 1302754483}
+  spellRewardButton: {fileID: 348708365}
   spellsScreen: {fileID: 2011544418}
 --- !u!4 &512217874 stripped
 Transform:
@@ -1776,6 +1778,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   goldReward: 0
   goldRewardButton: {fileID: 0}
+  spellRewardButton: {fileID: 0}
   spellsScreen: {fileID: 0}
 --- !u!1 &573314944
 GameObject:
@@ -3100,6 +3103,68 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1118671313}
   m_CullTransparentMesh: 1
+--- !u!1 &1201041209
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1201041210}
+  - component: {fileID: 1201041211}
+  m_Layer: 5
+  m_Name: RewardContainer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1201041210
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1201041209}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2011544419}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -0.5737, y: -53.8867}
+  m_SizeDelta: {x: 484.3311, y: 306.4375}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1201041211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1201041209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 4
+  m_Spacing: 10
+  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 1
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
 --- !u!1 &1206289314
 GameObject:
   m_ObjectHideFlags: 0
@@ -3620,7 +3685,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemySprite: {fileID: 1320383841}
   healthBar: {fileID: 1320383839}
-  enemyHealth: 20
+  enemyHealth: 1
   currentHealth: 0
   floatingTextPrefab: {fileID: 832821663058982326, guid: d22deb191b5590242b1761fbb27d6d79, type: 3}
   attackTurn: 3
@@ -4022,7 +4087,6 @@ RectTransform:
   - {fileID: 502723623}
   - {fileID: 565522938}
   - {fileID: 1352489024}
-  - {fileID: 2011544419}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -4406,7 +4470,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2011544419}
-  - component: {fileID: 2011544420}
+  - component: {fileID: 2011544421}
   m_Layer: 5
   m_Name: Rewards
   m_TagString: Untagged
@@ -4423,21 +4487,22 @@ RectTransform:
   m_GameObject: {fileID: 2011544418}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 892811860}
   - {fileID: 762050344}
   - {fileID: 1118671314}
   - {fileID: 573314945}
-  m_Father: {fileID: 1787003368}
+  - {fileID: 1201041210}
+  m_Father: {fileID: 502723623}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2011544420
+--- !u!114 &2011544421
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4446,12 +4511,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 2011544418}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c9b4f926ee70bf644b052d5af1bf978d, type: 3}
+  m_Script: {fileID: 11500000, guid: c4a856d56e8cfad4cbdfb910409a7b82, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  goldReward: 0
-  goldRewardButton: {fileID: 0}
-  spellsScreen: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::RewardManager
+  CopyRewardPool: []
+  RelevantRewardPool: []
+  IrrelevantRewardPool: []
+  rewardChoicePrefab: {fileID: 3711147820323040733, guid: 23dd03b3703e6324b9aa4a9229424bc4, type: 3}
+  rewardContainer: {fileID: 1201041210}
+  offeredRewards: []
+  rewardCount: 3
+  deckManager: {fileID: 0}
+  gameManager: {fileID: 0}
 --- !u!1 &2028236026
 GameObject:
   m_ObjectHideFlags: 0

@@ -24,3 +24,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 783659d6907026340a515150df3f6564, type: 2}
   deckDescription: Has basic spells of each kind. Great for demonstrating card effects
     in game dev videos
+  starterTypes: 000000000100000002000000030000000400000005000000060000000700000008000000

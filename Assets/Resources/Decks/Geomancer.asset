@@ -26,3 +26,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 887454d21c2959c45948506bf1a72087, type: 2}
   - {fileID: 11400000, guid: 887454d21c2959c45948506bf1a72087, type: 2}
   deckDescription: Build up gravel armor before blasting the enemy with pebbles!
+  starterTypes: 05000000

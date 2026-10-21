@@ -24,3 +24,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 513192d4cac626c4785201e8516fa88d, type: 2}
   - {fileID: 11400000, guid: 513192d4cac626c4785201e8516fa88d, type: 2}
   deckDescription: 'Basic Mage! '
+  starterTypes: 00000000

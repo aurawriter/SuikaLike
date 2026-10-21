@@ -24,3 +24,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a35d65221868a9d43a3eae90362c4256, type: 2}
   - {fileID: 11400000, guid: a35d65221868a9d43a3eae90362c4256, type: 2}
   deckDescription: Fire Mage! Good for crits!
+  starterTypes: 01000000

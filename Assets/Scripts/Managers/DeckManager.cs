@@ -5,7 +5,8 @@ using MergeMage;
 public class DeckManager : MonoBehaviour
 {
     public List<Card> allCards = new List<Card>();
-
+    public List<CardType> startingTypes = new List<CardType>();
+    public List<CardType> gainedTypes = new List<CardType>();
     public int startingHandSize = 3;
 
     public int maxHandSize = 6;
@@ -18,9 +19,12 @@ public class DeckManager : MonoBehaviour
         int selectedCharacter = PlayerPrefs.GetInt("selectedCharacter");
         Deck[] decks = Resources.LoadAll<Deck>("Decks");
         //Load all card assets from the Resources folder
-        
+
+        Deck selectedDeck = decks[selectedCharacter];
         //Add the loaded cards to the allCards list
-        allCards.AddRange(decks[selectedCharacter].cards);
+        allCards.AddRange(selectedDeck.cards);
+        startingTypes.AddRange(selectedDeck.starterTypes);
+
     }
     void Awake()
     {

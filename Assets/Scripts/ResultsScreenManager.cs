@@ -7,6 +7,7 @@ public class ResultsScreenManager : MonoBehaviour
 {
     public int goldReward;
     public GameObject goldRewardButton;
+    public GameObject spellRewardButton;
     public GameObject spellsScreen;
 
     public void GoldRewardButton()
@@ -29,5 +30,6 @@ public class ResultsScreenManager : MonoBehaviour
     public void SpellsButton()
     {
         spellsScreen.SetActive(true);
+        spellRewardButton.SetActive(false);
     }
 }

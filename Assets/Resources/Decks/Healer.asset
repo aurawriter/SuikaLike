@@ -24,3 +24,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9287ab46ee8663444b19e7c2c51d9530, type: 2}
   - {fileID: 11400000, guid: 9287ab46ee8663444b19e7c2c51d9530, type: 2}
   deckDescription: Healer
+  starterTypes: 08000000

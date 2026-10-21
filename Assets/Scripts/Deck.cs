@@ -11,6 +11,7 @@ namespace MergeMage
         public string deckName;
         public List<Card> cards;
         public string deckDescription;
+        public List<CardType> starterTypes;
     }
 
 }
