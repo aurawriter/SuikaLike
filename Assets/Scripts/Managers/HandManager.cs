@@ -90,9 +90,12 @@ public class HandManager : MonoBehaviour
     {
 
         BattleManager battleManager = FindAnyObjectByType<BattleManager>();
-        battleManager.DoCardEffect();
-        battleManager.currentEnemy.turnsTaken++;
-        battleManager.currentEnemy.AttackCheck();
+        battleManager.DoCardEffect(battleManager.enemies[0]);
+        foreach (Enemy enemy in battleManager.enemies)
+        {
+            enemy.turnsTaken++;
+            enemy.AttackCheck();
+        }
         for (int i = 0; i < cardsInHand.Count; i++)
         {
             cardsInHand[i].GetComponent<CardDisplay>().UpdateCardDisplay();

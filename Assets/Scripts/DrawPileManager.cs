@@ -88,8 +88,11 @@ public class DrawPileManager : MonoBehaviour
             UpdateDrawPileCount();
             if (drawPile.Count > 0) currentIndex = (currentIndex + 1) % drawPile.Count;
             BattleManager battleManager = FindAnyObjectByType<BattleManager>();
-            battleManager.currentEnemy.turnsTaken++;
-            battleManager.currentEnemy.AttackCheck();
+            foreach(Enemy enemy in battleManager.enemies)
+            {
+                enemy.turnsTaken++;
+                enemy.AttackCheck();
+            }
         }
 
     }

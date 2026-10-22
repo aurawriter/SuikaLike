@@ -6,7 +6,7 @@ public class BattleManager : MonoBehaviour
 {
     public HandManager handManager;
     public PlayerManager playerManager;
-    public Enemy currentEnemy;
+    public Enemy[] enemies;
     public GameObject loseScreen;
     public int normalDamage;
     public int criticalDamage;
@@ -28,7 +28,7 @@ public class BattleManager : MonoBehaviour
         FindObjectOfType<PlayerManager>().FindHealthBar();
         FindObjectOfType<PlayerManager>().FindArmorBar();
     }
-    public void DoCardEffect()
+    public void DoCardEffect(Enemy target)
     {
         Debug.Log(normalHealing);
         Debug.Log(criticalHealing);
@@ -39,14 +39,14 @@ public class BattleManager : MonoBehaviour
         Debug.Log("Deal Damage!");
         if (isCrit)
         {
-            currentEnemy.TakeDamage(criticalDamage, isCrit);
+            target.TakeDamage(criticalDamage, isCrit);
             playerManager.HealHealth(criticalHealing);
             playerManager.GainArmor(criticalArmor);
             Debug.Log("It was a critical, using all spells' critical damage!");
         }
         else
         {
-            currentEnemy.TakeDamage(normalDamage, isCrit);
+            target.TakeDamage(normalDamage, isCrit);
             playerManager.HealHealth(normalHealing);
             playerManager.GainArmor(normalArmor);
         }

@@ -61,12 +61,13 @@ public class Enemy : MonoBehaviour
         healthBar.SetHealth(currentHealth);
         if(currentHealth <= 0)
         {
+            this.gameObject.SetActive(false);
             enemySprite.enabled = false;
             attack.SetActive(false);
             healthBar.gameObject.SetActive(false);
             enemydamage.SetActive(false);
-            winScreen.SetActive(true);
-            FindObjectOfType<HandManager>().locked = true;
+            //winScreen.SetActive(true);
+            //FindObjectOfType<HandManager>().locked = true;
         }
     }
 
