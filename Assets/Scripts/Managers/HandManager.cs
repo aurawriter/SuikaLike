@@ -15,6 +15,13 @@ public class HandManager : MonoBehaviour
     public List<GameObject> cardsInHand = new List<GameObject>(); //Hold a list of the card objects in our hand
 
     public bool locked = false;
+    public BattleManager battleManager;
+
+    public void Awake()
+    {
+        battleManager = FindAnyObjectByType<BattleManager>();
+    }
+
 
     public void AddCardToHand(Card cardData)
     {
@@ -88,14 +95,15 @@ public class HandManager : MonoBehaviour
 
     public void UnlockHand()
     {
-
-        BattleManager battleManager = FindAnyObjectByType<BattleManager>();
-        battleManager.DoCardEffect(battleManager.enemies[0]);
+        battleManager.DoCardEffect(battleManager.enemies);
         foreach (Enemy enemy in battleManager.enemies)
         {
             enemy.turnsTaken++;
             enemy.AttackCheck();
         }
+        battleManager.ClearTemporaryArmor();
+        CheckWin();
+
         for (int i = 0; i < cardsInHand.Count; i++)
         {
             cardsInHand[i].GetComponent<CardDisplay>().UpdateCardDisplay();
@@ -113,6 +121,18 @@ public class HandManager : MonoBehaviour
     {
         StopCoroutine("CardCooldown");
         StartCoroutine("CardCooldown");
+    }
+    public bool CheckWin()
+    {
+        foreach (Enemy enemy in battleManager.enemies)
+        {
+            if (enemy.currentHealth > 0)
+            {
+                return false;
+            }
+        }
+        battleManager.Win();
+        return true;
     }
 
 }

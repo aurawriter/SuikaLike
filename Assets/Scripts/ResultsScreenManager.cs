@@ -12,9 +12,10 @@ public class ResultsScreenManager : MonoBehaviour
 
     public void GoldRewardButton()
     {
-        Enemy enemy = FindObjectOfType<Enemy>();
         PlayerManager playerManager = FindObjectOfType<PlayerManager>();
-        playerManager.AddGold(enemy.goldReward);
+        BattleManager battleManager = FindObjectOfType<BattleManager>();
+        playerManager.AddGold(battleManager.totalGoldReward);
+        goldReward = battleManager.totalGoldReward;
         goldRewardButton.SetActive(false);
     }
 

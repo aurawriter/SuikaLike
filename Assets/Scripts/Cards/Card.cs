@@ -24,6 +24,29 @@ namespace MergeMage
         Wind,
         Light
     }
+    public enum PriorityTarget
+    {
+        Close,
+        Far,
+        All,
+        Random,
+        RandomMultiple,
+        LeastCurrentHealth,
+        MostCurrentHealth,
+        MostMaxHealth,
+        MostDamage
+    }
+    public enum DamageTargeting
+    {
+        AllEnemies,
+        OneEnemy
+    }
+    public enum DamageDistribution
+    {
+        PerTarget,
+        SplitEvenly,
+        SplitRandomly,
+    }
     [CreateAssetMenu(fileName = "New Card", menuName = "Card")]
    
     public class Card : ScriptableObject
@@ -38,15 +61,9 @@ namespace MergeMage
         public bool isRewardCard = true;
        
         //If I implement more than one enemy on screen at a time, a potential way to do targeting is by card.
-        /*public enum PriorityTarget
-        {
-            Close,
-            Far,
-            LeastCurrentHealth,
-            MostCurrentHealth,
-            MostMaxHealth,
-            MostDamage,
-        }*/
+        public PriorityTarget priorityTarget;
+        public DamageTargeting damageTargeting = DamageTargeting.AllEnemies;
+        public DamageDistribution damageDistribution = DamageDistribution.PerTarget;
         public virtual void Awake()
         {
            

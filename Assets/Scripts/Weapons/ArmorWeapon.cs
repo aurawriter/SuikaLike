@@ -7,6 +7,8 @@ public class ArmorWeapon : MergeWeapon
 
     public int normalArmor;
     public int criticalArmor;
+    public int temporaryNormalArmor;
+    public int temporaryCriticalArmor;
     // Start is called before the first frame update
 
     public override void Merge(MergeWeapon otherObject)
@@ -15,6 +17,8 @@ public class ArmorWeapon : MergeWeapon
 
         battleMan.normalArmor += normalArmor * level;
         battleMan.criticalArmor += criticalArmor * level;
+        battleMan.temporaryNormalArmor += temporaryNormalArmor * level;
+        battleMan.temporaryCriticalArmor += temporaryCriticalArmor * level;
         int newLevel = level + 1;
         GameObject mergedObject = Instantiate(gameObject, transform.position, transform.rotation);
         mergedObject.GetComponent<MergeWeapon>().level = newLevel;

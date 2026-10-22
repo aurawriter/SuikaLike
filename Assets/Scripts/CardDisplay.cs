@@ -40,6 +40,18 @@ public class CardDisplay : MonoBehaviour
     public Sprite[] typeSymbols;
     public void UpdateCardDisplay()
     {
+        if (cardData == null)
+        {
+            Debug.LogError("CardDisplay has no card data.", this);
+            return;
+        }
+
+        if (cardData.cardType == null || cardData.cardType.Count == 0)
+        {
+            Debug.LogError($"Card '{cardData.cardName}' has no card type configured.", cardData);
+            return;
+        }
+
         //Update card image and damage images based on first card type
         cardImage.color = typeColors[(int)cardData.cardType[0]];
         //update type images
@@ -132,7 +144,14 @@ public class CardDisplay : MonoBehaviour
 
         armorImage.color = typeColors[(int)cardData.cardType[0]];
         critArmorImage.color = typeColors[(int)cardData.cardType[0]];
-        armorText.text = armorCard.normalArmor.ToString();
-        critArmorText.text = armorCard.criticalArmor.ToString();
+        int totalArmor = armorCard.normalArmor + armorCard.temporaryNormalArmor;
+        int totalCritArmor = armorCard.criticalArmor + armorCard.temporaryCriticalArmor;
+        if (armorCard.temporaryNormalArmor > 0)
+        { 
+            armorText.color = Color.cyan;
+            critArmorText.color = Color.cyan;
+        }
+        armorText.text = totalArmor.ToString();
+        critArmorText.text = totalCritArmor.ToString();
     }
 }

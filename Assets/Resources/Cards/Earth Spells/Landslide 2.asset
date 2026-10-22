@@ -19,5 +19,8 @@ MonoBehaviour:
   level: 3
   effect: Deals damage based on armor.
   isRewardCard: 1
+  priorityTarget: 0
+  damageTargeting: 1
+  damageDistribution: 0
   normalDamage: 0
   criticalDamage: 0

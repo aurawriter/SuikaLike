@@ -36,10 +36,12 @@ public class DrawPileManager : MonoBehaviour
 
     public void MakeDrawPile(List<Card> cardsToAdd)
     {
-            Debug.Log("adding cards");
-            drawPile.AddRange(cardsToAdd);
-            Utility.Shuffle(drawPile);
-            UpdateDrawPileCount();
+        Debug.Log("adding cards");
+        drawPile.Clear();
+        currentIndex = 0;
+        drawPile.AddRange(cardsToAdd);
+        Utility.Shuffle(drawPile);
+        UpdateDrawPileCount();
         
     }
 

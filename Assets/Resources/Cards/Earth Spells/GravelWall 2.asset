@@ -15,7 +15,12 @@ MonoBehaviour:
   spellPrefab: {fileID: 2985603598368906665, guid: 154eaf9463603774a8ef64b91c6d47d4, type: 3}
   cardName: Gravel Wall
   cardType: 05000000
+  rarity: 0
   level: 3
   effect: Increases armor.
+  isRewardCard: 1
+  priorityTarget: 0
+  damageTargeting: 1
+  damageDistribution: 0
   normalArmor: 3
   criticalArmor: 6

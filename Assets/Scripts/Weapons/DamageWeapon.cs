@@ -1,18 +1,23 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using MergeMage;
 public class DamageWeapon : MergeWeapon
 {
     public int normalDamage;
     public int criticalDamage;
+    public DamageTargeting damageTargeting = DamageTargeting.AllEnemies;
+    public DamageDistribution damageDistribution = DamageDistribution.PerTarget;
  
    public override void Merge(MergeWeapon otherObject)
     {
         hasMerged = true;
 
-
-        battleMan.normalDamage += normalDamage * level;
-        battleMan.criticalDamage += criticalDamage * level;
+        battleMan.QueueDamage(
+            normalDamage * level,
+            criticalDamage * level,
+            damageTargeting,
+            damageDistribution);
         int newLevel = level + 1;
         GameObject mergedObject = Instantiate(gameObject, transform.position, transform.rotation);
         mergedObject.GetComponent<MergeWeapon>().level = newLevel;

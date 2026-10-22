@@ -55,6 +55,7 @@ public class DeckManager : MonoBehaviour
     {
         Debug.Log("Starting Battle Setup");
         handManager.BattleSetup(maxHandSize);
+        allCards.RemoveAll(card => card == null);
         drawPileManager.MakeDrawPile(allCards);
         drawPileManager.BattleSetup(startingHandSize, maxHandSize);
         startBattleRun = false;

@@ -3976,12 +3976,15 @@ MonoBehaviour:
   - {fileID: 1692005874}
   - {fileID: 59199882}
   loseScreen: {fileID: 565522937}
+  winScreen: {fileID: 502723622}
+  totalGoldReward: 0
   normalDamage: 0
   criticalDamage: 0
   normalHealing: 0
   criticalHealing: 0
   normalArmor: 0
   criticalArmor: 0
+  goldRewardText: {fileID: 1206289316}
   isCrit: 0
   merges: 0
 --- !u!4 &1845727332

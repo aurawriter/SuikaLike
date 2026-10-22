@@ -15,7 +15,12 @@ MonoBehaviour:
   spellPrefab: {fileID: 2985603598368906665, guid: 56a44f696bb23b94f8534c32f8c5c1d0, type: 3}
   cardName: Arcane Bolt
   cardType: 00000000
+  rarity: 0
   level: 2
   effect: Deals basic damage.
+  isRewardCard: 1
+  priorityTarget: 0
+  damageTargeting: 1
+  damageDistribution: 0
   normalDamage: 1
   criticalDamage: 2

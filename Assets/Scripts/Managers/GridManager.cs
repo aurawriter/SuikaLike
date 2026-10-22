@@ -79,6 +79,8 @@ public class GridManager : MonoBehaviour
         {
             damageWeapon.normalDamage = damageCard.normalDamage;
             damageWeapon.criticalDamage = damageCard.criticalDamage;
+            damageWeapon.damageTargeting = damageCard.damageTargeting;
+            damageWeapon.damageDistribution = damageCard.damageDistribution;
         }
 
         /*if (cardData is ArmorDamageCard armorDamageCard && spell.GetComponent<MergeWeapon>() is DamageWeapon armorDamageWeapon)

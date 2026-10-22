@@ -12,6 +12,7 @@ public class Enemy : MonoBehaviour
     public HealthBar healthBar;
     public int enemyHealth;
     public int currentHealth;
+    public bool isDead;
     public GameObject floatingTextPrefab;
 
     [Header("Attacks")]
@@ -31,14 +32,13 @@ public class Enemy : MonoBehaviour
     public int minGoldReward;
     public int maxGoldReward;
     public int goldReward;
-    public TextMeshProUGUI goldRewardText;
+    
 
 
     // Start is called before the first frame update
     void Start()
     {
         goldReward = Random.Range(minGoldReward, maxGoldReward);
-        goldRewardText.text = goldReward + " Gold";
         player = FindObjectOfType<PlayerManager>();
         currentHealth = enemyHealth;
         healthBar.SetMaxHealth(enemyHealth);
@@ -61,19 +61,18 @@ public class Enemy : MonoBehaviour
         healthBar.SetHealth(currentHealth);
         if(currentHealth <= 0)
         {
+            isDead = true;
             this.gameObject.SetActive(false);
             enemySprite.enabled = false;
             attack.SetActive(false);
             healthBar.gameObject.SetActive(false);
             enemydamage.SetActive(false);
-            //winScreen.SetActive(true);
-            //FindObjectOfType<HandManager>().locked = true;
         }
     }
 
     public void AttackCheck()
     {
-        if (turnsTaken == attackTurn && currentHealth > 0)
+        if (turnsTaken == attackTurn && !isDead)
         {
             turnsTaken = 0;
             player.TakeDamage(startingDamage);

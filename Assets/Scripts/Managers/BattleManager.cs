@@ -1,21 +1,38 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.UI;
+using TMPro;
 using UnityEngine;
+using MergeMage;
 
 public class BattleManager : MonoBehaviour
 {
+    private struct PendingDamage
+    {
+        public int normalDamage;
+        public int criticalDamage;
+        public DamageTargeting targeting;
+        public DamageDistribution distribution;
+    }
+
     public HandManager handManager;
     public PlayerManager playerManager;
     public Enemy[] enemies;
     public GameObject loseScreen;
+    public GameObject winScreen;
+    public int totalGoldReward;
     public int normalDamage;
     public int criticalDamage;
     public int normalHealing;
     public int criticalHealing;
     public int normalArmor;
     public int criticalArmor;
+    public int temporaryNormalArmor;
+    public int temporaryCriticalArmor;
+    public TextMeshProUGUI goldRewardText;
     public bool isCrit = false;
     public int merges = 0;
+    private readonly List<PendingDamage> pendingDamage = new List<PendingDamage>();
     // Start is called before the first frame update
     void Awake()
     {
@@ -28,7 +45,24 @@ public class BattleManager : MonoBehaviour
         FindObjectOfType<PlayerManager>().FindHealthBar();
         FindObjectOfType<PlayerManager>().FindArmorBar();
     }
-    public void DoCardEffect(Enemy target)
+    public void QueueDamage(
+        int normalDamageAmount,
+        int criticalDamageAmount,
+        DamageTargeting targeting,
+        DamageDistribution distribution)
+    {
+        normalDamage += normalDamageAmount;
+        criticalDamage += criticalDamageAmount;
+        pendingDamage.Add(new PendingDamage
+        {
+            normalDamage = normalDamageAmount,
+            criticalDamage = criticalDamageAmount,
+            targeting = targeting,
+            distribution = distribution
+        });
+    }
+
+    public void DoCardEffect(Enemy[] targets)
     {
         Debug.Log(normalHealing);
         Debug.Log(criticalHealing);
@@ -37,18 +71,34 @@ public class BattleManager : MonoBehaviour
             isCrit = true;
         }
         Debug.Log("Deal Damage!");
+        foreach (PendingDamage damage in pendingDamage)
+        {
+            ApplyDamage(damage, targets, isCrit);
+        }
+
+        if (pendingDamage.Count == 0 && (normalDamage != 0 || criticalDamage != 0))
+        {
+            ApplyDamage(new PendingDamage
+            {
+                normalDamage = normalDamage,
+                criticalDamage = criticalDamage,
+                targeting = DamageTargeting.AllEnemies,
+                distribution = DamageDistribution.PerTarget
+            }, targets, isCrit);
+        }
+
         if (isCrit)
         {
-            target.TakeDamage(criticalDamage, isCrit);
             playerManager.HealHealth(criticalHealing);
             playerManager.GainArmor(criticalArmor);
+            playerManager.GainArmor(temporaryCriticalArmor);
             Debug.Log("It was a critical, using all spells' critical damage!");
         }
         else
         {
-            target.TakeDamage(normalDamage, isCrit);
             playerManager.HealHealth(normalHealing);
             playerManager.GainArmor(normalArmor);
+            playerManager.GainArmor(temporaryNormalArmor);
         }
         normalDamage = 0;
         criticalDamage = 0;
@@ -58,10 +108,79 @@ public class BattleManager : MonoBehaviour
         criticalArmor = 0;
         merges = 0;
         isCrit = false;
+        pendingDamage.Clear();
+    }
+
+    private void ApplyDamage(PendingDamage damage, Enemy[] targets, bool critical)
+    {
+        List<Enemy> activeTargets = new List<Enemy>();
+        foreach (Enemy target in targets)
+        {
+            if (target != null && target.gameObject.activeInHierarchy && target.currentHealth > 0)
+            {
+                activeTargets.Add(target);
+            }
+        }
+
+        if (activeTargets.Count == 0)
+        {
+            return;
+        }
+
+        if (damage.targeting == DamageTargeting.OneEnemy)
+        {
+            int amount = critical ? damage.criticalDamage : damage.normalDamage;
+            activeTargets[0].TakeDamage(amount, critical);
+            return;
+        }
+
+        int totalDamage = critical ? damage.criticalDamage : damage.normalDamage;
+        if (damage.distribution == DamageDistribution.PerTarget)
+        {
+            foreach (Enemy target in activeTargets)
+            {
+                target.TakeDamage(totalDamage, critical);
+            }
+            return;
+        }
+
+        int damagePerTarget = totalDamage / activeTargets.Count;
+        int remainder = totalDamage % activeTargets.Count;
+        for (int i = 0; i < activeTargets.Count; i++)
+        {
+            int amount = damagePerTarget + (i < remainder ? 1 : 0);
+            activeTargets[i].TakeDamage(amount, critical);
+        }
     }
 
     public void Lose()
     {
         loseScreen.SetActive(true);
+    }
+    public void Win()
+    {
+         CalculateGoldReward();
+         winScreen.SetActive(true);
+         FindObjectOfType<HandManager>().locked = true;
+    }
+
+    public void CalculateGoldReward()
+    {
+        totalGoldReward = 0;
+        foreach (Enemy enemy in enemies)
+        {
+            if (enemy != null)
+            {
+                totalGoldReward += enemy.goldReward;
+            }
+        }
+        goldRewardText.text = totalGoldReward + " Gold";
+    }
+    public void ClearTemporaryArmor()
+    {
+        playerManager.currentArmor -= temporaryNormalArmor;
+        playerManager.currentArmor -= temporaryCriticalArmor;
+        temporaryNormalArmor = 0;
+        temporaryCriticalArmor = 0;
     }
 }

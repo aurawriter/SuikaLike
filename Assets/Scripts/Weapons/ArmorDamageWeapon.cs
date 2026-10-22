@@ -12,8 +12,11 @@ public class ArmorDamageWeapon : DamageWeapon
         normalDamage = playerManager.currentArmor;
         criticalDamage = (int)(playerManager.currentArmor * 1.5);
 
-        battleMan.normalDamage += normalDamage * level;
-        battleMan.criticalDamage += criticalDamage * level;
+        battleMan.QueueDamage(
+            normalDamage * level,
+            criticalDamage * level,
+            damageTargeting,
+            damageDistribution);
         int newLevel = level + 1;
         GameObject mergedObject = Instantiate(gameObject, transform.position, transform.rotation);
         mergedObject.GetComponent<MergeWeapon>().level = newLevel;

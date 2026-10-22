@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b04f73ee1c15ed54b8f4963dd47f4eed, type: 3}
+  m_Name: Ward
+  m_EditorClassIdentifier: Assembly-CSharp::MergeMage.ArmorCard
+  spellPrefab: {fileID: 2985603598368906665, guid: dd5599fd3d20b8e41916ac0080aafda7, type: 3}
+  cardName: Ward
+  cardType: 00000000
+  rarity: 0
+  level: 1
+  effect: Gain Temporary Armor
+  isRewardCard: 1
+  priorityTarget: 0
+  damageTargeting: 0
+  damageDistribution: 0
+  normalArmor: 0
+  criticalArmor: 0
+  temporaryNormalArmor: 6
+  temporaryCriticalArmor: 12
