@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
     public DeckManager DeckManager { get; private set; }
     public PlayerManager PlayerManager { get; private set; }
     public Map MapManager { get; private set; }
+    public TutorialManager TutorialManager { get; private set; }
 
 
     private void Awake()
@@ -37,6 +38,7 @@ public class GameManager : MonoBehaviour
         DeckManager = GetComponentInChildren<DeckManager>();
         PlayerManager = GetComponentInChildren<PlayerManager>();
         MapManager = GetComponentInChildren<Map>();
+        TutorialManager = GetComponentInChildren<TutorialManager>();
 
         if(OptionsManager == null)
         {
@@ -102,6 +104,19 @@ public class GameManager : MonoBehaviour
             {
                 Instantiate(prefab, transform.position, Quaternion.identity, transform);
                 MapManager = GetComponentInChildren<Map>();
+            }
+        }
+        if (TutorialManager == null)
+        {
+            GameObject prefab = Resources.Load<GameObject>("Prefabs/TutorialManager");
+            if (prefab == null)
+            {
+                Debug.Log($"TutorialManager prefab not found");
+            }
+            else
+            {
+                Instantiate(prefab, transform.position, Quaternion.identity, transform);
+                TutorialManager = GetComponentInChildren<TutorialManager>();
             }
         }
     }

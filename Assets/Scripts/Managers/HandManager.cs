@@ -15,6 +15,7 @@ public class HandManager : MonoBehaviour
     public List<GameObject> cardsInHand = new List<GameObject>(); //Hold a list of the card objects in our hand
 
     public bool locked = false;
+    public bool tutorialLocked = false;
     public BattleManager battleManager;
 
     public void Awake()
@@ -43,6 +44,10 @@ public class HandManager : MonoBehaviour
         Debug.Log("Setting the carddata of the card");
         newCard.GetComponent<CardDisplay>().cardData = cardData;
         newCard.GetComponent<CardDisplay>().UpdateCardDisplay();
+
+        newCard.SetActive(!tutorialLocked);
+
+
         UpdateHandVisuals();
     }
 
@@ -86,15 +91,38 @@ public class HandManager : MonoBehaviour
 
     public void LockHand()
     {
+        locked = true;
         for(int i = 0;i< cardsInHand.Count; i++)
         {
             cardsInHand[i].SetActive(false);
         }
         StartCoroutine("CardCooldown");
     }
+    
+    public void LockHandNoAuto()
+    {
+        tutorialLocked = true;
+        for(int i = 0;i< cardsInHand.Count; i++)
+        {
+            cardsInHand[i].SetActive(false);
+        }
+    }
+    public void UnlockHandTutorial()
+    {
+        tutorialLocked = false;
+        for (int i = 0; i < cardsInHand.Count; i++)
+        {
+            cardsInHand[i].GetComponent<CardDisplay>().UpdateCardDisplay();
+            cardsInHand[i].SetActive(true);
+        }
+    }
 
     public void UnlockHand()
     {
+        if (FindObjectOfType<TutorialManager>().combatTutorialStep == 2)
+        {
+            FindObjectOfType<TutorialManager>().NextCombatTutorialStep();
+        }
         battleManager.DoCardEffect(battleManager.enemies);
         foreach (Enemy enemy in battleManager.enemies)
         {
@@ -109,6 +137,7 @@ public class HandManager : MonoBehaviour
             cardsInHand[i].GetComponent<CardDisplay>().UpdateCardDisplay();
             cardsInHand[i].SetActive(true);
         }
+        locked = false;
     }
 
     public IEnumerator CardCooldown()

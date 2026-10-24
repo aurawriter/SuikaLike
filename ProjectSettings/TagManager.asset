@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
+  serializedVersion: 3
   tags:
   - Box
   - Spell
@@ -20,6 +20,7 @@ TagManager:
   - MapManager
   - LoseScreen
   - PlayerArmorBar
+  - DrawButton
   layers:
   - Default
   - TransparentFX
@@ -78,3 +79,6 @@ TagManager:
   - name: Spells
     uniqueID: 1686700945
     locked: 0
+  m_RenderingLayers:
+  - Default
+  m_MigratedRenderPipelines: []
