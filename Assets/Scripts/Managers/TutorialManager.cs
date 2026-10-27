@@ -25,12 +25,12 @@ public class TutorialManager : MonoBehaviour
         }
         else if (scene.name == "ForestMonster")
         {
-            mapTutorial.SetActive(false);
-            Debug.Log("ForestMonster scene loaded. Starting tutorial...");
-            if(!combatTutorialDone)
+             mapTutorial.SetActive(false);
+            if(combatTutorialDone)
             {
-                combatTutorial.SetActive(true);
+                return;
             }
+            Debug.Log("ForestMonster scene loaded. Starting tutorial...");
             
             drawButton = GameObject.FindWithTag("DrawButton");
             drawButton.GetComponent<Button>().interactable = false;
