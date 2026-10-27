@@ -4,6 +4,17 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
+
+namespace MergeMage
+{
+    public enum EnemyAction
+    {
+        JunkObject,
+        Buff,
+        Debuff,
+        SpellframeModifier,
+    }
+
 public class Enemy : MonoBehaviour
 {
     public SpriteRenderer enemySprite;
@@ -19,6 +30,7 @@ public class Enemy : MonoBehaviour
     public int attackTurn;
     public int startingDamage;
     public int turnsTaken;
+    private int actionTurnsTaken;
 
     public PlayerManager player;
     public GameObject winScreen;
@@ -27,6 +39,16 @@ public class Enemy : MonoBehaviour
     public GameObject enemydamage;
     public TextMeshPro attackCounter;
     public TextMeshPro damageCounter;
+
+
+
+    [Header("Special Actions")]
+    public EnemyAction enemyAction;
+    public TextMeshPro actionCounter;
+    public int actionTurn;
+
+    public GameObject specialActionPrefab;
+    public GameObject junkObjectSpawner;
 
     [Header("Rewards")]
     public int minGoldReward;
@@ -42,6 +64,10 @@ public class Enemy : MonoBehaviour
         player = FindObjectOfType<PlayerManager>();
         currentHealth = enemyHealth;
         healthBar.SetMaxHealth(enemyHealth);
+        if (enemyAction ==EnemyAction.JunkObject)
+        {
+            junkObjectSpawner = GameObject.FindWithTag("JunkObjectSpawner");
+        }
     }
 
     // Update is called once per frame
@@ -49,6 +75,10 @@ public class Enemy : MonoBehaviour
     {
         attackCounter.text = (attackTurn - turnsTaken).ToString();
         damageCounter.text = startingDamage.ToString();
+        if (actionCounter != null)
+        {
+            actionCounter.text = (actionTurn - actionTurnsTaken).ToString();
+        }
     }
 
     public void TakeDamage(int damage,bool crit)
@@ -72,12 +102,45 @@ public class Enemy : MonoBehaviour
 
     public void AttackCheck()
     {
-        if (turnsTaken == attackTurn && !isDead)
+        if (turnsTaken >= attackTurn && !isDead)
         {
             turnsTaken = 0;
             player.TakeDamage(startingDamage);
             startingDamage++;
         }
+    }
+
+    public void SpecialActionCheck()
+    {
+        if (actionTurnsTaken >= actionTurn && !isDead)
+        {
+            Debug.Log("Special Action Triggered");
+            Debug.Log("Enemy Action: " + enemyAction.ToString());
+            actionTurnsTaken = 0;
+            switch (enemyAction)
+            {
+                case EnemyAction.JunkObject:
+                    SpecialAction("JunkObject");
+                    break;
+                case EnemyAction.Buff:
+                    SpecialAction("Buff");
+                    break;
+                case EnemyAction.Debuff:
+                    SpecialAction("Debuff");
+                    break;
+                case EnemyAction.SpellframeModifier:
+                    SpecialAction("SpellframeModifier");
+                    break;
+            }
+        }
+    }
+
+    public void AdvanceTurn()
+    {
+        turnsTaken++;
+        actionTurnsTaken++;
+        AttackCheck();
+        SpecialActionCheck();
     }
 
     void ShowDamage(string text,bool crit)
@@ -93,4 +156,23 @@ public class Enemy : MonoBehaviour
             }
         }
     }
+
+    void SpecialAction(string action)
+    {
+        switch (action)
+        {
+            case "JunkObject":
+                GameObject junkObject = Instantiate(specialActionPrefab, junkObjectSpawner.transform.position, Quaternion.identity);
+                break;
+            case "Buff":
+                break;
+            case "Debuff":
+                break;
+            case "SpellframeModifier":
+                break;
+            
+        }
+    }
+
+}
 }

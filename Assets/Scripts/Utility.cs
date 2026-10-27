@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using System.Linq; 
+using System.Linq;
 namespace MergeMage
 {
     public static class Utility
@@ -20,6 +20,11 @@ namespace MergeMage
             if (list1 == null || list2 == null)
             {
                 return list1 == list2;
+            }
+            if (typeof(T) == typeof(CardType) &&
+                (list1.Contains((T)(object)CardType.Junk) || list2.Contains((T)(object)CardType.Junk)))
+            {
+                return false;
             }
             if (list1.Count != list2.Count)
                 return false;

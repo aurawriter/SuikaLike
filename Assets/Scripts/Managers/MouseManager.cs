@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using MergeMage;
 
 public class MouseManager : MonoBehaviour
 {
@@ -48,8 +49,7 @@ public class MouseManager : MonoBehaviour
             currentWeapon.GetComponent<Rigidbody2D>().gravityScale = 1.0f;
             audioManager.PlayOneShot(audioClip);
             currentWeapon = null;
-            currentEnemy.turnsTaken++;
-            currentEnemy.AttackCheck();
+            currentEnemy.AdvanceTurn();
             StartCoroutine("WeaponCooldown");
 
         }

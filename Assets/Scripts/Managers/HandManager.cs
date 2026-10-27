@@ -126,8 +126,7 @@ public class HandManager : MonoBehaviour
         battleManager.DoCardEffect(battleManager.enemies);
         foreach (Enemy enemy in battleManager.enemies)
         {
-            enemy.turnsTaken++;
-            enemy.AttackCheck();
+            enemy.AdvanceTurn();
         }
         battleManager.ClearTemporaryArmor();
         CheckWin();

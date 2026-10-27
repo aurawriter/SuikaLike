@@ -92,8 +92,7 @@ public class DrawPileManager : MonoBehaviour
             BattleManager battleManager = FindAnyObjectByType<BattleManager>();
             foreach(Enemy enemy in battleManager.enemies)
             {
-                enemy.turnsTaken++;
-                enemy.AttackCheck();
+                enemy.AdvanceTurn();
             }
         }
 

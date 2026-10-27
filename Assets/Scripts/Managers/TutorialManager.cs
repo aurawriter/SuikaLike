@@ -30,6 +30,7 @@ public class TutorialManager : MonoBehaviour
             {
                 return;
             }
+            combatTutorial.SetActive(true);
             Debug.Log("ForestMonster scene loaded. Starting tutorial...");
             
             drawButton = GameObject.FindWithTag("DrawButton");

@@ -22,7 +22,8 @@ namespace MergeMage
         Earth,
         Water,
         Wind,
-        Light
+        Light,
+        Junk
     }
     public enum PriorityTarget
     {

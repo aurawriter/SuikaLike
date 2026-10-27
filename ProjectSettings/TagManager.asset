@@ -21,6 +21,7 @@ TagManager:
   - LoseScreen
   - PlayerArmorBar
   - DrawButton
+  - JunkObjectSpawner
   layers:
   - Default
   - TransparentFX
