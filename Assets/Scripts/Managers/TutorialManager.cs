@@ -66,7 +66,8 @@ public class TutorialManager : MonoBehaviour
             combatTutorialText.text =
             "The counters above the enemies changed!" + 
             "Whenever you play a card or push the draw button," + 
-            "Your enemies will get closer to their actions." + 
+            "Your enemies will get closer to their actions - the bottom one is their damage" + 
+            "The one on the top is their special action - in the case of these slimes, its adding slimeballs to your Spellframe" +
             "The icon on the right above the enemy tells you how much damage they'll do." + 
             "This increases each time they attack." +
             "(Click this panel to continue.)";
@@ -74,9 +75,8 @@ public class TutorialManager : MonoBehaviour
         else if(combatTutorialStep == 3)
         {
             combatTutorialText.text = 
-            "Spells played at level 1 auto cast when dropped into the Spellframe." +
             "When two orbs of the same Spell Type and Level touch," +
-            "they will merge into a single orb of the next level and cast the spell again!" + 
+            "they will merge into a single orb of the next level and cast the spell!" + 
             "If you merge multiple times in the same turn, your spells go Critical!" +
             "Critical spells have increased effects!" + 
             "(Click this panel to continue.)";

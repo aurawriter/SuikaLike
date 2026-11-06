@@ -162,7 +162,20 @@ public class Enemy : MonoBehaviour
         switch (action)
         {
             case "JunkObject":
-                GameObject junkObject = Instantiate(specialActionPrefab, junkObjectSpawner.transform.position, Quaternion.identity);
+                if (specialActionPrefab == null || junkObjectSpawner == null)
+                {
+                    Debug.LogError("Cannot spawn junk object because the prefab or spawner is missing.", this);
+                    break;
+                }
+
+                JunkSpawner spawner = junkObjectSpawner.GetComponent<JunkSpawner>();
+                if (spawner == null)
+                {
+                    Debug.LogError("The junk object spawner is missing its JunkSpawner component.", junkObjectSpawner);
+                    break;
+                }
+
+                spawner.QueueSpawn(specialActionPrefab);
                 break;
             case "Buff":
                 break;
