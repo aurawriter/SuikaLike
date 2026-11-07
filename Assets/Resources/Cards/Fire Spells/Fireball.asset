@@ -15,7 +15,12 @@ MonoBehaviour:
   spellPrefab: {fileID: 2985603598368906665, guid: 1312ce9dbb0d78a47b36a833a775780a, type: 3}
   cardName: Fireball
   cardType: 01000000
+  rarity: 0
   level: 1
   effect: Deals increased critical damage.
+  isRewardCard: 1
+  priorityTarget: 0
+  damageTargeting: 1
+  damageDistribution: 0
   normalDamage: 1
   criticalDamage: 7

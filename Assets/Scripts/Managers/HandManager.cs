@@ -123,6 +123,7 @@ public class HandManager : MonoBehaviour
         {
             FindObjectOfType<TutorialManager>().NextCombatTutorialStep();
         }
+        ConditionHandler.Burn(battleManager.playerManager);
         battleManager.DoCardEffect(battleManager.enemies);
         foreach (Enemy enemy in battleManager.enemies)
         {

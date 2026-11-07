@@ -38,12 +38,12 @@ public class BattleManager : MonoBehaviour
     {
         playerManager = FindAnyObjectByType<PlayerManager>();
         GameObject.FindWithTag("MapManager").SetActive(false);
-        FindObjectOfType<DeckManager>().FindCardManagers();
-        FindObjectOfType<DeckManager>().startBattleRun = true;
-        FindObjectOfType<HandManager>().locked = false;
-        FindObjectOfType<PlayerManager>().FindGoldCounter();
-        FindObjectOfType<PlayerManager>().FindHealthBar();
-        FindObjectOfType<PlayerManager>().FindArmorBar();
+        FindAnyObjectByType<DeckManager>().FindCardManagers();
+        FindAnyObjectByType<DeckManager>().startBattleRun = true;
+        FindAnyObjectByType<HandManager>().locked = false;
+        FindAnyObjectByType<PlayerManager>().FindGoldCounter();
+        FindAnyObjectByType<PlayerManager>().FindHealthBar();
+        FindAnyObjectByType<PlayerManager>().FindArmorBar();
     }
     public void QueueDamage(
         int normalDamageAmount,
@@ -51,8 +51,18 @@ public class BattleManager : MonoBehaviour
         DamageTargeting targeting,
         DamageDistribution distribution)
     {
+        int flowAmount = 0;
+        foreach (Conditions condition in playerManager.conditions)
+        {
+            if (condition == Conditions.Flow)
+            {
+                flowAmount++;
+            }
+        }
         normalDamage += normalDamageAmount;
+        normalDamage += flowAmount;
         criticalDamage += criticalDamageAmount;
+        criticalDamage += flowAmount;
         pendingDamage.Add(new PendingDamage
         {
             normalDamage = normalDamageAmount,

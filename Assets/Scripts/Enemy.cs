@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
+using MergeMage;
 
 namespace MergeMage
 {
@@ -25,6 +26,8 @@ public class Enemy : MonoBehaviour
     public int currentHealth;
     public bool isDead;
     public GameObject floatingTextPrefab;
+
+    public List<Conditions> conditions;
 
     [Header("Attacks")]
     public int attackTurn;
@@ -102,11 +105,20 @@ public class Enemy : MonoBehaviour
 
     public void AttackCheck()
     {
+        int shockAmount = 0;
+        foreach (Conditions condition in conditions)
+        {
+                if (condition == Conditions.Shock)
+                {
+                    shockAmount++;
+                }
+        }
         if (turnsTaken >= attackTurn && !isDead)
         {
             turnsTaken = 0;
-            player.TakeDamage(startingDamage);
+            player.TakeDamage(Mathf.Max(0,startingDamage - shockAmount));
             startingDamage++;
+            ConditionHandler.Burn(this);
         }
     }
 
@@ -137,6 +149,11 @@ public class Enemy : MonoBehaviour
 
     public void AdvanceTurn()
     {
+        if(conditions.Contains(Conditions.Freeze))
+        {
+                ConditionHandler.RemoveConditions(Conditions.Freeze, null, this);
+                return; 
+        }
         turnsTaken++;
         actionTurnsTaken++;
         AttackCheck();

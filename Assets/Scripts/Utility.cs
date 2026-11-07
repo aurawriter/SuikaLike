@@ -32,5 +32,6 @@ namespace MergeMage
             list2.Sort();
             return list1.SequenceEqual(list2);
         }
+
     }
 }

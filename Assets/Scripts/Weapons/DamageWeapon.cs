@@ -8,6 +8,7 @@ public class DamageWeapon : MergeWeapon
     public int criticalDamage;
     public DamageTargeting damageTargeting = DamageTargeting.AllEnemies;
     public DamageDistribution damageDistribution = DamageDistribution.PerTarget;
+    public List<Conditions> conditions;
  
    public override void Merge(MergeWeapon otherObject)
     {
@@ -27,6 +28,20 @@ public class DamageWeapon : MergeWeapon
         Destroy(gameObject);
         battleMan.merges++;
         handMan.ResetCooldown();
+        if(conditions.Count > 0)
+        {
+            int conditionAmount = level;
+            for (int i = 0; i < conditionAmount; i++)
+            {
+                foreach (Enemy enemy in battleMan.enemies)
+                {
+                    foreach (Conditions condition in conditions)
+                    {
+                        ConditionHandler.AddCondition(condition, null, enemy);
+                    }
+                }
+            }
+        }
     }
    
 

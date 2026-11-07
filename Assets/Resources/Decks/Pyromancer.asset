@@ -16,12 +16,12 @@ MonoBehaviour:
   cards:
   - {fileID: 11400000, guid: dec89429436f6124ea98541bbd0cd7e7, type: 2}
   - {fileID: 11400000, guid: dec89429436f6124ea98541bbd0cd7e7, type: 2}
-  - {fileID: 11400000, guid: dec89429436f6124ea98541bbd0cd7e7, type: 2}
   - {fileID: 11400000, guid: 34d2ad01f07a76a46a5b50d9dcbe45ad, type: 2}
   - {fileID: 11400000, guid: 34d2ad01f07a76a46a5b50d9dcbe45ad, type: 2}
-  - {fileID: 11400000, guid: 34d2ad01f07a76a46a5b50d9dcbe45ad, type: 2}
-  - {fileID: 11400000, guid: a35d65221868a9d43a3eae90362c4256, type: 2}
-  - {fileID: 11400000, guid: a35d65221868a9d43a3eae90362c4256, type: 2}
-  - {fileID: 11400000, guid: a35d65221868a9d43a3eae90362c4256, type: 2}
+  - {fileID: 11400000, guid: fb5c7f603742e5e4b801fcdd983af2e4, type: 2}
+  - {fileID: 11400000, guid: fb5c7f603742e5e4b801fcdd983af2e4, type: 2}
+  - {fileID: 11400000, guid: 061a2713214e2f04584ec2a72cbe8d0c, type: 2}
+  - {fileID: 11400000, guid: 061a2713214e2f04584ec2a72cbe8d0c, type: 2}
+  - {fileID: 11400000, guid: 061a2713214e2f04584ec2a72cbe8d0c, type: 2}
   deckDescription: Fire Mage! Good for crits!
   starterTypes: 01000000

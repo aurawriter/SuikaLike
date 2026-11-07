@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using MergeMage;
 public class PlayerManager : MonoBehaviour
 {
     [Header("Health")]
@@ -13,6 +14,7 @@ public class PlayerManager : MonoBehaviour
     public int playerArmor = 0;
     public int currentArmor;
     public int maxArmor = 50;
+    public List<Conditions> conditions;
 
 
     public GameObject loseScreen;
