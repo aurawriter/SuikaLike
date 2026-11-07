@@ -10,18 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 16979d6cfa1eed340bff5d3e3553fcf7, type: 3}
-  m_Name: Healer
+  m_Name: Cleric
   m_EditorClassIdentifier: 
-  deckName: Healer
+  deckName: Cleric
   cards:
   - {fileID: 11400000, guid: dd101e766f3ace541b2b2c49f0028c9e, type: 2}
   - {fileID: 11400000, guid: dd101e766f3ace541b2b2c49f0028c9e, type: 2}
-  - {fileID: 11400000, guid: dd101e766f3ace541b2b2c49f0028c9e, type: 2}
+  - {fileID: 11400000, guid: 221e7fec4e4453d48965f39cc26ddc03, type: 2}
+  - {fileID: 11400000, guid: 221e7fec4e4453d48965f39cc26ddc03, type: 2}
+  - {fileID: 11400000, guid: 221e7fec4e4453d48965f39cc26ddc03, type: 2}
+  - {fileID: 11400000, guid: ff79d3275a4e6fe499d813db87a6708c, type: 2}
+  - {fileID: 11400000, guid: ff79d3275a4e6fe499d813db87a6708c, type: 2}
   - {fileID: 11400000, guid: 29992b3525e70d14f9b2d1945e9401ca, type: 2}
-  - {fileID: 11400000, guid: 29992b3525e70d14f9b2d1945e9401ca, type: 2}
-  - {fileID: 11400000, guid: 29992b3525e70d14f9b2d1945e9401ca, type: 2}
-  - {fileID: 11400000, guid: 9287ab46ee8663444b19e7c2c51d9530, type: 2}
-  - {fileID: 11400000, guid: 9287ab46ee8663444b19e7c2c51d9530, type: 2}
-  - {fileID: 11400000, guid: 9287ab46ee8663444b19e7c2c51d9530, type: 2}
-  deckDescription: Healer
+  - {fileID: 11400000, guid: 687571dabf5ee1a49b0d8f764bbc44bc, type: 2}
+  deckDescription: Wield divine Light against your enemies!
   starterTypes: 08000000

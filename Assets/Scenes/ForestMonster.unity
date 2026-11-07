@@ -352,6 +352,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 502723622}
     - target: {fileID: 3650301657223570760, guid: 1e5aacac343cad74785458baabd4a493, type: 3}
+      propertyPath: enemyHealth
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3650301657223570760, guid: 1e5aacac343cad74785458baabd4a493, type: 3}
       propertyPath: goldRewardText
       value: 
       objectReference: {fileID: 1206289316}
@@ -404,6 +408,9 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4034801260001287313, guid: 1e5aacac343cad74785458baabd4a493, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6147309698311921397, guid: 1e5aacac343cad74785458baabd4a493, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 7746089580604892930, guid: 1e5aacac343cad74785458baabd4a493, type: 3}
@@ -3748,6 +3755,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 502723622}
     - target: {fileID: 3650301657223570760, guid: 1e5aacac343cad74785458baabd4a493, type: 3}
+      propertyPath: enemyHealth
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3650301657223570760, guid: 1e5aacac343cad74785458baabd4a493, type: 3}
       propertyPath: goldRewardText
       value: 
       objectReference: {fileID: 1206289316}
@@ -3800,6 +3811,9 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4034801260001287313, guid: 1e5aacac343cad74785458baabd4a493, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6147309698311921397, guid: 1e5aacac343cad74785458baabd4a493, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 7746089580604892930, guid: 1e5aacac343cad74785458baabd4a493, type: 3}
@@ -5010,6 +5024,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 502723622}
     - target: {fileID: 3650301657223570760, guid: 1e5aacac343cad74785458baabd4a493, type: 3}
+      propertyPath: enemyHealth
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3650301657223570760, guid: 1e5aacac343cad74785458baabd4a493, type: 3}
       propertyPath: goldRewardText
       value: 
       objectReference: {fileID: 1206289316}
@@ -5062,6 +5080,9 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4034801260001287313, guid: 1e5aacac343cad74785458baabd4a493, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6147309698311921397, guid: 1e5aacac343cad74785458baabd4a493, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 7746089580604892930, guid: 1e5aacac343cad74785458baabd4a493, type: 3}

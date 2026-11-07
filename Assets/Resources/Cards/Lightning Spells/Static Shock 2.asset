@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3136dd36530ef33498e8de16aa7d4361, type: 3}
+  m_Name: Static Shock 2
+  m_EditorClassIdentifier: Assembly-CSharp::MergeMage.ConditionCard
+  spellPrefab: {fileID: 2985603598368906665, guid: eeae1348192794748a82ada3cf5a89f0, type: 3}
+  cardName: Static Shock
+  cardType: 03000000
+  rarity: 0
+  level: 3
+  effect: Shock the target
+  isRewardCard: 1
+  priorityTarget: 0
+  damageTargeting: 1
+  damageDistribution: 0
+  normalDamage: 1
+  criticalDamage: 1
+  conditions: 02000000

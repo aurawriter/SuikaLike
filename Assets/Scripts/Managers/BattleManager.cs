@@ -11,6 +11,7 @@ public class BattleManager : MonoBehaviour
     {
         public int normalDamage;
         public int criticalDamage;
+        public List<Conditions> conditions;
         public DamageTargeting targeting;
         public DamageDistribution distribution;
     }
@@ -48,6 +49,7 @@ public class BattleManager : MonoBehaviour
     public void QueueDamage(
         int normalDamageAmount,
         int criticalDamageAmount,
+        List<Conditions> conditions,
         DamageTargeting targeting,
         DamageDistribution distribution)
     {
@@ -67,6 +69,7 @@ public class BattleManager : MonoBehaviour
         {
             normalDamage = normalDamageAmount,
             criticalDamage = criticalDamageAmount,
+            conditions = conditions,
             targeting = targeting,
             distribution = distribution
         });
@@ -92,6 +95,7 @@ public class BattleManager : MonoBehaviour
             {
                 normalDamage = normalDamage,
                 criticalDamage = criticalDamage,
+                conditions = new List<Conditions>(),
                 targeting = DamageTargeting.AllEnemies,
                 distribution = DamageDistribution.PerTarget
             }, targets, isCrit);
@@ -140,6 +144,13 @@ public class BattleManager : MonoBehaviour
         if (damage.targeting == DamageTargeting.OneEnemy)
         {
             int amount = critical ? damage.criticalDamage : damage.normalDamage;
+            if (damage.conditions.Count > 0 )
+            {
+                foreach (Conditions condition in damage.conditions)
+                {
+                    ConditionHandler.AddCondition(condition, null, activeTargets[0]);
+                }
+            }
             activeTargets[0].TakeDamage(amount, critical);
             return;
         }
@@ -149,6 +160,13 @@ public class BattleManager : MonoBehaviour
         {
             foreach (Enemy target in activeTargets)
             {
+                if (damage.conditions.Count > 0)
+                {
+                    foreach (Conditions condition in damage.conditions)
+                    {
+                        ConditionHandler.AddCondition(condition, null, target);
+                    }
+                }
                 target.TakeDamage(totalDamage, critical);
             }
             return;
@@ -159,6 +177,13 @@ public class BattleManager : MonoBehaviour
         for (int i = 0; i < activeTargets.Count; i++)
         {
             int amount = damagePerTarget + (i < remainder ? 1 : 0);
+            if (damage.conditions.Count > 0)
+            {
+                foreach (Conditions condition in damage.conditions)
+                {
+                    ConditionHandler.AddCondition(condition, null, activeTargets[i]);
+                }
+            }
             activeTargets[i].TakeDamage(amount, critical);
         }
     }

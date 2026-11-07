@@ -15,6 +15,7 @@ public class ArmorDamageWeapon : DamageWeapon
         battleMan.QueueDamage(
             normalDamage * level,
             criticalDamage * level,
+            conditions,
             damageTargeting,
             damageDistribution);
         int newLevel = level + 1;
