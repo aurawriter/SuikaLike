@@ -14,6 +14,7 @@ public class DeckManager : MonoBehaviour
     private HandManager handManager;
     private DrawPileManager drawPileManager;
     public bool startBattleRun = true;
+    public int removalsThisRun = 0;
     void Start()
     {
         int selectedCharacter = PlayerPrefs.GetInt("selectedCharacter");
@@ -44,11 +45,18 @@ public class DeckManager : MonoBehaviour
     }
     void Update()
     {
-        if (startBattleRun)
-        {
-            Debug.Log("start battle run");
-            BattleSetup();
-        }
+        // Do not start battle setup in shop/camp scenes.
+        if (!startBattleRun || FindAnyObjectByType<BattleManager>() == null)
+            return;
+
+        if (handManager == null || drawPileManager == null)
+            FindCardManagers();
+
+        if (handManager == null || drawPileManager == null)
+            return;
+
+        Debug.Log("start battle run");
+        BattleSetup();
     }
 
     public void BattleSetup()

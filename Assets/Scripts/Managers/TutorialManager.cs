@@ -25,7 +25,7 @@ public class TutorialManager : MonoBehaviour
         }
         else if (scene.name == "ForestMonster")
         {
-             mapTutorial.SetActive(false);
+            mapTutorial.SetActive(false);
             if(combatTutorialDone)
             {
                 return;
@@ -46,6 +46,11 @@ public class TutorialManager : MonoBehaviour
             {
                 Debug.LogWarning("HandManager not found in the scene.");
             }
+        }
+        else
+        {
+            mapTutorial.SetActive(false);
+            combatTutorial.SetActive(false);
         }
     }
 

@@ -18,6 +18,9 @@ public class JunkSpawner : MonoBehaviour
     public Vector3 targetPosition;
     private readonly Queue<SpawnRequest> spawnQueue = new Queue<SpawnRequest>();
     private float nextSpawnTime;
+
+    public bool HasPendingSpawns => spawnQueue.Count > 0;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

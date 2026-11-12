@@ -217,4 +217,5 @@ MonoBehaviour:
   outerBox: {fileID: 3830758140184175015}
   movementSpeed: 5
   arrivalDistance: 0.2
+  spawnDelay: 0.75
   targetPosition: {x: 0, y: 0, z: 0}

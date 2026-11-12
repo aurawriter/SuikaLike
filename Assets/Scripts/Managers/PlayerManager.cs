@@ -105,5 +105,17 @@ public class PlayerManager : MonoBehaviour
         currentGold += gold;
         goldCounter.text = currentGold.ToString();
     }
+
+    public bool TrySpendGold(int amount)
+    {
+        if (amount < 0 || currentGold < amount)
+            return false;
+        currentGold -= amount;
+        if (goldCounter == null)
+            FindGoldCounter();
+        else
+            goldCounter.text = currentGold.ToString();
+        return true;
+    }
    
 }

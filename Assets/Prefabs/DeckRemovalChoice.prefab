@@ -1142,11 +1142,11 @@ GameObject:
   m_Component:
   - component: {fileID: 2074430991636011523}
   - component: {fileID: 1923118553868285409}
-  - component: {fileID: 5056260804039419247}
   - component: {fileID: 6254107598992779834}
   - component: {fileID: 3324632368772264486}
+  - component: {fileID: 1917559628791814253}
   m_Layer: 0
-  m_Name: RewardChoicePrefab 1
+  m_Name: DeckRemovalChoice
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1216,20 +1216,6 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 9f85365ebeb1cb64f9f315f7c4610e35, type: 3}
   - {fileID: 21300000, guid: 1b874145b2068b94ca2a8ac1729d5222, type: 3}
   - {fileID: 21300000, guid: af9a5415b95ad4242a7ff42fcdb41530, type: 3}
---- !u!114 &5056260804039419247
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3711147820323040733}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b38663aed7f5464ba346120675d233c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RewardChoice
-  cardDisplay: {fileID: 1923118553868285409}
-  chooseButton: {fileID: 6254107598992779834}
 --- !u!114 &6254107598992779834
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1294,6 +1280,20 @@ MonoBehaviour:
   m_FlexibleWidth: 0
   m_FlexibleHeight: 0
   m_LayoutPriority: 1
+--- !u!114 &1917559628791814253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3711147820323040733}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09913b4b0fd8b2a458e5b9ef2f1c8f27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeckRemovalChoice
+  cardDisplay: {fileID: 1923118553868285409}
+  chooseButton: {fileID: 6254107598992779834}
 --- !u!1 &3717859013791441905
 GameObject:
   m_ObjectHideFlags: 0

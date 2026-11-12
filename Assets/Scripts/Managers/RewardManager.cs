@@ -2,51 +2,108 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using MergeMage;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine.UI;
 
 public class RewardManager : MonoBehaviour
 {
+
+    [Header("Reward Pools")]
     //New Copy of a card already in the player's deck
     public List<Card> CopyRewardPool;
     //New eligible spell of types present in the player's deck
     public List<Card> RelevantRewardPool;
     //New eligible spell of types not necessarily present in the player's deck
     public List<Card> IrrelevantRewardPool;
-    List<Card> allCardsInGame;
-    [SerializeField] private GameObject rewardChoicePrefab;
-    [SerializeField] private Transform rewardContainer;
-    private bool rewardsGenerated = false; 
     
 
-    public List<Card> offeredRewards = new List<Card>();
+    [Header("Shared UI")]
+    [SerializeField] private GameObject rewardChoicePrefab;
+    [SerializeField] private Transform rewardContainer;
+
+    [Header("Mode")]
+    [SerializeField] private bool shopMode;
     [SerializeField] private int rewardCount = 3;
+    [SerializeField] private int shopCardCount = 5;
+
+    [Header("Shop Layout")]
+    [SerializeField] private Transform shopRow1Container;
+    [SerializeField] private Transform shopRow2Container;
+    [SerializeField] private Button removeCardButton;
+    [SerializeField] private TMP_Text removeCardPriceText;
+
+    [Header("Removal screen")]
+    [SerializeField] private GameObject removalPanel;
+    [SerializeField] private Transform removalContainer;
+    [SerializeField] private GameObject removalChoicePrefab;
+    [SerializeField] private Button cancelRemovalButton;
+    [Header("Shop prices by rarity")]
+    [SerializeField] private int basicPrice = 15;
+    [SerializeField] private int commonPrice = 20;
+    [SerializeField] private int rarePrice = 30;
+    [SerializeField] private int epicPrice = 45;
+    [SerializeField] private int legendaryPrice = 65;
+
+    [SerializeField] private CanvasGroup shopCanvasGroup;
+    private List<Card> allCardsInGame;
+    public List<Card> offeredRewards = new List<Card>();
+    private readonly Dictionary<Card, int> shopPrices = new Dictionary<Card, int>();
+    private readonly HashSet<Card> purchasedShopCards = new HashSet<Card>();
+
     public DeckManager deckManager;
     public GameManager gameManager;
-    private bool rewardClaimed = false;
-    private void Start()
-    {
-        if (GameManager.Instance == null)
-        {
-            Debug.LogError("No GameManager instance exists in the battle scene.");
-            return;
-        }
+    private PlayerManager playerManager;
+    private bool rewardsGenerated;
+    private bool rewardClaimed;
 
-        deckManager = GameManager.Instance.DeckManager;
-
-        if (deckManager == null)
-        {
-            Debug.LogError("GameManager exists, but its DeckManager reference is null.");
-        }
-        else
-        {
-            Debug.Log("RewardManager found DeckManager.");
-        }
-    }
-
+    public bool IsShopMode => shopMode;
     private void Awake()
     {
         allCardsInGame = Resources.LoadAll<Card>("Cards").ToList();
+    }
+    private void Start()
+    {
+        ResolveManagers();
+    }
+
+    private void OnEnable()
+    {
+        ResolveManagers();
+        if (deckManager == null)
+        {
+            return;
+        }
+        if (!rewardsGenerated)
+        {
+            ShowRewards();
+            rewardsGenerated = true;
+        }
+    }
+
+    private void ResolveManagers()
+    {
+        if (GameManager.Instance != null)
+        {
+            deckManager = GameManager.Instance.DeckManager;
+            playerManager = GameManager.Instance.PlayerManager;
+        }
+        if (deckManager == null)
+        {
+            deckManager = FindObjectOfType<DeckManager>();
+        }
+        if (playerManager == null)
+        {
+            playerManager = FindObjectOfType<PlayerManager>();
+        }
+        if (deckManager == null)
+        {
+            Debug.LogError("RewardManager: DeckManager not found in the scene.");
+        }
+        if (shopMode && playerManager == null)
+        {
+            Debug.LogError("RewardManager: PlayerManager not found in the scene.");
+        }
     }
     public List<Card> BuildCopyRewardPool()
     {
@@ -108,11 +165,14 @@ public class RewardManager : MonoBehaviour
     {
         rewardClaimed = false;
         offeredRewards.Clear();
+        shopPrices.Clear();
+        purchasedShopCards.Clear();
 
         BuildCopyRewardPool();
         BuildRelevantRewardPool();
         BuildIrrelevantRewardPool();
 
+        int numberToGenerate = shopMode ? shopCardCount : rewardCount;
         HashSet<Card> alreadyChosen = new HashSet<Card>();
 
         AddRandomCardFromPool(CopyRewardPool, alreadyChosen);
@@ -124,14 +184,21 @@ public class RewardManager : MonoBehaviour
         fallbackPool.AddRange(RelevantRewardPool);
         fallbackPool.AddRange(IrrelevantRewardPool);
 
-        while (offeredRewards.Count < rewardCount)
+        while (offeredRewards.Count < numberToGenerate)
         {
             List<Card> remainingCards = fallbackPool
                 .Where(card => !alreadyChosen.Contains(card))
                 .ToList();
             if (remainingCards.Count == 0)
                 break;
+
             AddRandomCardFromPool(remainingCards, alreadyChosen);
+        }
+
+        if (shopMode)
+        {
+            foreach (Card card in offeredRewards)
+                shopPrices[card] = GetCardPrice(card);
         }
     }
 
@@ -148,33 +215,138 @@ public class RewardManager : MonoBehaviour
         offeredRewards.Add(chosenCard);
         alreadyChosen.Add(chosenCard);
     }
-
-    public void SelectReward(Card selectedCard)
+    public void ShowRewards()
     {
-        if (rewardClaimed)
+        if (deckManager == null)
             return;
 
-        if (!offeredRewards.Contains(selectedCard))
+        if (shopMode)
+            ClearShopRows();
+        else
+            ClearContainer(rewardContainer);
+
+        GenerateRewards();
+
+        for (int i = 0; i < offeredRewards.Count(); i++)
+        {
+            Card card = offeredRewards[i];
+            Transform parent;
+            if (shopMode)
+                parent = i < 3 ? shopRow1Container : shopRow2Container;
+            else
+                parent = rewardContainer;
+            if (parent == null)
+            { 
+                Debug.LogError("RewardManager: Parent container is null for reward display.");
+                continue;
+            }
+            GameObject rewardObject = Instantiate(rewardChoicePrefab, parent);
+            RewardChoice choice = rewardObject.GetComponent<RewardChoice>();
+            if (shopMode)
+                choice.Setup(card, this, true, shopPrices[card]);
+            else
+                choice.Setup(card, this, false, 0);
+        }
+        if (shopMode)
+            SetupRemovalButton();
+    }
+    private Transform GetOfferParent(int index)
+    {
+        if (!shopMode)
+            return rewardContainer;
+        return index <3 ? shopRow1Container : shopRow2Container;
+    }
+    private void ClearShopRows()
+    {
+        ClearContainer(shopRow1Container);
+        if (shopRow2Container == null)
+            return;
+        foreach (Transform child in shopRow2Container)
+        {
+            if (removeCardButton != null && child == removeCardButton.transform)
+                continue;
+            Destroy(child.gameObject);
+        }
+    }
+
+    private void ClearContainer(Transform container)
+    {
+        if (container == null)
+            return;
+        foreach (Transform child in container)
+            Destroy(child.gameObject);
+    }
+    private void SetupRemovalButton()
+    {
+        if (removeCardButton == null)
+            return;
+        //The button already exists in Row2, so move it 
+        //So its after the other spell offers
+        removeCardButton.transform.SetAsLastSibling();
+        removeCardButton.onClick.RemoveAllListeners();
+        removeCardButton.onClick.AddListener(BeginRemovalSelection);
+        removeCardButton.interactable = true;
+
+        if (removeCardPriceText != null)
+            removeCardPriceText.text = GetRemovalCost().ToString();
+    }
+    public int GetCardPrice(Card card)
+    {
+        switch (card.rarity)
+        {
+            case CardRarity.Basic:
+                return basicPrice;
+            case CardRarity.Common:
+                return commonPrice;
+            case CardRarity.Rare:
+                return rarePrice;
+            case CardRarity.Epic:
+                return epicPrice;
+            case CardRarity.Legendary:
+                return legendaryPrice;
+            default:
+                Debug.LogWarning("Unknown card rarity: " + card.rarity);
+                return commonPrice;
+        }
+    }
+    public void SelectReward(Card selectedCard)
+    {
+        if (shopMode || rewardClaimed || !offeredRewards.Contains(selectedCard))
             return;
 
         rewardClaimed = true;
-
-        int copiesToAdd = GetRewardCopies(selectedCard);
-
-        for (int i = 0; i < copiesToAdd; i++)
-        {
-            deckManager.allCards.Add(selectedCard);
-        }
-
-        Debug.Log(
-            $"Added {copiesToAdd} copy/copies of " + 
-            $"{selectedCard.cardName} level {selectedCard.level}."
-        );
-
+        AddRewardCopies(selectedCard);
         foreach (Button button in rewardContainer.GetComponentsInChildren<Button>())
         {
             button.interactable = false;
         }
+    }
+    public void PurchaseCard(Card selectedCard, RewardChoice choice)
+    {
+        if (!shopMode || purchasedShopCards.Contains(selectedCard))
+            return;
+        if (!shopPrices.TryGetValue(selectedCard, out int price))
+            return;
+        if (!playerManager.TrySpendGold(price))
+            return;
+
+        AddRewardCopies(selectedCard);
+        purchasedShopCards.Add(selectedCard);
+        choice.SetPurchased();
+    }
+    private void AddRewardCopies(Card card)
+    {
+        int copiesToAdd = GetRewardCopies(card);
+
+        for (int i = 0; i < copiesToAdd; i++)
+        {
+            deckManager.allCards.Add(card);
+        }
+
+        Debug.Log(
+            $"Added {copiesToAdd} copy/copies of " +
+            $"{card.cardName} level {card.level}."
+        );
     }
 
     private int GetRewardCopies(Card card)
@@ -184,55 +356,74 @@ public class RewardManager : MonoBehaviour
         {
             return 1;
         }
-        if(card.rarity < CardRarity.Epic)
-        {
-            return 2;
-        }
-        return 1;
+        return card.rarity < CardRarity.Epic ? 2 : 1;
     }
-    private void OnEnable()
+
+    public int GetRemovalCost()
     {
-        if (deckManager == null && GameManager.Instance != null)
-        {
-            deckManager = GameManager.Instance.DeckManager;
-        }
+        return deckManager.removalsThisRun * 5 + 15;
+    }
 
-        if (deckManager == null)
-        {
-            deckManager = FindObjectOfType<DeckManager>();
-        }
-
-        if (deckManager == null)
-        {
-            Debug.LogError("RewardManager could not find DeckManager.");
+    public void BeginRemovalSelection()
+    {
+        
+        if (!shopMode || removalPanel == null || removalContainer == null)
             return;
+        if (playerManager.currentGold < GetRemovalCost())
+            return;
+
+        ClearContainer(removalContainer);
+
+        for (int i = 0; i < deckManager.allCards.Count; i++)
+        {
+            GameObject cardObject = Instantiate(removalChoicePrefab, removalContainer);
+            DeckRemovalChoice choice = cardObject.GetComponent<DeckRemovalChoice>();
+            choice.Setup(deckManager.allCards[i], i, this);
         }
 
-        if (!rewardsGenerated)
+        SetShopVisible(false);
+        removalPanel.SetActive(true);
+
+        if (cancelRemovalButton != null)
         {
-            ShowRewards();
-            rewardsGenerated = true;
+            cancelRemovalButton.onClick.RemoveAllListeners();
+            cancelRemovalButton.onClick.AddListener(CancelRemovalSelection);
         }
     }
-
-    public void ShowRewards()
+    public void RemoveCardAt(int deckIndex)
     {
-        rewardClaimed = false;
+        if (!shopMode || deckIndex < 0 || deckIndex >= deckManager.allCards.Count)
+            return;
 
-        foreach( Transform child in rewardContainer)
-        {
-            Destroy(child.gameObject);
-        }
-        GenerateRewards();
+        int cost = GetRemovalCost();
 
-        foreach (Card card in offeredRewards)
-        {
-            GameObject rewardObject =
-                Instantiate(rewardChoicePrefab, rewardContainer);
+        if (!playerManager.TrySpendGold(cost))
+            return;
 
-            RewardChoice choice =
-                rewardObject.GetComponent<RewardChoice>();
-            choice.Setup(card, this);
-        }
+        Card removedCard = deckManager.allCards[deckIndex];
+        deckManager.allCards.RemoveAt(deckIndex);
+        deckManager.removalsThisRun++;
+
+        Debug.Log($"Removed {removedCard.cardName} from the deck for {cost} gold.");
+        CancelRemovalSelection();
+
+        if(removeCardPriceText != null)
+            removeCardPriceText.text = GetRemovalCost() + " Gold";
+    }
+
+    public void CancelRemovalSelection()
+    {
+        if (removalPanel != null)
+            SetShopVisible(true);
+            removalPanel.SetActive(false);
+        ClearContainer(removalContainer); 
+    }
+    private void SetShopVisible(bool visible)
+    {
+        if (shopCanvasGroup == null)
+            return;
+        shopCanvasGroup.alpha = visible ? 1f : 0f;
+        shopCanvasGroup.interactable = visible;
+        shopCanvasGroup.blocksRaycasts = visible;
     }
 }

@@ -132,6 +132,17 @@ public class HandManager : MonoBehaviour
         battleManager.ClearTemporaryArmor();
         CheckWin();
 
+        StartCoroutine(UnlockWhenJunkSpawningIsComplete());
+    }
+
+    private IEnumerator UnlockWhenJunkSpawningIsComplete()
+    {
+        JunkSpawner junkSpawner = FindObjectOfType<JunkSpawner>();
+        while (junkSpawner != null && junkSpawner.HasPendingSpawns)
+        {
+            yield return null;
+        }
+
         for (int i = 0; i < cardsInHand.Count; i++)
         {
             cardsInHand[i].GetComponent<CardDisplay>().UpdateCardDisplay();
