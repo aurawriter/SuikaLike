@@ -12,18 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16979d6cfa1eed340bff5d3e3553fcf7, type: 3}
   m_Name: Geomancer
   m_EditorClassIdentifier: 
-  deckName: Geomancer
+  deckName: Stonewarden
   cards:
   - {fileID: 11400000, guid: 783659d6907026340a515150df3f6564, type: 2}
   - {fileID: 11400000, guid: 783659d6907026340a515150df3f6564, type: 2}
-  - {fileID: 11400000, guid: 783659d6907026340a515150df3f6564, type: 2}
-  - {fileID: 11400000, guid: 2305d7bba20d43145b7457e7de72f1a3, type: 2}
-  - {fileID: 11400000, guid: 2305d7bba20d43145b7457e7de72f1a3, type: 2}
-  - {fileID: 11400000, guid: 2305d7bba20d43145b7457e7de72f1a3, type: 2}
-  - {fileID: 11400000, guid: 721da4db73cfff34280d50e828c88f7a, type: 2}
-  - {fileID: 11400000, guid: 721da4db73cfff34280d50e828c88f7a, type: 2}
-  - {fileID: 11400000, guid: 721da4db73cfff34280d50e828c88f7a, type: 2}
   - {fileID: 11400000, guid: 887454d21c2959c45948506bf1a72087, type: 2}
   - {fileID: 11400000, guid: 887454d21c2959c45948506bf1a72087, type: 2}
-  deckDescription: Build up gravel armor before blasting the enemy with pebbles!
+  - {fileID: 11400000, guid: 2305d7bba20d43145b7457e7de72f1a3, type: 2}
+  - {fileID: 11400000, guid: 2305d7bba20d43145b7457e7de72f1a3, type: 2}
+  - {fileID: 11400000, guid: 0f51f2cbcd40df64c800eb0f38082523, type: 2}
+  - {fileID: 11400000, guid: 64de64cbfdd323a4f9106f8b7e4d2276, type: 2}
+  - {fileID: 11400000, guid: 0cf4521a5e35aba488663e5510362368, type: 2}
+  deckDescription: A patient defender who builds up armor, before turning their protection
+    into devastation.
   starterTypes: 05000000

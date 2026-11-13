@@ -22,6 +22,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: dd101e766f3ace541b2b2c49f0028c9e, type: 2}
   - {fileID: 11400000, guid: 783659d6907026340a515150df3f6564, type: 2}
   - {fileID: 11400000, guid: 783659d6907026340a515150df3f6564, type: 2}
+  - {fileID: 11400000, guid: 028c4582559d65f4db124f3d1574af42, type: 2}
+  - {fileID: 11400000, guid: 028c4582559d65f4db124f3d1574af42, type: 2}
+  - {fileID: 11400000, guid: fad782cc2f4b6d9469fbe260dfdee954, type: 2}
+  - {fileID: 11400000, guid: fad782cc2f4b6d9469fbe260dfdee954, type: 2}
+  - {fileID: 11400000, guid: fad782cc2f4b6d9469fbe260dfdee954, type: 2}
   deckDescription: Has basic spells of each kind. Great for demonstrating card effects
     in game dev videos
   starterTypes: 000000000100000002000000030000000400000005000000060000000700000008000000

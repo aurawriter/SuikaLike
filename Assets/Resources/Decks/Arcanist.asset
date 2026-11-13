@@ -16,12 +16,13 @@ MonoBehaviour:
   cards:
   - {fileID: 11400000, guid: 0cf4521a5e35aba488663e5510362368, type: 2}
   - {fileID: 11400000, guid: 0cf4521a5e35aba488663e5510362368, type: 2}
-  - {fileID: 11400000, guid: 64de64cbfdd323a4f9106f8b7e4d2276, type: 2}
+  - {fileID: 11400000, guid: 36a797c094be0454cb341779b0b00b06, type: 2}
+  - {fileID: 11400000, guid: 36a797c094be0454cb341779b0b00b06, type: 2}
   - {fileID: 11400000, guid: df53a296fb0b24c4f92a3641598a2e68, type: 2}
   - {fileID: 11400000, guid: df53a296fb0b24c4f92a3641598a2e68, type: 2}
+  - {fileID: 11400000, guid: 09252237147ac5049bfc5da0c1cdc89f, type: 2}
+  - {fileID: 11400000, guid: 09252237147ac5049bfc5da0c1cdc89f, type: 2}
   - {fileID: 11400000, guid: 64de64cbfdd323a4f9106f8b7e4d2276, type: 2}
-  - {fileID: 11400000, guid: 36a797c094be0454cb341779b0b00b06, type: 2}
-  - {fileID: 11400000, guid: 36a797c094be0454cb341779b0b00b06, type: 2}
-  - {fileID: 11400000, guid: 36a797c094be0454cb341779b0b00b06, type: 2}
-  deckDescription: 'Basic Mage! '
+  - {fileID: 11400000, guid: 783659d6907026340a515150df3f6564, type: 2}
+  deckDescription: 'Versatile spellcaster who can adapt to whatever the battle demands! '
   starterTypes: 00000000

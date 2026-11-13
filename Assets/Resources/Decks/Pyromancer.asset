@@ -16,12 +16,14 @@ MonoBehaviour:
   cards:
   - {fileID: 11400000, guid: dec89429436f6124ea98541bbd0cd7e7, type: 2}
   - {fileID: 11400000, guid: dec89429436f6124ea98541bbd0cd7e7, type: 2}
-  - {fileID: 11400000, guid: 34d2ad01f07a76a46a5b50d9dcbe45ad, type: 2}
-  - {fileID: 11400000, guid: 34d2ad01f07a76a46a5b50d9dcbe45ad, type: 2}
   - {fileID: 11400000, guid: fb5c7f603742e5e4b801fcdd983af2e4, type: 2}
   - {fileID: 11400000, guid: fb5c7f603742e5e4b801fcdd983af2e4, type: 2}
-  - {fileID: 11400000, guid: 061a2713214e2f04584ec2a72cbe8d0c, type: 2}
-  - {fileID: 11400000, guid: 061a2713214e2f04584ec2a72cbe8d0c, type: 2}
-  - {fileID: 11400000, guid: 061a2713214e2f04584ec2a72cbe8d0c, type: 2}
-  deckDescription: Fire Mage! Good for crits!
+  - {fileID: 11400000, guid: 34d2ad01f07a76a46a5b50d9dcbe45ad, type: 2}
+  - {fileID: 11400000, guid: 34d2ad01f07a76a46a5b50d9dcbe45ad, type: 2}
+  - {fileID: 11400000, guid: cb142c1e81084aa42844b6ac145d49b8, type: 2}
+  - {fileID: 11400000, guid: cb142c1e81084aa42844b6ac145d49b8, type: 2}
+  - {fileID: 11400000, guid: 0cf4521a5e35aba488663e5510362368, type: 2}
+  - {fileID: 11400000, guid: 64de64cbfdd323a4f9106f8b7e4d2276, type: 2}
+  deckDescription: An explosive mage who builds towards powerful critical strikes
+    and burning foes.
   starterTypes: 01000000

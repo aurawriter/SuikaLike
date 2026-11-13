@@ -15,13 +15,15 @@ MonoBehaviour:
   deckName: Cryomancer
   cards:
   - {fileID: 11400000, guid: 028c4582559d65f4db124f3d1574af42, type: 2}
-  - {fileID: 11400000, guid: 5fadbb340d260ba448dce5a6e0da7551, type: 2}
-  - {fileID: 11400000, guid: 5fadbb340d260ba448dce5a6e0da7551, type: 2}
-  - {fileID: 11400000, guid: 7b25db9ccb53f4e4c9f8a01411e9e9c3, type: 2}
-  - {fileID: 11400000, guid: 7b25db9ccb53f4e4c9f8a01411e9e9c3, type: 2}
+  - {fileID: 11400000, guid: 028c4582559d65f4db124f3d1574af42, type: 2}
   - {fileID: 11400000, guid: 8a9945d9c5846784480e305afcdd12f0, type: 2}
   - {fileID: 11400000, guid: 8a9945d9c5846784480e305afcdd12f0, type: 2}
-  - {fileID: 11400000, guid: ce1f48f191e056c4c85304e593f7614b, type: 2}
-  - {fileID: 11400000, guid: ce1f48f191e056c4c85304e593f7614b, type: 2}
-  deckDescription: Freeze your enemies in their tracks
+  - {fileID: 11400000, guid: 5fadbb340d260ba448dce5a6e0da7551, type: 2}
+  - {fileID: 11400000, guid: 5fadbb340d260ba448dce5a6e0da7551, type: 2}
+  - {fileID: 11400000, guid: 7f6a7c29309f512448a74956250bd1c9, type: 2}
+  - {fileID: 11400000, guid: 7f6a7c29309f512448a74956250bd1c9, type: 2}
+  - {fileID: 11400000, guid: 0cf4521a5e35aba488663e5510362368, type: 2}
+  - {fileID: 11400000, guid: 64de64cbfdd323a4f9106f8b7e4d2276, type: 2}
+  deckDescription: Chilly controller who freezes enemies in place and creates safe
+    opportunities to attack,
   starterTypes: 02000000
