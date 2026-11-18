@@ -74,31 +74,30 @@ public class GridManager : MonoBehaviour
 
     public void UpdateSpell(GameObject spell, Card cardData)
     {
-        spell.GetComponent <MergeWeapon>().level = cardData.level;
-        if(cardData is DamageCard damageCard && spell.GetComponent<MergeWeapon>() is DamageWeapon damageWeapon )
+        MergeWeapon weapon =
+        spell.GetComponent<MergeWeapon>();
+
+        if (weapon == null)
         {
-            damageWeapon.normalDamage = damageCard.normalDamage;
-            damageWeapon.criticalDamage = damageCard.criticalDamage;
-            damageWeapon.damageTargeting = damageCard.damageTargeting;
-            damageWeapon.damageDistribution = damageCard.damageDistribution;
+            Debug.LogError(
+                $"Spell prefab '{spell.name}' has no MergeWeapon component.",
+                spell
+            );
+
+        return;
         }
 
-        /*if (cardData is ArmorDamageCard armorDamageCard && spell.GetComponent<MergeWeapon>() is DamageWeapon armorDamageWeapon)
-        {
-            armorDamageWeapon.normalDamage = playerManager.currentArmor;
-            armorDamageWeapon.criticalDamage = (int)(playerManager.currentArmor * 1.5);
-        }*/
+        weapon.cardData = cardData;
+        weapon.level = cardData.level;
 
-        if (cardData is HealingCard healingCard && spell.GetComponent<MergeWeapon>() is HealWeapon healingWeapon)
-        {
-            healingWeapon.normalHealing = healingCard.normalHealing;
-            healingWeapon.criticalHealing = healingCard.criticalHealing;
-        }
+        weapon.weaponType =
+            new List<CardType>(cardData.cardType);
 
-        if (cardData is ArmorCard armorCard && spell.GetComponent<MergeWeapon>() is ArmorWeapon armorWeapon)
-        {
-            armorWeapon.normalArmor = armorCard.normalArmor;
-            armorWeapon.criticalArmor = armorCard.criticalArmor;
-        }
+        weapon.transform.localScale =
+            new Vector3(
+                cardData.level,
+                cardData.level,
+                cardData.level
+            );
     }
 }

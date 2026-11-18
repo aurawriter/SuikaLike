@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3136dd36530ef33498e8de16aa7d4361, type: 3}
+  m_Script: {fileID: 11500000, guid: c2220530aa330604d9a2a348d73790fb, type: 3}
   m_Name: Cinder 2
   m_EditorClassIdentifier: Assembly-CSharp::MergeMage.ConditionCard
   spellPrefab: {fileID: 2985603598368906665, guid: 1312ce9dbb0d78a47b36a833a775780a, type: 3}
@@ -19,9 +19,13 @@ MonoBehaviour:
   level: 3
   effect: Burn the victim
   isRewardCard: 1
-  priorityTarget: 0
-  damageTargeting: 1
-  damageDistribution: 0
-  normalDamage: 1
-  criticalDamage: 1
-  conditions: 00000000
+  effects:
+  - rid: 2192804825907593275
+  references:
+    version: 2
+    RefIds:
+    - rid: 2192804825907593275
+      type: {class: ApplyConditionEffect, ns: MergeMage, asm: Assembly-CSharp}
+      data:
+        conditions: 00000000
+        targeting: 1

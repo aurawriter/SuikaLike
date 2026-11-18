@@ -9,18 +9,28 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5aa17733e61d7845a80fd4248555810, type: 3}
-  m_Name: Sunburst2
+  m_Script: {fileID: 11500000, guid: c2220530aa330604d9a2a348d73790fb, type: 3}
+  m_Name: Sunburst 1
   m_EditorClassIdentifier: Assembly-CSharp::MergeMage.DamageCard
   spellPrefab: {fileID: 2985603598368906665, guid: 15a49e6c8081b5640952ac755cc98a90, type: 3}
   cardName: Sunburst
   cardType: 08000000
   rarity: 0
-  level: 3
+  level: 2
   effect: If you crit, deal less damage. Split amongst enemies.
   isRewardCard: 1
-  priorityTarget: 2
-  damageTargeting: 0
-  damageDistribution: 1
-  normalDamage: 9
-  criticalDamage: 3
+  effects:
+  - rid: 2192804825907593280
+  references:
+    version: 2
+    RefIds:
+    - rid: 2192804825907593280
+      type: {class: DealDamageEffect, ns: MergeMage, asm: Assembly-CSharp}
+      data:
+        valueSource: 0
+        normalDamage: 9
+        criticalDamage: 3
+        normalScaling: 0
+        criticalScaling: 0
+        targeting: 0
+        distribution: 1

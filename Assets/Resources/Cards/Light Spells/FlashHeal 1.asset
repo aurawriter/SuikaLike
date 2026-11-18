@@ -9,13 +9,23 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f6f4e51e8a13124c91838067a5cf2a1, type: 3}
+  m_Script: {fileID: 11500000, guid: c2220530aa330604d9a2a348d73790fb, type: 3}
   m_Name: FlashHeal 1
   m_EditorClassIdentifier: 
   spellPrefab: {fileID: 2985603598368906665, guid: 72379b5557fd5f34b86368717ec010e8, type: 3}
   cardName: Flash Heal
   cardType: 08000000
+  rarity: 0
   level: 2
   effect: Restores health.
-  normalHealing: 2
-  criticalHealing: 5
+  isRewardCard: 1
+  effects:
+  - rid: 2192804825907593278
+  references:
+    version: 2
+    RefIds:
+    - rid: 2192804825907593278
+      type: {class: HealEffect, ns: MergeMage, asm: Assembly-CSharp}
+      data:
+        normalHealing: 2
+        criticalHealing: 5

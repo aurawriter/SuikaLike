@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b04f73ee1c15ed54b8f4963dd47f4eed, type: 3}
+  m_Script: {fileID: 11500000, guid: c2220530aa330604d9a2a348d73790fb, type: 3}
   m_Name: Ward 2
   m_EditorClassIdentifier: Assembly-CSharp::MergeMage.ArmorCard
   spellPrefab: {fileID: 2985603598368906665, guid: dd5599fd3d20b8e41916ac0080aafda7, type: 3}
@@ -19,10 +19,15 @@ MonoBehaviour:
   level: 3
   effect: Gain Temporary Armor
   isRewardCard: 1
-  priorityTarget: 0
-  damageTargeting: 0
-  damageDistribution: 0
-  normalArmor: 0
-  criticalArmor: 0
-  temporaryNormalArmor: 6
-  temporaryCriticalArmor: 12
+  effects:
+  - rid: 2192804825907593272
+  references:
+    version: 2
+    RefIds:
+    - rid: 2192804825907593272
+      type: {class: GainArmorEffect, ns: MergeMage, asm: Assembly-CSharp}
+      data:
+        normalArmor: 0
+        criticalArmor: 0
+        temporaryNormalArmor: 6
+        temporaryCriticalArmor: 12

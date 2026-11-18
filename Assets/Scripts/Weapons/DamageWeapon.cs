@@ -13,13 +13,19 @@ public class DamageWeapon : MergeWeapon
    public override void Merge(MergeWeapon otherObject)
     {
         hasMerged = true;
-
-        battleMan.QueueDamage(
-            normalDamage * level,
-            criticalDamage * level, 
-            conditions,
-            damageTargeting,
-            damageDistribution);
+        if(cardData != null && cardData.effects.Count > 0)
+        {
+            ExecuteCardEffects();
+        }
+        else 
+        {
+            battleMan.QueueDamage(
+                normalDamage * level,
+                criticalDamage * level, 
+                conditions,
+                damageTargeting,
+                damageDistribution);
+        }
         int newLevel = level + 1;
         GameObject mergedObject = Instantiate(gameObject, transform.position, transform.rotation);
         mergedObject.GetComponent<MergeWeapon>().level = newLevel;

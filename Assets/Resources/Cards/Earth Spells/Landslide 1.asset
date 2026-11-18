@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0f3ef34abd1cd974ebd945b57bde4a12, type: 3}
+  m_Script: {fileID: 11500000, guid: c2220530aa330604d9a2a348d73790fb, type: 3}
   m_Name: Landslide 1
   m_EditorClassIdentifier: 
   spellPrefab: {fileID: 2985603598368906665, guid: d039d2811a2c9884f8b165bda5c178f4, type: 3}
@@ -19,8 +19,18 @@ MonoBehaviour:
   level: 2
   effect: Deals damage based on armor.
   isRewardCard: 1
-  priorityTarget: 0
-  damageTargeting: 1
-  damageDistribution: 0
-  normalDamage: 0
-  criticalDamage: 0
+  effects:
+  - rid: 2192804825907593274
+  references:
+    version: 2
+    RefIds:
+    - rid: 2192804825907593274
+      type: {class: DealDamageEffect, ns: MergeMage, asm: Assembly-CSharp}
+      data:
+        valueSource: 1
+        normalDamage: 0
+        criticalDamage: 0
+        normalScaling: 1
+        criticalScaling: 1.5
+        targeting: 1
+        distribution: 0

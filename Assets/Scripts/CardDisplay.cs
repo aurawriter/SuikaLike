@@ -1,12 +1,12 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using MergeMage;
+
 public class CardDisplay : MonoBehaviour
 {
     public Card cardData;
+
     public Image cardImage;
     public TMP_Text nameText;
     public TMP_Text damageText;
@@ -15,11 +15,13 @@ public class CardDisplay : MonoBehaviour
     public TMP_Text critHealingText;
     public TMP_Text levelText;
     public TMP_Text cardEffect;
+
     public Image[] typeImages;
     public Image damageImage;
     public Image critDamageImage;
     public Image healingImage;
     public Image critHealingImage;
+
     public TMP_Text armorText;
     public TMP_Text critArmorText;
     public Image armorImage;
@@ -27,17 +29,19 @@ public class CardDisplay : MonoBehaviour
 
     private Color[] typeColors =
     {
-        new Color(1f,0.5f,1f), //Arcane
-        new Color(1f,0.5f,0f), //Fire
-        Color.cyan, //Frost
-        Color.magenta, //Shock
-        Color.gray, //Shadow
-        new Color(0.65f,0.45f,0.40f), //Earth
-        new Color(0f,0.5f,1f), //Water
-        new Color(0f,1f,.5f), //Wind
-        new Color(1f,1f,0f) //Light
+        new Color(1f, 0.5f, 1f),
+        new Color(1f, 0.5f, 0f),
+        Color.cyan,
+        Color.magenta,
+        Color.gray,
+        new Color(0.65f, 0.45f, 0.40f),
+        new Color(0f, 0.5f, 1f),
+        new Color(0f, 1f, 0.5f),
+        Color.yellow
     };
+
     public Sprite[] typeSymbols;
+
     public void UpdateCardDisplay()
     {
         if (cardData == null)
@@ -46,112 +50,263 @@ public class CardDisplay : MonoBehaviour
             return;
         }
 
-        if (cardData.cardType == null || cardData.cardType.Count == 0)
+        if (cardData.cardType == null ||
+            cardData.cardType.Count == 0)
         {
-            Debug.LogError($"Card '{cardData.cardName}' has no card type configured.", cardData);
+            Debug.LogError(
+                $"Card '{cardData.cardName}' has no card type.",
+                cardData
+            );
+
             return;
         }
 
-        //Update card image and damage images based on first card type
-        cardImage.color = typeColors[(int)cardData.cardType[0]];
-        //update type images
+        ResetEffectDisplay();
+
+        nameText.text = cardData.cardName;
+        levelText.text = cardData.level.ToString();
+        cardEffect.text = cardData.effect;
+
+        Color cardColor =
+            typeColors[(int)cardData.cardType[0]];
+
+        cardImage.color = cardColor;
+
         for (int i = 0; i < typeImages.Length; i++)
         {
             if (i < cardData.cardType.Count)
             {
                 typeImages[i].gameObject.SetActive(true);
-                typeImages[i].color = typeColors[(int)cardData.cardType[i]];
-                typeImages[i].sprite = typeSymbols[(int)cardData.cardType[i]];
+                typeImages[i].color =
+                    typeColors[(int)cardData.cardType[i]];
+
+                typeImages[i].sprite =
+                    typeSymbols[(int)cardData.cardType[i]];
             }
             else
             {
                 typeImages[i].gameObject.SetActive(false);
             }
         }
-        //Update the level text
-        nameText.text = cardData.cardName;
-        levelText.text = cardData.level.ToString();
-        cardEffect.text = cardData.effect;
-        //update the card based on what it does now:
-        if (cardData is DamageCard damageCard)
+
+        int normalDamage = 0;
+        int criticalDamage = 0;
+
+        int normalArmor = 0;
+        int criticalArmor = 0;
+
+        int temporaryNormalArmor = 0;
+        int temporaryCriticalArmor = 0;
+
+        int normalHealing = 0;
+        int criticalHealing = 0;
+
+        if (cardData.effects != null)
         {
-            if(cardData is ArmorDamageCard armorDamageCard)
+            foreach (CardEffect effect in cardData.effects)
             {
-                UpdateArmorDamageCardDisplay(armorDamageCard);
+                if (effect is DealDamageEffect damageEffect)
+                {
+                    normalDamage +=
+                        GetDamagePreview(damageEffect, false);
+
+                    criticalDamage +=
+                        GetDamagePreview(damageEffect, true);
+                }
+                else if (effect is GainArmorEffect armorEffect)
+                {
+                    normalArmor += armorEffect.normalArmor;
+                    criticalArmor += armorEffect.criticalArmor;
+
+                    temporaryNormalArmor +=
+                        armorEffect.temporaryNormalArmor;
+
+                    temporaryCriticalArmor +=
+                        armorEffect.temporaryCriticalArmor;
+                }
+                else if (effect is HealEffect healEffect)
+                {
+                    normalHealing += healEffect.normalHealing;
+                    criticalHealing += healEffect.criticalHealing;
+                }
             }
-            else  UpdateDamageCardDisplay(damageCard);
         }
-        if (cardData is HealingCard healingCard)
+
+        if (normalDamage != 0 || criticalDamage != 0)
         {
-            UpdateHealingCardDisplay(healingCard);
+            ShowDamage(
+                normalDamage,
+                criticalDamage,
+                cardColor
+            );
         }
-        if (cardData is ArmorCard armorCard)
+
+        if (normalArmor != 0 ||
+            criticalArmor != 0 ||
+            temporaryNormalArmor != 0 ||
+            temporaryCriticalArmor != 0)
         {
-            UpdateArmorCardDisplay(armorCard); 
+            ShowArmor(
+                normalArmor,
+                criticalArmor,
+                temporaryNormalArmor,
+                temporaryCriticalArmor,
+                cardColor
+            );
+        }
+
+        if (normalHealing != 0 || criticalHealing != 0)
+        {
+            ShowHealing(
+                normalHealing,
+                criticalHealing,
+                cardColor
+            );
         }
     }
-    public void UpdateDamageCardDisplay(DamageCard damageCard)
-    {
 
+    private void ResetEffectDisplay()
+    {
+        damageImage.gameObject.SetActive(false);
+        critDamageImage.gameObject.SetActive(false);
+        damageText.gameObject.SetActive(false);
+        critDamageText.gameObject.SetActive(false);
+
+        armorImage.gameObject.SetActive(false);
+        critArmorImage.gameObject.SetActive(false);
+        armorText.gameObject.SetActive(false);
+        critArmorText.gameObject.SetActive(false);
+
+        healingImage.gameObject.SetActive(false);
+        critHealingImage.gameObject.SetActive(false);
+        healingText.gameObject.SetActive(false);
+        critHealingText.gameObject.SetActive(false);
+
+        damageText.text = "";
+        critDamageText.text = "";
+        armorText.text = "";
+        critArmorText.text = "";
+        healingText.text = "";
+        critHealingText.text = "";
+
+        armorText.color = Color.white;
+        critArmorText.color = Color.white;
+    }
+
+    private void ShowDamage(
+        int normalDamage,
+        int criticalDamage,
+        Color color)
+    {
         damageImage.gameObject.SetActive(true);
         critDamageImage.gameObject.SetActive(true);
         damageText.gameObject.SetActive(true);
         critDamageText.gameObject.SetActive(true);
 
-        damageImage.color = typeColors[(int)cardData.cardType[0]];
-        critDamageImage.color = typeColors[(int)cardData.cardType[0]];
-        damageText.text = damageCard.normalDamage.ToString();
-        critDamageText.text = damageCard.criticalDamage.ToString();
-    }
+        damageImage.color = color;
+        critDamageImage.color = color;
 
-    public void UpdateArmorDamageCardDisplay(DamageCard damageCard)
-    {
-
-        damageImage.gameObject.SetActive(true);
-        critDamageImage.gameObject.SetActive(true);
-        damageText.gameObject.SetActive(true);
-        critDamageText.gameObject.SetActive(true);
-
-        damageImage.color = typeColors[(int)cardData.cardType[0]];
-        critDamageImage.color = typeColors[(int)cardData.cardType[0]];
-        PlayerManager playerManager = FindObjectOfType<PlayerManager>();
-        damageText.text = playerManager.currentArmor.ToString();
-        int criticalDamage = (int)(playerManager.currentArmor * 1.5);
+        damageText.text = normalDamage.ToString();
         critDamageText.text = criticalDamage.ToString();
     }
 
-    public void UpdateHealingCardDisplay(HealingCard healingCard)
+    private void ShowArmor(
+        int normalArmor,
+        int criticalArmor,
+        int temporaryNormalArmor,
+        int temporaryCriticalArmor,
+        Color color)
     {
+        armorImage.gameObject.SetActive(true);
+        critArmorImage.gameObject.SetActive(true);
+        armorText.gameObject.SetActive(true);
+        critArmorText.gameObject.SetActive(true);
 
+        armorImage.color = color;
+        critArmorImage.color = color;
+
+        armorText.text =
+            (normalArmor + temporaryNormalArmor).ToString();
+
+        critArmorText.text =
+            (criticalArmor + temporaryCriticalArmor).ToString();
+
+        if (temporaryNormalArmor > 0 ||
+            temporaryCriticalArmor > 0)
+        {
+            armorText.color = Color.cyan;
+            critArmorText.color = Color.cyan;
+        }
+    }
+
+    private void ShowHealing(
+        int normalHealing,
+        int criticalHealing,
+        Color color)
+    {
         healingImage.gameObject.SetActive(true);
         critHealingImage.gameObject.SetActive(true);
         healingText.gameObject.SetActive(true);
         critHealingText.gameObject.SetActive(true);
 
+        healingImage.color = color;
+        critHealingImage.color = color;
 
-        healingImage.color = typeColors[(int)cardData.cardType[0]];
-        critHealingImage.color = typeColors[(int)cardData.cardType[0]];
-        healingText.text = healingCard.normalHealing.ToString();
-        critHealingText.text = healingCard.criticalHealing.ToString();
+        healingText.text = normalHealing.ToString();
+        critHealingText.text = criticalHealing.ToString();
     }
 
-    public void UpdateArmorCardDisplay(ArmorCard armorCard)
+    private int GetDamagePreview(
+        DealDamageEffect effect,
+        bool critical)
     {
-        armorImage.gameObject.SetActive(true);
-        armorText.gameObject.SetActive(true);
-        critArmorText.gameObject.SetActive(true);
-        critArmorImage.gameObject.SetActive(true);
+        int baseDamage = critical
+            ? effect.criticalDamage
+            : effect.normalDamage;
 
-        armorImage.color = typeColors[(int)cardData.cardType[0]];
-        critArmorImage.color = typeColors[(int)cardData.cardType[0]];
-        int totalArmor = armorCard.normalArmor + armorCard.temporaryNormalArmor;
-        int totalCritArmor = armorCard.criticalArmor + armorCard.temporaryCriticalArmor;
-        if (armorCard.temporaryNormalArmor > 0)
-        { 
-            armorText.color = Color.cyan;
-            critArmorText.color = Color.cyan;
+        float scaling = critical
+            ? effect.criticalScaling
+            : effect.normalScaling;
+
+        int sourceValue = 0;
+
+        PlayerManager player =
+            FindAnyObjectByType<PlayerManager>();
+
+        HandManager hand =
+            FindAnyObjectByType<HandManager>();
+
+        switch (effect.valueSource)
+        {
+            case DamageValueSource.CurrentArmor:
+                if (player != null)
+                    sourceValue = player.currentArmor;
+                break;
+
+            case DamageValueSource.CurrentHealth:
+                if (player != null)
+                    sourceValue = player.currentHealth;
+                break;
+
+            case DamageValueSource.MissingHealth:
+                if (player != null)
+                {
+                    sourceValue =
+                        player.playerHealth -
+                        player.currentHealth;
+                }
+                break;
+
+            case DamageValueSource.HandSize:
+                if (hand != null)
+                    sourceValue = hand.cardsInHand.Count;
+                break;
         }
-        armorText.text = totalArmor.ToString();
-        critArmorText.text = totalCritArmor.ToString();
+
+        int result = Mathf.RoundToInt(
+            baseDamage + sourceValue * scaling
+        );
+
+        return result * cardData.level;
     }
 }

@@ -6,6 +6,9 @@ using MergeMage;
 
 public class MergeWeapon : MonoBehaviour
 {
+
+    public Card cardData;
+
     public List<CardType> weaponType;
     public int level;
    // public List<Color> colors;
@@ -79,13 +82,30 @@ public class MergeWeapon : MonoBehaviour
     {
         hasMerged = true;
 
+        ExecuteCardEffects();
+
         int newLevel = level + 1;
-        GameObject mergedObject = Instantiate(gameObject, transform.position, transform.rotation);
-        mergedObject.GetComponent<MergeWeapon>().level = newLevel;
-        mergedObject.gameObject.transform.localScale = new Vector3(newLevel,newLevel,newLevel);
-        mergedObject.GetComponent<MergeWeapon>().created = true;
+
+        GameObject mergedObject =
+            Instantiate(
+                gameObject,
+                transform.position,
+                transform.rotation
+            );
+
+        MergeWeapon newWeapon =
+            mergedObject.GetComponent<MergeWeapon>();
+
+        newWeapon.level = newLevel;
+        newWeapon.cardData = cardData;
+        newWeapon.created = true;
+
+        mergedObject.transform.localScale =
+            new Vector3(newLevel, newLevel, newLevel);
+
         Destroy(otherObject.gameObject);
         Destroy(gameObject);
+
         battleMan.merges++;
         handMan.ResetCooldown();
     }
@@ -93,6 +113,39 @@ public class MergeWeapon : MonoBehaviour
     {
         audioSource.PlayOneShot(audioClip);
     }
-   
+   protected void ExecuteCardEffects()
+    {
+        if (cardData == null)
+        {
+            Debug.LogError(
+                $"{gameObject.name} has no Card data."
+            );
 
-}
+            return;
+        }
+
+        if (cardData.effects == null ||
+            cardData.effects.Count == 0)
+        {
+            Debug.LogWarning(
+                $"{cardData.cardName} has no effects."
+            );
+
+            return;
+        }
+
+        foreach (CardEffect effect in cardData.effects)
+        {
+            if (effect == null)
+                continue;
+
+            Debug.Log(
+                $"Executing {effect.GetType().Name} " +
+                $"for {cardData.cardName}"
+            );
+
+            effect.Execute(this);
+        }
+    }
+   }
+

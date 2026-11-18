@@ -1,4 +1,4 @@
-using System.Collections;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -52,22 +52,25 @@ namespace MergeMage
    
     public class Card : ScriptableObject
     {
+        [Header ("Basic Card Information")]
         public GameObject spellPrefab;
         public string cardName;
         public List<CardType> cardType;
         public CardRarity rarity;
         public int level;
+        [TextArea]
         public string effect;
         // May be useful if I want to make cards appear not in the reward pool but somewhere else
         public bool isRewardCard = true;
+       [Header("Effect System")]
+       [SerializeReference] public List<CardEffect> effects = new List<CardEffect>();
        
-        //If I implement more than one enemy on screen at a time, a potential way to do targeting is by card.
-        public PriorityTarget priorityTarget;
-        public DamageTargeting damageTargeting = DamageTargeting.AllEnemies;
-        public DamageDistribution damageDistribution = DamageDistribution.PerTarget;
+       
         public virtual void Awake()
         {
            
         }
     }
+
+    
 }
