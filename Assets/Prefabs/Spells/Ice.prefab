@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2922844149983892445}
   - component: {fileID: 654566365130861477}
   - component: {fileID: 222668298332839566}
-  - component: {fileID: 1730404413964603594}
+  - component: {fileID: 7387739701560232229}
   m_Layer: 0
   m_Name: Ice
   m_TagString: Spell
@@ -304,7 +304,7 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &1730404413964603594
+--- !u!114 &7387739701560232229
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -313,9 +313,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 2985603598368906665}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4c45ab28630baf045a5ec7811fed18ca, type: 3}
+  m_Script: {fileID: 11500000, guid: c75074fba7da2cb4bb07dce1fd6690aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DamageWeapon
+  m_EditorClassIdentifier: Assembly-CSharp::MergeWeapon
+  cardData: {fileID: 0}
   weaponType: 
   level: 0
   requiredTime: 5
@@ -327,11 +328,7 @@ MonoBehaviour:
   handMan: {fileID: 0}
   battleMan: {fileID: 0}
   created: 0
-  normalDamage: 0
-  criticalDamage: 0
-  damageTargeting: 0
-  damageDistribution: 0
-  conditions: 
+  drawPileMan: {fileID: 0}
 --- !u!1 &8616192999608882473
 GameObject:
   m_ObjectHideFlags: 0

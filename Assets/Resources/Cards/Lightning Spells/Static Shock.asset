@@ -21,11 +21,25 @@ MonoBehaviour:
   isRewardCard: 1
   effects:
   - rid: 2192804825907593281
+  - rid: 4879139350939959369
   references:
     version: 2
     RefIds:
     - rid: 2192804825907593281
       type: {class: ApplyConditionEffect, ns: MergeMage, asm: Assembly-CSharp}
       data:
-        conditions: 02000000
+        conditions:
+        - condition: 2
+          amount: 0
+          scalesWithLevel: 1
+        target: 2
+    - rid: 4879139350939959369
+      type: {class: DealDamageEffect, ns: MergeMage, asm: Assembly-CSharp}
+      data:
+        valueSource: 0
+        normalDamage: 1
+        criticalDamage: 1
+        normalScaling: 0
+        criticalScaling: 0
         targeting: 1
+        distribution: 0

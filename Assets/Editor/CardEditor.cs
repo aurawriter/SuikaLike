@@ -88,32 +88,14 @@ public class CardEditor : Editor
 {
     GenericMenu menu = new GenericMenu();
 
-    menu.AddItem(
-        new GUIContent("Deal Damage"),
-        false,
-        () => AddEffect(new DealDamageEffect())
-    );
-
-    menu.AddItem(
-        new GUIContent("Gain Armor"),
-        false,
-        () => AddEffect(new GainArmorEffect())
-    );
-
-    menu.AddItem(
-        new GUIContent("Heal"),
-        false,
-        () => AddEffect(new HealEffect())
-    );
-
-    menu.AddItem(
-        new GUIContent("Apply Condition"),
-        false,
-        () => AddEffect(new ApplyConditionEffect())
-    );
-
+    menu.AddItem(new GUIContent("Deal Damage"),false,() => AddEffect(new DealDamageEffect()));
+    menu.AddItem(new GUIContent("Gain Armor"),false,() => AddEffect(new GainArmorEffect()));
+    menu.AddItem(new GUIContent("Heal"),false,() => AddEffect(new HealEffect()));
+    menu.AddItem(new GUIContent("Apply Condition"),false,() => AddEffect(new ApplyConditionEffect()));
+    menu.AddItem(new GUIContent("Draw Cards"),false,() => AddEffect(new DrawCardsEffect()));
+    menu.AddItem(new GUIContent("Damage Self"),false,() => AddEffect(new DamageSelfEffect()));
     menu.ShowAsContext();
-}
+   }
 
         serializedObject.ApplyModifiedProperties();
     }

@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2220530aa330604d9a2a348d73790fb, type: 3}
+  m_Name: Cauterize 1
+  m_EditorClassIdentifier: Assembly-CSharp::MergeMage.Card
+  spellPrefab: {fileID: 2985603598368906665, guid: 1312ce9dbb0d78a47b36a833a775780a, type: 3}
+  cardName: Cauterize
+  cardType: 01000000
+  rarity: 1
+  level: 2
+  effect: Heal, but apply Burn to yourself.
+  isRewardCard: 1
+  effects:
+  - rid: 4879139350939959362
+  - rid: 4879139350939959363
+  references:
+    version: 2
+    RefIds:
+    - rid: 4879139350939959362
+      type: {class: HealEffect, ns: MergeMage, asm: Assembly-CSharp}
+      data:
+        normalHealing: 3
+        criticalHealing: 6
+    - rid: 4879139350939959363
+      type: {class: ApplyConditionEffect, ns: MergeMage, asm: Assembly-CSharp}
+      data:
+        conditions:
+        - condition: 0
+          amount: 3
+          scalesWithLevel: 0
+        target: 0

@@ -1,6 +1,4 @@
-using System.Collections;
 using System.Collections.Generic;
-using UnityEngine.UI;
 using TMPro;
 using UnityEngine;
 using MergeMage;
@@ -11,41 +9,92 @@ public class BattleManager : MonoBehaviour
     {
         public int normalDamage;
         public int criticalDamage;
+
         public List<Conditions> conditions;
         public DamageTargeting targeting;
         public DamageDistribution distribution;
+
+        public bool usesTargetScaling;
+        public Conditions targetCondition;
+        public float normalScaling;
+        public float criticalScaling;
+        public int level;
+    }
+
+    private struct PendingCondition
+    {
+        public List<ConditionApplication> conditions;
+        public ConditionTarget target;
+        public int level;
     }
 
     public HandManager handManager;
     public PlayerManager playerManager;
     public Enemy[] enemies;
+
     public GameObject loseScreen;
     public GameObject winScreen;
+
     public int totalGoldReward;
+
     public int normalDamage;
     public int criticalDamage;
+
     public int normalHealing;
     public int criticalHealing;
+
     public int normalArmor;
     public int criticalArmor;
+
     public int temporaryNormalArmor;
     public int temporaryCriticalArmor;
+
+    public int normalSelfDamage;
+    public int criticalSelfDamage;
+
     public TextMeshProUGUI goldRewardText;
-    public bool isCrit = false;
-    public int merges = 0;
+
+    public bool isCrit;
+    public int merges;
+
     private readonly List<PendingDamage> pendingDamage = new List<PendingDamage>();
-    // Start is called before the first frame update
-    void Awake()
+
+    private readonly List<PendingCondition> pendingConditions = new List<PendingCondition>();
+
+    private void Awake()
     {
         playerManager = FindAnyObjectByType<PlayerManager>();
-        GameObject.FindWithTag("MapManager").SetActive(false);
-        FindAnyObjectByType<DeckManager>().FindCardManagers();
-        FindAnyObjectByType<DeckManager>().startBattleRun = true;
-        FindAnyObjectByType<HandManager>().locked = false;
-        FindAnyObjectByType<PlayerManager>().FindGoldCounter();
-        FindAnyObjectByType<PlayerManager>().FindHealthBar();
-        FindAnyObjectByType<PlayerManager>().FindArmorBar();
+
+        GameObject mapManager = GameObject.FindWithTag("MapManager");
+
+        if (mapManager != null)
+        {
+            mapManager.SetActive(false);
+        }
+
+        DeckManager deckManager = FindAnyObjectByType<DeckManager>();
+
+        if (deckManager != null)
+        {
+            deckManager.FindCardManagers();
+            deckManager.startBattleRun = true;
+        }
+
+        handManager = FindAnyObjectByType<HandManager>();
+
+        if (handManager != null)
+        {
+            handManager.locked = false;
+        }
+
+        if (playerManager != null)
+        {
+            playerManager.FindGoldCounter();
+            playerManager.FindHealthBar();
+            playerManager.FindArmorBar();
+        }
     }
+
     public void QueueDamage(
         int normalDamageAmount,
         int criticalDamageAmount,
@@ -53,37 +102,81 @@ public class BattleManager : MonoBehaviour
         DamageTargeting targeting,
         DamageDistribution distribution)
     {
-        int flowAmount = 0;
-        foreach (Conditions condition in playerManager.conditions)
-        {
-            if (condition == Conditions.Flow)
-            {
-                flowAmount++;
-            }
-        }
-        normalDamage += normalDamageAmount;
-        normalDamage += flowAmount;
-        criticalDamage += criticalDamageAmount;
-        criticalDamage += flowAmount;
+        int flowAmount = GetPlayerConditionCount(Conditions.Flow);
+
+        int queuedNormalDamage = normalDamageAmount + flowAmount;
+
+        int queuedCriticalDamage = criticalDamageAmount + flowAmount;
+
+        normalDamage += queuedNormalDamage;
+        criticalDamage += queuedCriticalDamage;
+
         pendingDamage.Add(new PendingDamage
         {
-            normalDamage = normalDamageAmount,
-            criticalDamage = criticalDamageAmount,
-            conditions = conditions,
+            normalDamage = queuedNormalDamage,
+            criticalDamage = queuedCriticalDamage,
+            conditions = conditions ??
+            new List<Conditions>(),
             targeting = targeting,
-            distribution = distribution
+            distribution = distribution,
+            usesTargetScaling = false,
+            targetCondition = Conditions.Burn,
+            normalScaling = 0f,
+            criticalScaling = 0f,
+            level = 1
+        });
+    }
+
+    public void QueueTargetScaledDamage(
+        int normalBaseDamage,
+        int criticalBaseDamage,
+        Conditions targetCondition,
+        float normalScaling,
+        float criticalScaling,
+        int level,
+        DamageTargeting targeting,
+        DamageDistribution distribution)
+    {
+        pendingDamage.Add(new PendingDamage
+        {
+            normalDamage = normalBaseDamage,
+            criticalDamage = criticalBaseDamage,
+            conditions = new List<Conditions>(),
+            targeting = targeting,
+            distribution = distribution,
+            usesTargetScaling = true,
+            targetCondition = targetCondition,
+            normalScaling = normalScaling,
+            criticalScaling = criticalScaling,
+            level = level
+        });
+    }
+
+    public void QueueSelfDamage(
+        int normalDamageAmount,
+        int criticalDamageAmount)
+    {
+        normalSelfDamage += normalDamageAmount;
+        criticalSelfDamage += criticalDamageAmount;
+    }
+
+    public void QueueConditions(
+        List<ConditionApplication> conditions,
+        ConditionTarget target,
+        int level)
+    {
+        pendingConditions.Add(new PendingCondition
+        {
+            conditions = conditions ?? new List<ConditionApplication>(),
+            target = target,
+            level = level
         });
     }
 
     public void DoCardEffect(Enemy[] targets)
     {
-        Debug.Log(normalHealing);
-        Debug.Log(criticalHealing);
-        if(merges>1)
-        {
-            isCrit = true;
-        }
-        Debug.Log("Deal Damage!");
+        isCrit = merges > 1;
+
         foreach (PendingDamage damage in pendingDamage)
         {
             ApplyDamage(damage, targets, isCrit);
@@ -91,14 +184,35 @@ public class BattleManager : MonoBehaviour
 
         if (pendingDamage.Count == 0 && (normalDamage != 0 || criticalDamage != 0))
         {
-            ApplyDamage(new PendingDamage
-            {
-                normalDamage = normalDamage,
-                criticalDamage = criticalDamage,
-                conditions = new List<Conditions>(),
-                targeting = DamageTargeting.AllEnemies,
-                distribution = DamageDistribution.PerTarget
-            }, targets, isCrit);
+            ApplyDamage(
+                new PendingDamage
+                {
+                    normalDamage = normalDamage,
+                    criticalDamage = criticalDamage,
+                    conditions = new List<Conditions>(),
+                    targeting = DamageTargeting.AllEnemies,
+                    distribution = DamageDistribution.PerTarget,
+                    usesTargetScaling = false,
+                    targetCondition = Conditions.Burn,
+                    normalScaling = 0f,
+                    criticalScaling = 0f,
+                    level = 1
+                },
+                targets,
+                isCrit
+            );
+        }
+
+        foreach (PendingCondition condition in pendingConditions)
+        {
+            ApplyPendingConditions(condition, targets);
+        }
+
+        int selfDamage = isCrit ? criticalSelfDamage : normalSelfDamage;
+
+        if (selfDamage > 0)
+        {
+            playerManager.TakeDamage(selfDamage);
         }
 
         if (isCrit)
@@ -106,7 +220,6 @@ public class BattleManager : MonoBehaviour
             playerManager.HealHealth(criticalHealing);
             playerManager.GainArmor(criticalArmor);
             playerManager.GainArmor(temporaryCriticalArmor);
-            Debug.Log("It was a critical, using all spells' critical damage!");
         }
         else
         {
@@ -114,27 +227,32 @@ public class BattleManager : MonoBehaviour
             playerManager.GainArmor(normalArmor);
             playerManager.GainArmor(temporaryNormalArmor);
         }
+
         normalDamage = 0;
         criticalDamage = 0;
+
         normalHealing = 0;
         criticalHealing = 0;
+
         normalArmor = 0;
         criticalArmor = 0;
+
+        temporaryNormalArmor = 0;
+        temporaryCriticalArmor = 0;
+
+        normalSelfDamage = 0;
+        criticalSelfDamage = 0;
+
         merges = 0;
         isCrit = false;
+
         pendingDamage.Clear();
+        pendingConditions.Clear();
     }
 
-    private void ApplyDamage(PendingDamage damage, Enemy[] targets, bool critical)
+    private void ApplyDamage(PendingDamage damage,Enemy[] targets,bool critical)
     {
-        List<Enemy> activeTargets = new List<Enemy>();
-        foreach (Enemy target in targets)
-        {
-            if (target != null && target.gameObject.activeInHierarchy && target.currentHealth > 0)
-            {
-                activeTargets.Add(target);
-            }
-        }
+        List<Enemy> activeTargets = GetActiveTargets(targets);
 
         if (activeTargets.Count == 0)
         {
@@ -143,65 +261,210 @@ public class BattleManager : MonoBehaviour
 
         if (damage.targeting == DamageTargeting.OneEnemy)
         {
-            int amount = critical ? damage.criticalDamage : damage.normalDamage;
-            if (damage.conditions.Count > 0 )
-            {
-                foreach (Conditions condition in damage.conditions)
-                {
-                    ConditionHandler.AddCondition(condition, null, activeTargets[0]);
-                }
-            }
-            activeTargets[0].TakeDamage(amount, critical);
+            Enemy target = activeTargets[0];
+
+            int amount = GetDamageAmount(damage, target, critical);
+
+            ApplyAttachedConditions(damage.conditions,target);
+
+            target.TakeDamage(amount, critical);
             return;
         }
 
-        int totalDamage = critical ? damage.criticalDamage : damage.normalDamage;
         if (damage.distribution == DamageDistribution.PerTarget)
         {
             foreach (Enemy target in activeTargets)
             {
-                if (damage.conditions.Count > 0)
-                {
-                    foreach (Conditions condition in damage.conditions)
-                    {
-                        ConditionHandler.AddCondition(condition, null, target);
-                    }
-                }
-                target.TakeDamage(totalDamage, critical);
+                int amount = GetDamageAmount(damage, target, critical);
+
+                ApplyAttachedConditions(damage.conditions,target);
+                target.TakeDamage(amount, critical);
+            }
+
+            return;
+        }
+
+        int totalDamage = 0;
+
+        foreach (Enemy target in activeTargets)
+        {
+            totalDamage += GetDamageAmount(damage, target, critical);
+        }
+
+        int damagePerTarget = totalDamage / activeTargets.Count;
+
+        int remainder = totalDamage % activeTargets.Count;
+
+        for (int i = 0; i < activeTargets.Count; i++)
+        {
+            int amount = damagePerTarget + (i < remainder ? 1 : 0);
+
+            ApplyAttachedConditions(damage.conditions,activeTargets[i]);
+            activeTargets[i].TakeDamage(amount, critical);
+        }
+    }
+
+    private int GetDamageAmount(PendingDamage damage,Enemy target,bool critical)
+    {
+        int baseDamage = critical ? damage.criticalDamage : damage.normalDamage;
+
+        if (!damage.usesTargetScaling)
+        {
+            return baseDamage;
+        }
+
+        float scaling = critical ? damage.criticalScaling : damage.normalScaling;
+
+        int conditionAmount = GetEnemyConditionCount(target,damage.targetCondition);
+
+        int scaledDamage = Mathf.RoundToInt((baseDamage + conditionAmount * scaling) * damage.level);
+
+        int flowBonus = GetPlayerConditionCount(Conditions.Flow);
+
+        return scaledDamage + flowBonus;
+    }
+
+    private void ApplyAttachedConditions(List<Conditions> conditions,Enemy target)
+    {
+        if (conditions == null)
+        {
+            return;
+        }
+
+        foreach (Conditions condition in conditions)
+        {
+            ConditionHandler.AddCondition(condition,null,target);
+        }
+    }
+
+    private void ApplyPendingConditions(PendingCondition pending,Enemy[] targets)
+    {
+        if (pending.target == ConditionTarget.Self)
+        {
+            foreach (ConditionApplication application in pending.conditions)
+            {
+                ApplyConditionToPlayer(application,pending.level);
             }
             return;
         }
 
-        int damagePerTarget = totalDamage / activeTargets.Count;
-        int remainder = totalDamage % activeTargets.Count;
-        for (int i = 0; i < activeTargets.Count; i++)
+        List<Enemy> activeTargets = GetActiveTargets(targets);
+
+        if (activeTargets.Count == 0)
         {
-            int amount = damagePerTarget + (i < remainder ? 1 : 0);
-            if (damage.conditions.Count > 0)
-            {
-                foreach (Conditions condition in damage.conditions)
-                {
-                    ConditionHandler.AddCondition(condition, null, activeTargets[i]);
-                }
-            }
-            activeTargets[i].TakeDamage(amount, critical);
+            return;
         }
+
+        if (pending.target == ConditionTarget.OneEnemy)
+        {
+            foreach (ConditionApplication application in pending.conditions)
+            {
+                ApplyConditionToEnemy(application,pending.level,activeTargets[0]);
+            }
+            return;
+        }
+
+        foreach (Enemy enemy in activeTargets)
+        {
+            foreach (ConditionApplication application in pending.conditions)
+            {
+                ApplyConditionToEnemy(application,pending.level,enemy);
+            }
+        }
+    }
+
+    private void ApplyConditionToPlayer(ConditionApplication application,int level)
+    {
+        int amount = application.GetAmount(level);
+        for (int i = 0; i < amount; i++)
+        {
+            ConditionHandler.AddCondition(application.condition,playerManager,null);
+        }
+    }
+
+    private void ApplyConditionToEnemy(ConditionApplication application,int level,Enemy enemy)
+    {
+        int amount = application.GetAmount(level);
+        for (int i = 0; i < amount; i++)
+        {
+            ConditionHandler.AddCondition(application.condition,null,enemy);
+        }
+    }
+
+    private List<Enemy> GetActiveTargets(Enemy[] targets)
+    {
+        List<Enemy> activeTargets = new List<Enemy>();
+
+        if (targets == null)
+        {
+            return activeTargets;
+        }
+
+        foreach (Enemy target in targets)
+        {
+            if (target != null && target.gameObject.activeInHierarchy && target.currentHealth > 0)
+            {
+                activeTargets.Add(target);
+            }
+        }
+
+        return activeTargets;
+    }
+
+    private int GetEnemyConditionCount(
+        Enemy target,
+        Conditions condition)
+    {
+        int count = 0;
+
+        foreach (Conditions targetCondition
+                 in target.conditions)
+        {
+            if (targetCondition == condition)
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    private int GetPlayerConditionCount(Conditions condition)
+    {
+        if (playerManager == null ||
+            playerManager.conditions == null)
+        {
+            return 0;
+        }
+
+        int count = 0;
+
+        foreach (Conditions playerCondition in playerManager.conditions)
+        {
+            if (playerCondition == condition)
+            {
+                count++;
+            }
+        }
+        return count;
     }
 
     public void Lose()
     {
         loseScreen.SetActive(true);
     }
+
     public void Win()
     {
-         CalculateGoldReward();
-         winScreen.SetActive(true);
-         FindObjectOfType<HandManager>().locked = true;
+        CalculateGoldReward();
+        winScreen.SetActive(true);
+        FindAnyObjectByType<HandManager>().locked = true;
     }
 
     public void CalculateGoldReward()
     {
         totalGoldReward = 0;
+
         foreach (Enemy enemy in enemies)
         {
             if (enemy != null)
@@ -211,10 +474,12 @@ public class BattleManager : MonoBehaviour
         }
         goldRewardText.text = totalGoldReward + " Gold";
     }
+
     public void ClearTemporaryArmor()
     {
         playerManager.currentArmor -= temporaryNormalArmor;
         playerManager.currentArmor -= temporaryCriticalArmor;
+
         temporaryNormalArmor = 0;
         temporaryCriticalArmor = 0;
     }

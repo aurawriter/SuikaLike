@@ -10,7 +10,8 @@ namespace MergeMage
         CurrentArmor,
         CurrentHealth,
         MissingHealth,
-        HandSize
+        HandSize,
+        TargetCondition
     }
 
     [Serializable]
@@ -18,6 +19,9 @@ namespace MergeMage
     {
         public DamageValueSource valueSource =
             DamageValueSource.Fixed;
+
+        public Conditions targetCondition =
+            Conditions.Burn;
 
         public int normalDamage;
         public int criticalDamage;
@@ -33,15 +37,36 @@ namespace MergeMage
 
         public override void Execute(MergeWeapon weapon)
         {
-            int sourceValue = GetSourceValue(weapon);
+            if (valueSource == DamageValueSource.TargetCondition)
+            {
+                weapon.battleMan.QueueTargetScaledDamage(
+                    normalDamage,
+                    criticalDamage,
+                    targetCondition,
+                    normalScaling,
+                    criticalScaling,
+                    weapon.level,
+                    targeting,
+                    distribution
+                );
 
-            int calculatedNormalDamage = Mathf.RoundToInt(
-                normalDamage + sourceValue * normalScaling
-            );
+                return;
+            }
 
-            int calculatedCriticalDamage = Mathf.RoundToInt(
-                criticalDamage + sourceValue * criticalScaling
-            );
+            int sourceValue =
+                GetSourceValue(weapon);
+
+            int calculatedNormalDamage =
+                Mathf.RoundToInt(
+                    normalDamage +
+                    sourceValue * normalScaling
+                );
+
+            int calculatedCriticalDamage =
+                Mathf.RoundToInt(
+                    criticalDamage +
+                    sourceValue * criticalScaling
+                );
 
             weapon.battleMan.QueueDamage(
                 calculatedNormalDamage * weapon.level,
@@ -57,14 +82,18 @@ namespace MergeMage
             switch (valueSource)
             {
                 case DamageValueSource.CurrentArmor:
-                    return weapon.battleMan.playerManager.currentArmor;
+                    return weapon.battleMan
+                        .playerManager.currentArmor;
 
                 case DamageValueSource.CurrentHealth:
-                    return weapon.battleMan.playerManager.currentHealth;
+                    return weapon.battleMan
+                        .playerManager.currentHealth;
 
                 case DamageValueSource.MissingHealth:
-                    return weapon.battleMan.playerManager.playerHealth -
-                           weapon.battleMan.playerManager.currentHealth;
+                    return weapon.battleMan
+                        .playerManager.playerHealth -
+                           weapon.battleMan
+                        .playerManager.currentHealth;
 
                 case DamageValueSource.HandSize:
                     return weapon.handMan.cardsInHand.Count;

@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2220530aa330604d9a2a348d73790fb, type: 3}
+  m_Name: ShortCircuit 1
+  m_EditorClassIdentifier: Assembly-CSharp::MergeMage.Card
+  spellPrefab: {fileID: 2985603598368906665, guid: eeae1348192794748a82ada3cf5a89f0, type: 3}
+  cardName: Short Circuit
+  cardType: 03000000
+  rarity: 0
+  level: 2
+  effect: Deal damage to an enemy based on how Shocked it is
+  isRewardCard: 1
+  effects:
+  - rid: 4879139350939959396
+  references:
+    version: 2
+    RefIds:
+    - rid: 4879139350939959396
+      type: {class: DealDamageEffect, ns: MergeMage, asm: Assembly-CSharp}
+      data:
+        valueSource: 5
+        targetCondition: 2
+        normalDamage: 0
+        criticalDamage: 0
+        normalScaling: 1
+        criticalScaling: 1.5
+        targeting: 1
+        distribution: 0

@@ -27,6 +27,8 @@ public class MergeWeapon : MonoBehaviour
     public BattleManager battleMan;
     public bool created = false;
 
+    public DrawPileManager drawPileMan;
+
     private void Awake()
     {
         gameObject.transform.localScale = new Vector3(level,level,level);
@@ -35,6 +37,7 @@ public class MergeWeapon : MonoBehaviour
         player = FindAnyObjectByType<Player>();
         handMan = FindAnyObjectByType<HandManager>();
         battleMan = FindAnyObjectByType<BattleManager>();
+        drawPileMan = FindAnyObjectByType<DrawPileManager>();
     }
     private void OnTriggerStay2D(Collider2D other)
     {

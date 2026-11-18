@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2220530aa330604d9a2a348d73790fb, type: 3}
   m_Name: MagicMissile
   m_EditorClassIdentifier: 
-  spellPrefab: {fileID: 2985603598368906665, guid: 56a44f696bb23b94f8534c32f8c5c1d0, type: 3}
+  spellPrefab: {fileID: 2985603598368906665, guid: cf9ca4ce9da152a4da6c8b45bb2e6a21, type: 3}
   cardName: MagicMissile
   cardType: 00000000
   rarity: 0

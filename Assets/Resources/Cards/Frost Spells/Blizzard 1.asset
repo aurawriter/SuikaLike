@@ -7,21 +7,41 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3136dd36530ef33498e8de16aa7d4361, type: 3}
+  m_Script: {fileID: 11500000, guid: c2220530aa330604d9a2a348d73790fb, type: 3}
   m_Name: Blizzard 1
-  m_EditorClassIdentifier: Assembly-CSharp::MergeMage.ConditionCard
+  m_EditorClassIdentifier: Assembly-CSharp::MergeMage.Card
   spellPrefab: {fileID: 2985603598368906665, guid: de0435e01c1073140aa3790b9f256204, type: 3}
   cardName: Blizzard
   cardType: 02000000
   rarity: 0
-  level: 2
-  effect: Freeze all enemies
+  level: 1
+  effect: 'Freeze all enemies.
+
+'
   isRewardCard: 1
-  priorityTarget: 2
-  damageTargeting: 0
-  damageDistribution: 0
-  normalDamage: 1
-  criticalDamage: 1
-  conditions: 01000000
+  effects:
+  - rid: 4879139350939959364
+  - rid: 4879139350939959365
+  references:
+    version: 2
+    RefIds:
+    - rid: 4879139350939959364
+      type: {class: ApplyConditionEffect, ns: MergeMage, asm: Assembly-CSharp}
+      data:
+        conditions:
+        - condition: 1
+          amount: 1
+          scalesWithLevel: 1
+        target: 1
+    - rid: 4879139350939959365
+      type: {class: DealDamageEffect, ns: MergeMage, asm: Assembly-CSharp}
+      data:
+        valueSource: 0
+        normalDamage: 1
+        criticalDamage: 1
+        normalScaling: 0
+        criticalScaling: 0
+        targeting: 0
+        distribution: 0

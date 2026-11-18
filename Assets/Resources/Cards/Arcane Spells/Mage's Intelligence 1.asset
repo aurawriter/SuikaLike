@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2220530aa330604d9a2a348d73790fb, type: 3}
+  m_Name: Mage's Intelligence 1
+  m_EditorClassIdentifier: Assembly-CSharp::MergeMage.Card
+  spellPrefab: {fileID: 2985603598368906665, guid: cf9ca4ce9da152a4da6c8b45bb2e6a21, type: 3}
+  cardName: Mage's Intelligence
+  cardType: 00000000
+  rarity: 1
+  level: 2
+  effect: Draw 1 card for each level.
+  isRewardCard: 1
+  effects:
+  - rid: 4879139350939959361
+  references:
+    version: 2
+    RefIds:
+    - rid: 4879139350939959361
+      type: {class: DrawCardsEffect, ns: MergeMage, asm: Assembly-CSharp}
+      data:
+        amount: 1
