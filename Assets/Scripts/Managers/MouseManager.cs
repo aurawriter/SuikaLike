@@ -65,7 +65,7 @@ public class MouseManager : MonoBehaviour
          {
              currentWeapon.GetComponent<SpriteRenderer>().color = weaponMerge.colors[weaponMerge.level - 2];
          }*/
-        currentWeapon.gameObject.transform.localScale = new Vector3(.5f * weaponMerge.level, .5f * weaponMerge.level, .5f * weaponMerge.level);
+        currentWeapon.gameObject.transform.localScale = new Vector3(.25f * weaponMerge.level, .25f * weaponMerge.level, .25f * weaponMerge.level);
         currentWeapon.GetComponent<Rigidbody2D>().gravityScale = 0.0f;
         merges = 0;
         damage = 0;

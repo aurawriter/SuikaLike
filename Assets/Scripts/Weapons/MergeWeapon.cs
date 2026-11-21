@@ -20,7 +20,7 @@ public class MergeWeapon : MonoBehaviour
     public AudioSource audioSource;
     public AudioClip audioClip;
     public Enemy enemy;
-    public Player player;
+    public PlayerManager player;
 
     public bool isCoroutineRunning;
     public HandManager handMan;
@@ -31,10 +31,10 @@ public class MergeWeapon : MonoBehaviour
 
     private void Awake()
     {
-        gameObject.transform.localScale = new Vector3(level,level,level);
+        gameObject.transform.localScale = new Vector3(.5f * level,.5f * level,.5f * level);
         audioSource = GameObject.FindWithTag("AudioManager").GetComponent<AudioSource>();
         enemy = FindAnyObjectByType<Enemy>();
-        player = FindAnyObjectByType<Player>();
+        player = FindAnyObjectByType<PlayerManager>();
         handMan = FindAnyObjectByType<HandManager>();
         battleMan = FindAnyObjectByType<BattleManager>();
         drawPileMan = FindAnyObjectByType<DrawPileManager>();
@@ -49,8 +49,9 @@ public class MergeWeapon : MonoBehaviour
                 GameObject[] allSpells = GameObject.FindGameObjectsWithTag("Spell");
                 foreach (GameObject spell in allSpells)
                 {
+
+                    player.TakeDamage(spell.GetComponent<MergeWeapon>().level);
                     Destroy(spell);
-                    player.TakeDamage(1);
                 }
             }
         }
@@ -104,7 +105,7 @@ public class MergeWeapon : MonoBehaviour
         newWeapon.created = true;
 
         mergedObject.transform.localScale =
-            new Vector3(newLevel, newLevel, newLevel);
+            new Vector3(newLevel * 0.5f, newLevel * 0.5f, newLevel * 0.5f);
 
         Destroy(otherObject.gameObject);
         Destroy(gameObject);

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2220530aa330604d9a2a348d73790fb, type: 3}
+  m_Name: LifeDrain
+  m_EditorClassIdentifier: Assembly-CSharp::MergeMage.Card
+  spellPrefab: {fileID: 2985603598368906665, guid: e87a7374762339f4a8383de215bf6ae5, type: 3}
+  cardName: Life Drain
+  cardType: 04000000
+  rarity: 0
+  level: 1
+  effect: Steal life from enemies
+  isRewardCard: 1
+  effects:
+  - rid: 4879139402264084480
+  - rid: 4879139402264084481
+  references:
+    version: 2
+    RefIds:
+    - rid: 4879139402264084480
+      type: {class: DealDamageEffect, ns: MergeMage, asm: Assembly-CSharp}
+      data:
+        valueSource: 0
+        targetCondition: 0
+        normalDamage: 1
+        criticalDamage: 2
+        normalScaling: 0
+        criticalScaling: 0
+        targeting: 1
+        distribution: 0
+    - rid: 4879139402264084481
+      type: {class: HealEffect, ns: MergeMage, asm: Assembly-CSharp}
+      data:
+        normalHealing: 1
+        criticalHealing: 2

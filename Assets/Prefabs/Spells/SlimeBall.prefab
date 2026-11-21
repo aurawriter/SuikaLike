@@ -32,7 +32,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 8.620713, y: -3.858112, z: 1}
-  m_LocalScale: {x: 2, y: 2, z: 1}
+  m_LocalScale: {x: 7, y: 7, z: 7}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -218,8 +218,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c75074fba7da2cb4bb07dce1fd6690aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cardData: {fileID: 0}
   weaponType: 09000000
-  level: 3
+  level: 8
   requiredTime: 5
   audioSource: {fileID: 5482125585781647897, guid: 9cf71e6b704f8704788003b21e2e70fb, type: 3}
   audioClip: {fileID: 8300000, guid: f1cb5d83282f2904a85f73111d068616, type: 3}
@@ -229,6 +230,7 @@ MonoBehaviour:
   handMan: {fileID: 0}
   battleMan: {fileID: 0}
   created: 0
+  drawPileMan: {fileID: 0}
 --- !u!82 &1202759070638157841
 AudioSource:
   m_ObjectHideFlags: 0

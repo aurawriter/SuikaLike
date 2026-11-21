@@ -9819,7 +9819,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 8.620713, y: -3.858112, z: 1}
-  m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8975803972925272875}
@@ -9876,8 +9876,8 @@ SpriteRenderer:
   m_SortingLayer: 2
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 40b045f24bbe86d4c98fe53d837a2e12, type: 3}
-  m_Color: {r: 0.9716981, g: 0.6290083, b: 0.041251317, a: 1}
+  m_Sprite: {fileID: -8438091206563020087, guid: 9e22d0b67546a4c4bbe18c18d4b12e54, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -9948,8 +9948,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.008384069, y: 0}
-  m_Radius: 0.4161625
+  m_Offset: {x: 0.004397154, y: 0}
+  m_Radius: 1.0739567
 --- !u!61 &654566365130861477
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -9984,17 +9984,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.011396527, y: 0.00040611625}
+  m_Offset: {x: 0.011395931, y: -0.019526958}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 2.23, y: 2.31}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.83986294, y: 0.8292034}
+  m_Size: {x: 2.2431574, y: 2.2564178}
   m_EdgeRadius: 0
 --- !u!82 &1400958211264879616
 AudioSource:
@@ -10105,9 +10105,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c75074fba7da2cb4bb07dce1fd6690aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MergeWeapon
-  cardData: {fileID: 0}
-  weaponType: 
-  level: 0
+  cardData: {fileID: 11400000, guid: 986a3b82aaedddf42bbd960fb77ab97f, type: 2}
+  weaponType: 01000000
+  level: 1
   requiredTime: 5
   audioSource: {fileID: 0}
   audioClip: {fileID: 0}
