@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2922844149983892445}
   - component: {fileID: 654566365130861477}
   - component: {fileID: 1202759070638157841}
-  - component: {fileID: 8510022299328424806}
+  - component: {fileID: 2657039582730490875}
   m_Layer: 0
   m_Name: Shock
   m_TagString: Spell
@@ -32,7 +32,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 8.620713, y: -3.858112, z: 1}
-  m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5289850489280399609}
@@ -87,7 +87,7 @@ SpriteRenderer:
   m_SortingLayer: 2
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: afe6d3cdffe463b4e88639d6c1802d10, type: 3}
+  m_Sprite: {fileID: -4851667418709204272, guid: c33918a751a019540a979fe49a833ef5, type: 3}
   m_Color: {r: 0.8018049, g: 0.6367924, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 1
@@ -159,8 +159,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.02706655, y: 0}
-  m_Radius: 0.29898325
+  m_Offset: {x: 0.008737326, y: 0.0356704}
+  m_Radius: 1.1080326
 --- !u!61 &654566365130861477
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -195,17 +195,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.033222288, y: -0.0057585984}
+  m_Offset: {x: 0.02453947, y: 0.04416561}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 2.23, y: 2.31}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.60654205, y: 0.62198746}
+  m_Size: {x: 2.263606, y: 2.2545962}
   m_EdgeRadius: 0
 --- !u!82 &1202759070638157841
 AudioSource:
@@ -304,7 +304,7 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &8510022299328424806
+--- !u!114 &2657039582730490875
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

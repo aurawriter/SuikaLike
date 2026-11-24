@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2220530aa330604d9a2a348d73790fb, type: 3}
   m_Name: Static Shock 2
   m_EditorClassIdentifier: Assembly-CSharp::MergeMage.ConditionCard
-  spellPrefab: {fileID: 2985603598368906665, guid: eeae1348192794748a82ada3cf5a89f0, type: 3}
+  spellPrefab: {fileID: 2985603598368906665, guid: 88eb98adea2238e4da10aaab69af012e, type: 3}
   cardName: Static Shock
   cardType: 03000000
   rarity: 0
@@ -37,6 +37,7 @@ MonoBehaviour:
       type: {class: DealDamageEffect, ns: MergeMage, asm: Assembly-CSharp}
       data:
         valueSource: 0
+        targetCondition: 0
         normalDamage: 1
         criticalDamage: 1
         normalScaling: 0

@@ -88,7 +88,7 @@ SpriteRenderer:
   m_SortingLayer: 2
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 45e158fc43c10854db07dcc18c661869, type: 3}
+  m_Sprite: {fileID: 6221043999878437437, guid: 880492f23aa73194cb7ab24192647187, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -160,8 +160,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.008384069, y: 0}
-  m_Radius: 0.4161625
+  m_Offset: {x: 0.008384109, y: -0.054757237}
+  m_Radius: 1.1107146
 --- !u!61 &654566365130861477
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -196,17 +196,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.011396527, y: 0.00040611625}
+  m_Offset: {x: 0.02004242, y: -0.04570532}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.03, y: 1.03}
+    oldSize: {x: 2.23, y: 2.31}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.83986294, y: 0.8292034}
+  m_Size: {x: 2.2635498, y: 2.258655}
   m_EdgeRadius: 0
 --- !u!82 &1400958211264879616
 AudioSource:

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2220530aa330604d9a2a348d73790fb, type: 3}
   m_Name: Splash 1
   m_EditorClassIdentifier: Assembly-CSharp::MergeMage.Card
-  spellPrefab: {fileID: 0}
+  spellPrefab: {fileID: 2985603598368906665, guid: dcd12e634f24c434a85a3505661cb885, type: 3}
   cardName: Splash
   cardType: 06000000
   rarity: 0
