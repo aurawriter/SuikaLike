@@ -1,13 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
-   /* private int playerHealth;
-    private int playerXP;
-    private int difficulty = 5;*/
+    /* private int playerHealth;
+     private int playerXP;
+     private int difficulty = 5;*/
 
     public OptionsManager OptionsManager { get; private set; }
     public AudioManager AudioManager { get; private set; }
@@ -19,16 +20,29 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        if(Instance == null)
+        if (Instance == null)
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
             InitializeManagers();
+            SceneManager.sceneLoaded += HandleSceneLoaded;
         }
         else if (Instance != this)
         {
             Destroy(gameObject);
         }
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
+    }
+
+    private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (MapManager != null && scene.name != "Map")
+            MapManager.gameObject.SetActive(false);
     }
 
     private void InitializeManagers()
@@ -40,10 +54,10 @@ public class GameManager : MonoBehaviour
         MapManager = GetComponentInChildren<Map>();
         TutorialManager = GetComponentInChildren<TutorialManager>();
 
-        if(OptionsManager == null)
+        if (OptionsManager == null)
         {
             GameObject prefab = Resources.Load<GameObject>("Prefabs/OptionsManager");
-            if(prefab == null)
+            if (prefab == null)
             {
                 Debug.Log($"OptionsManager prefab not found");
             }
@@ -137,5 +151,5 @@ public class GameManager : MonoBehaviour
     {
         get { return difficulty; }
         set { difficulty = value; }
-    } */    
+    } */
 }

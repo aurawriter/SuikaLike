@@ -102,10 +102,9 @@ public class DrawPileManager : MonoBehaviour
             UpdateDrawPileCount();
             if (drawPile.Count > 0) currentIndex = (currentIndex + 1) % drawPile.Count;
             BattleManager battleManager = FindAnyObjectByType<BattleManager>();
-            foreach(Enemy enemy in battleManager.enemies)
-            {
-                enemy.AdvanceTurn();
-            }
+
+            handManager.LockHandAfterDraw();
+            handManager.BeginEnemyTurn();
         }
 
     }

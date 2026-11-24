@@ -29,6 +29,8 @@ public class CardMovement : MonoBehaviour, IDragHandler, IPointerDownHandler, IP
     [SerializeField] private float playPositionXMultiplier = 1f;
     [SerializeField] private bool needUpdatePlayPosition = false;
 
+    public Vector3 OriginalScale => originalScale;
+
     void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
@@ -89,9 +91,8 @@ public class CardMovement : MonoBehaviour, IDragHandler, IPointerDownHandler, IP
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if(currentState == 0)
+        if (currentState == 0)
         {
-            originalScale = rectTransform.localScale;
             originalPosition = rectTransform.localPosition;
             originalRotation = rectTransform.localRotation;
 

@@ -25,11 +25,11 @@ public class Map : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-       mainCamera = FindObjectOfType<Camera>();
-       cameraEdgeY = MapGenerator.Y_DIST * (MapGenerator.FLOORS - 1);
-       GenerateNewMap();
-       UnlockFloor(0);
-        
+        mainCamera = FindObjectOfType<Camera>();
+        cameraEdgeY = MapGenerator.Y_DIST * (MapGenerator.FLOORS - 1);
+        GenerateNewMap();
+        UnlockFloor(0);
+
     }
 
     public void FindCamera()
@@ -39,16 +39,24 @@ public class Map : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (mainCamera == null)
+        {
+            mainCamera = FindObjectOfType<Camera>();
+
+            if (mainCamera == null)
+                return;
+        }
+
         mainCamera.transform.Translate(Vector3.up * Input.GetAxis("Mouse ScrollWheel") * SCROLL_SPEED);
         var clampedYPos = Mathf.Clamp(mainCamera.transform.position.y, -cameraEdgeY, 0);
-        Vector3 newPos = new Vector3(mainCamera.transform.position.x, clampedYPos,mainCamera.transform.position.z);
+        Vector3 newPos = new Vector3(mainCamera.transform.position.x, clampedYPos, mainCamera.transform.position.z);
         mainCamera.transform.position = newPos;
-        if(Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.Space))
         {
             GenerateNewMap();
             UnlockFloor(0);
         }
-        
+
     }
 
     public void GenerateNewMap()
@@ -113,7 +121,7 @@ public class Map : MonoBehaviour
     }
     public void ShowMap()
     {
-        SceneManager.LoadScene("Map",LoadSceneMode.Additive);
+        SceneManager.LoadScene("Map", LoadSceneMode.Additive);
         mainCamera.enabled = true;
     }
     public void HideMap()
@@ -144,7 +152,7 @@ public class Map : MonoBehaviour
         }
         foreach (Room next in roomToConnect.nextRooms)
         {
-            
+
             LineRenderer newMapLine = Instantiate(MapLine);
             newMapLine.SetPosition(0, roomToConnect.position);
             newMapLine.SetPosition(1, next.position);
@@ -167,7 +175,7 @@ public class Map : MonoBehaviour
     public List<MapRoom> GetChildren(GameObject parent)
     {
         List<MapRoom> children = new List<MapRoom>();
-        foreach(Transform childTransform in parent.transform)
+        foreach (Transform childTransform in parent.transform)
         {
             children.Add(childTransform.gameObject.GetComponent<MapRoom>());
         }

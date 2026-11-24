@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 using MergeMage;
 public class PlayerManager : MonoBehaviour
@@ -16,7 +17,7 @@ public class PlayerManager : MonoBehaviour
     public int maxArmor = 50;
     public List<Conditions> conditions;
 
-
+    private Coroutine healthBarFlashCoroutine;
     public GameObject loseScreen;
 
     [Header("Gold")]
@@ -97,14 +98,19 @@ public class PlayerManager : MonoBehaviour
         }
         currentHealth -= damage;
         healthbar.SetHealth(currentHealth);
+
+        if (damage > 0)
+        {
+            if (healthBarFlashCoroutine != null)
+                StopCoroutine(healthBarFlashCoroutine);
+
+            healthBarFlashCoroutine =
+                StartCoroutine(FlashPlayerHealthBar());
+        }
+
         if (currentHealth <= 0)
         {
-            BattleManager battleManager = FindObjectOfType<BattleManager>();
-
-            if (battleManager != null)
-            {
-                battleManager.Lose();
-            }
+            FindObjectOfType<BattleManager>().Lose();
             GameObject.FindWithTag("Hand").SetActive(false);
         }
     }
@@ -143,5 +149,26 @@ public class PlayerManager : MonoBehaviour
             goldCounter.text = currentGold.ToString();
         return true;
     }
-   
+    private IEnumerator FlashPlayerHealthBar()
+    {
+        if (healthbar == null ||
+            healthbar.slider == null ||
+            healthbar.slider.fillRect == null)
+        {
+            yield break;
+        }
+
+        Image fillImage = healthbar.slider.fillRect.GetComponent<Image>();
+
+        if (fillImage == null)
+            yield break;
+
+        fillImage.color = Color.white;
+
+        yield return new WaitForSeconds(0.12f);
+
+        fillImage.color = Color.red;
+        healthBarFlashCoroutine = null;
+    }
+
 }
