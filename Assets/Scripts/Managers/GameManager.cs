@@ -6,9 +6,9 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
-    /* private int playerHealth;
-     private int playerXP;
-     private int difficulty = 5;*/
+   /* private int playerHealth;
+    private int playerXP;
+    private int difficulty = 5;*/
 
     public OptionsManager OptionsManager { get; private set; }
     public AudioManager AudioManager { get; private set; }
@@ -20,11 +20,12 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance == null)
+        if(Instance == null)
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
             InitializeManagers();
+            gameObject.AddComponent<PauseMenu>();
             SceneManager.sceneLoaded += HandleSceneLoaded;
         }
         else if (Instance != this)
@@ -45,6 +46,27 @@ public class GameManager : MonoBehaviour
             MapManager.gameObject.SetActive(false);
     }
 
+    public void ResetRun()
+    {
+        Time.timeScale = 1f;
+        PlayerPrefs.DeleteKey("treasureRoom");
+        PlayerPrefs.DeleteKey("finalBossBattle");
+        PlayerPrefs.Save();
+        SceneManager.sceneLoaded -= HandleSceneLoaded;
+        Instance = null;
+        Destroy(gameObject);
+        SceneManager.LoadScene(1, LoadSceneMode.Single);
+    }
+
+    public void ReturnToMainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.sceneLoaded -= HandleSceneLoaded;
+        Instance = null;
+        Destroy(gameObject);
+        SceneManager.LoadScene(0, LoadSceneMode.Single);
+    }
+
     private void InitializeManagers()
     {
         OptionsManager = GetComponentInChildren<OptionsManager>();
@@ -54,10 +76,10 @@ public class GameManager : MonoBehaviour
         MapManager = GetComponentInChildren<Map>();
         TutorialManager = GetComponentInChildren<TutorialManager>();
 
-        if (OptionsManager == null)
+        if(OptionsManager == null)
         {
             GameObject prefab = Resources.Load<GameObject>("Prefabs/OptionsManager");
-            if (prefab == null)
+            if(prefab == null)
             {
                 Debug.Log($"OptionsManager prefab not found");
             }
@@ -151,5 +173,5 @@ public class GameManager : MonoBehaviour
     {
         get { return difficulty; }
         set { difficulty = value; }
-    } */
+    } */    
 }

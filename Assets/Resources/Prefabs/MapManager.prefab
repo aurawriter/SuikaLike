@@ -101,6 +101,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ed8dd864be4f614297ae9475b65e500, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playtesterMode: 1
+  playtesterFloors: 8
   totalWeight: 0
 --- !u!1 &6300250121144943509
 GameObject:
@@ -274,7 +276,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
     m_ActionId: 320fc3c6-161f-4324-90a5-68902cc3965a
-    m_ActionName: Gameplay/Click[/Mouse/leftButton]
+    m_ActionName: 'Gameplay/Click[/Mouse/leftButton]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Gameplay

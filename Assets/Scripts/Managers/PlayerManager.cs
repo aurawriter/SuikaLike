@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
 using MergeMage;
 public class PlayerManager : MonoBehaviour
@@ -17,7 +16,7 @@ public class PlayerManager : MonoBehaviour
     public int maxArmor = 50;
     public List<Conditions> conditions;
 
-    private Coroutine healthBarFlashCoroutine;
+
     public GameObject loseScreen;
 
     [Header("Gold")]
@@ -30,53 +29,46 @@ public class PlayerManager : MonoBehaviour
         currentHealth = playerHealth;
         currentArmor = playerArmor;
         currentGold = startingGold;
-
-        GameObject healthObject =
-            GameObject.FindWithTag("PlayerHealthBar");
-
-        if (healthObject != null)
-        {
-            healthbar = healthObject.GetComponent<HealthBar>();
-            healthbar.SetMaxHealth(playerHealth);
-        }
-
-        GameObject armorObject =
-            GameObject.FindWithTag("PlayerArmorBar");
-
-        if (armorObject != null)
-        {
-            armorbar = armorObject.GetComponent<HealthBar>();
-            armorbar.SetMaxHealth(maxArmor);
-        }
-
-        GameObject goldObject =
-            GameObject.FindWithTag("GoldCounter");
-
-        if (goldObject != null)
-        {
-            goldCounter =
-                goldObject.GetComponent<TextMeshProUGUI>();
-
-            goldCounter.text = currentGold.ToString();
-        }
+        FindHealthBar();
+        FindArmorBar();
+        FindGoldCounter();
     }
 
     public void FindGoldCounter()
     {
-        goldCounter = GameObject.FindWithTag("GoldCounter").GetComponent<TextMeshProUGUI>();
-        goldCounter.text = currentGold.ToString();
+        GameObject goldObject = GameObject.FindWithTag("GoldCounter");
+        if (goldObject == null)
+            return;
+
+        goldCounter = goldObject.GetComponent<TextMeshProUGUI>();
+        if (goldCounter != null)
+            goldCounter.text = currentGold.ToString();
     }
     public void FindHealthBar()
     {
-        healthbar = GameObject.FindWithTag("PlayerHealthBar").GetComponent<HealthBar>();
-        healthbar.SetMaxHealth(playerHealth);
-        healthbar.SetHealth(currentHealth);
+        GameObject healthObject = GameObject.FindWithTag("PlayerHealthBar");
+        if (healthObject == null)
+            return;
+
+        healthbar = healthObject.GetComponent<HealthBar>();
+        if (healthbar != null)
+        {
+            healthbar.SetMaxHealth(playerHealth);
+            healthbar.SetHealth(currentHealth);
+        }
     }
     public void FindArmorBar()
     {
-        armorbar = GameObject.FindWithTag("PlayerArmorBar").GetComponent<HealthBar>();
-        armorbar.SetMaxHealth(maxArmor);
-        armorbar.SetHealth(currentArmor);
+        GameObject armorObject = GameObject.FindWithTag("PlayerArmorBar");
+        if (armorObject == null)
+            return;
+
+        armorbar = armorObject.GetComponent<HealthBar>();
+        if (armorbar != null)
+        {
+            armorbar.SetMaxHealth(maxArmor);
+            armorbar.SetHealth(currentArmor);
+        }
     }
 
     public void TakeDamage(int damage)
@@ -98,16 +90,6 @@ public class PlayerManager : MonoBehaviour
         }
         currentHealth -= damage;
         healthbar.SetHealth(currentHealth);
-
-        if (damage > 0)
-        {
-            if (healthBarFlashCoroutine != null)
-                StopCoroutine(healthBarFlashCoroutine);
-
-            healthBarFlashCoroutine =
-                StartCoroutine(FlashPlayerHealthBar());
-        }
-
         if (currentHealth <= 0)
         {
             FindObjectOfType<BattleManager>().Lose();
@@ -138,6 +120,18 @@ public class PlayerManager : MonoBehaviour
         goldCounter.text = currentGold.ToString();
     }
 
+    public void IncreaseMaxHealth(int amount)
+    {
+        playerHealth += amount;
+        currentHealth += amount;
+
+        if (healthbar != null)
+        {
+            healthbar.SetMaxHealth(playerHealth);
+            healthbar.SetHealth(currentHealth);
+        }
+    }
+
     public bool TrySpendGold(int amount)
     {
         if (amount < 0 || currentGold < amount)
@@ -149,26 +143,5 @@ public class PlayerManager : MonoBehaviour
             goldCounter.text = currentGold.ToString();
         return true;
     }
-    private IEnumerator FlashPlayerHealthBar()
-    {
-        if (healthbar == null ||
-            healthbar.slider == null ||
-            healthbar.slider.fillRect == null)
-        {
-            yield break;
-        }
-
-        Image fillImage = healthbar.slider.fillRect.GetComponent<Image>();
-
-        if (fillImage == null)
-            yield break;
-
-        fillImage.color = Color.white;
-
-        yield return new WaitForSeconds(0.12f);
-
-        fillImage.color = Color.red;
-        healthBarFlashCoroutine = null;
-    }
-
+   
 }

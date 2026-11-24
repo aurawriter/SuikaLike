@@ -16,26 +16,42 @@ public class TutorialManager : MonoBehaviour
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
+    private void OnDestroy()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (scene.name == "Map")
         {
-            mapTutorial.SetActive(true);
+            if (mapTutorial != null)
+                mapTutorial.SetActive(true);
             Debug.Log("Map scene loaded. Starting tutorial...");
         }
         else if (scene.name == "ForestMonster")
         {
-            mapTutorial.SetActive(false);
+            if (mapTutorial != null)
+                mapTutorial.SetActive(false);
             if(combatTutorialDone)
             {
                 return;
             }
-            combatTutorial.SetActive(true);
+            if (combatTutorial != null)
+                combatTutorial.SetActive(true);
             Debug.Log("ForestMonster scene loaded. Starting tutorial...");
             
             drawButton = GameObject.FindWithTag("DrawButton");
-            drawButton.GetComponent<Button>().interactable = false;
-            drawButton.GetComponent<Button>().onClick.AddListener(NextCombatTutorialStep);
+            if (drawButton != null)
+            {
+                Button button = drawButton.GetComponent<Button>();
+                if (button != null)
+                {
+                    button.interactable = false;
+                    button.onClick.RemoveListener(NextCombatTutorialStep);
+                    button.onClick.AddListener(NextCombatTutorialStep);
+                }
+            }
             Debug.Log(drawButton);
             HandManager handManager = FindObjectOfType<HandManager>();
             if (handManager != null)
@@ -49,18 +65,33 @@ public class TutorialManager : MonoBehaviour
         }
         else
         {
-            mapTutorial.SetActive(false);
-            combatTutorial.SetActive(false);
+            if (mapTutorial != null)
+                mapTutorial.SetActive(false);
+            if (combatTutorial != null)
+                combatTutorial.SetActive(false);
         }
     }
 
     public void NextCombatTutorialStep()
     {
+        if (combatTutorial == null)
+            return;
+
         if(combatTutorialStep ==1 )
         {
-        FindObjectOfType<HandManager>().UnlockHandTutorial();
-        drawButton.GetComponent<Button>().interactable = true;
-        combatTutorialText.text = 
+        HandManager handManager = FindObjectOfType<HandManager>();
+        if (handManager != null)
+            handManager.UnlockHandTutorial();
+
+        if (drawButton != null)
+        {
+            Button button = drawButton.GetComponent<Button>();
+            if (button != null)
+                button.interactable = true;
+        }
+
+        if (combatTutorialText != null)
+            combatTutorialText.text = 
         "On your turn, you may either drag a spell card from your hand " + 
         "to the white square above the Spellframe to drop it there, " + 
         "or you may click the book icon in the bottom left to draw a new card." + 
@@ -68,7 +99,8 @@ public class TutorialManager : MonoBehaviour
         }
         else if(combatTutorialStep == 2)
         {
-            combatTutorialText.text =
+        if (combatTutorialText != null)
+            combatTutorialText.text = 
             "The counters above the enemies changed!" + 
             "Whenever you play a card or push the draw button," + 
             "Your enemies will get closer to their actions - the bottom one is their damage" + 
@@ -79,7 +111,8 @@ public class TutorialManager : MonoBehaviour
         }
         else if(combatTutorialStep == 3)
         {
-            combatTutorialText.text = 
+            if (combatTutorialText != null)
+                combatTutorialText.text =
             "When two orbs of the same Spell Type and Level touch," +
             "they will merge into a single orb of the next level and cast the spell!" + 
             "If you merge multiple times in the same turn, your spells go Critical!" +
@@ -88,14 +121,16 @@ public class TutorialManager : MonoBehaviour
         }
         else if(combatTutorialStep == 4)
         {
-            combatTutorialText.text = 
+            if (combatTutorialText != null)
+                combatTutorialText.text = 
             "Be careful! If any orbs reach the red line at the top, you'll Overload!" +
             "Overloading will delete all your orbs and you'll take damage for each one!" + 
             "(Click this panel to continue.)";
         }
         else if(combatTutorialStep == 5)
         {
-            combatTutorialText.text = 
+            if (combatTutorialText != null)
+                combatTutorialText.text = 
             "That's all for now! Good luck on beating these enemies!" + 
             "(Click this panel to close the tutorial.)";
         }

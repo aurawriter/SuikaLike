@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-
 public class MapRoom : MonoBehaviour
 {
     public List<Sprite> icons = new List<Sprite>();
@@ -15,6 +14,7 @@ public class MapRoom : MonoBehaviour
     public SpriteRenderer sprite2D;
     public SpriteRenderer selectCircle;
     public SpriteRenderer background;
+    private bool selectionInProgress;
 
 
     public string environment;
@@ -59,36 +59,43 @@ public class MapRoom : MonoBehaviour
     public void OnInputEvent()
     {
         Debug.Log("Received Click on Maproom");
-
-        if (!available)
+        if (!available || selectionInProgress)
+        {
             return;
+        }
 
+        selectionInProgress = true;
         available = false;
+        Debug.Log("It's available, play the animation");
         room.selected = true;
-
+        ShowSelected();
+        animationPlayer.SetTrigger("Selected");
         StartCoroutine(PlaySelectionAnimation());
     }
+
     private IEnumerator PlaySelectionAnimation()
     {
-        Debug.Log("It's available, play the animation");
-
-        animationPlayer.SetTrigger("Selected");
-
-        // Adjust this to match the animation length.
-        yield return new WaitForSeconds(3f);
-
+        yield return new WaitForSeconds(0.5f);
         OnMapRoomSelected();
     }
-
     public void OnMapRoomSelected()
     {
-        GameObject.FindObjectOfType<Map>().OnMapRoomSelected(room);
+        Map mapManager = FindObjectOfType<Map>(true);
+        if (mapManager != null)
+        {
+            mapManager.OnMapRoomSelected(room);
+            mapManager.HideMap();
+        }
+
         switch (room.roomType.ToString())
         {
             case "MONSTER":
                 SceneManager.LoadScene(environment + "Monster");
                 break;
             case "TREASURE":
+                PlayerPrefs.SetInt("treasureRoom", 1);
+                PlayerPrefs.Save();
+                SceneManager.LoadScene(environment + "Camp");
                 break;
             case "CAMPFIRE":
                 SceneManager.LoadScene(environment + "Camp");
@@ -97,6 +104,9 @@ public class MapRoom : MonoBehaviour
                 SceneManager.LoadScene(environment + "Shop");
                 break;
             case "BOSS":
+                PlayerPrefs.SetInt("finalBossBattle", 1);
+                PlayerPrefs.Save();
+                SceneManager.LoadScene(environment + "Monster");
                 break;
         }
     }

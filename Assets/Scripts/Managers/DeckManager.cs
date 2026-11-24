@@ -4,6 +4,8 @@ using UnityEngine;
 using MergeMage;
 public class DeckManager : MonoBehaviour
 {
+    public enum TreasureBuff { StartingArmor, MaxHealth, StartingHand, SpellDamage, BattleGold }
+
     public List<Card> allCards = new List<Card>();
     public List<CardType> startingTypes = new List<CardType>();
     public List<CardType> gainedTypes = new List<CardType>();
@@ -15,6 +17,11 @@ public class DeckManager : MonoBehaviour
     private DrawPileManager drawPileManager;
     public bool startBattleRun = true;
     public int removalsThisRun = 0;
+    public bool hasStartingArmorBuff;
+    public bool hasMaxHealthBuff;
+    public bool hasStartingHandBuff;
+    public bool hasSpellDamageBuff;
+    public bool hasBattleGoldBuff;
     void Start()
     {
         int selectedCharacter = PlayerPrefs.GetInt("selectedCharacter");
@@ -68,5 +75,31 @@ public class DeckManager : MonoBehaviour
         drawPileManager.BattleSetup(startingHandSize, maxHandSize);
         startBattleRun = false;
         Debug.Log("DeckManager battle set up over");    
+    }
+
+    public void ApplyTreasureBuff(TreasureBuff buff, PlayerManager playerManager)
+    {
+        switch (buff)
+        {
+            case TreasureBuff.StartingArmor:
+                hasStartingArmorBuff = true;
+                break;
+            case TreasureBuff.MaxHealth:
+                if (!hasMaxHealthBuff && playerManager != null)
+                    playerManager.IncreaseMaxHealth(20);
+                hasMaxHealthBuff = true;
+                break;
+            case TreasureBuff.StartingHand:
+                if (!hasStartingHandBuff)
+                    startingHandSize = Mathf.Min(startingHandSize + 1, maxHandSize);
+                hasStartingHandBuff = true;
+                break;
+            case TreasureBuff.SpellDamage:
+                hasSpellDamageBuff = true;
+                break;
+            case TreasureBuff.BattleGold:
+                hasBattleGoldBuff = true;
+                break;
+        }
     }
 }

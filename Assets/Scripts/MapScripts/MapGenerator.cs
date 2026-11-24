@@ -7,8 +7,10 @@ public class MapGenerator : MonoBehaviour
     public const float X_DIST = 30;
     public const float Y_DIST = 25;
     const float PLACEMENT_RANDOMNESS = 5;
-    public const int FLOORS = 15;
+    public const int FLOORS = 20;
     public const int MAP_WIDTH = 7;
+    [SerializeField] private bool playtesterMode;
+    [SerializeField] private int playtesterFloors = 8;
     const float PATHS = 6;
     const float MONSTER_ROOM_WEIGHT = 10.0f;
     const float SHOP_ROOM_WEIGHT = 2.5f;
@@ -23,6 +25,7 @@ public class MapGenerator : MonoBehaviour
 
     public double totalWeight = 0;
     public List<List<Room>> mapData;
+    public int ActiveFloors => playtesterMode ? Mathf.Max(3, playtesterFloors) : FLOORS;
 
     // Start is called before the first frame update
     
@@ -35,7 +38,7 @@ public class MapGenerator : MonoBehaviour
         foreach (int j in startingPoints)
         {
             int currentJ = j;
-            for(int i = 0; i < FLOORS - 1; i++)
+            for(int i = 0; i < ActiveFloors - 1; i++)
             {
                 currentJ = SetupConnection(i, currentJ);
             }
@@ -62,7 +65,7 @@ public class MapGenerator : MonoBehaviour
     private List<List<Room>> GenerateInitialGrid()
     {
         List<List<Room>> result = new List<List<Room>>();
-        for (int i = 0; i < FLOORS; i++)
+        for (int i = 0; i < ActiveFloors; i++)
         {
             List<Room> adjacentRooms = new List<Room>();
             for (int j = 0; j < MAP_WIDTH; j++)
@@ -75,9 +78,9 @@ public class MapGenerator : MonoBehaviour
                 currentRoom.nextRooms = new List<Room>();
 
                 //Boss room has a non-random Y
-                if(i == FLOORS - 1)
+                if(i == ActiveFloors - 1)
                 {
-                    currentRoom.position.y = (i + 1) * -Y_DIST;
+                    currentRoom.position.y = i * -Y_DIST;
                 }
                 adjacentRooms.Add(currentRoom);
             }
@@ -171,11 +174,11 @@ public class MapGenerator : MonoBehaviour
     public void SetupBossRoom()
     {
         int middle = (int)Mathf.Floor(MAP_WIDTH * 0.5f);
-        Room bossRoom = mapData[FLOORS - 1][middle];
+        Room bossRoom = mapData[ActiveFloors - 1][middle];
 
         for(int j = 0; j < MAP_WIDTH;j++)
         {
-            Room currentRoom = mapData[FLOORS - 2][j];
+            Room currentRoom = mapData[ActiveFloors - 2][j];
             if(currentRoom.nextRooms!=null)
             {
                 currentRoom.nextRooms = new List<Room>();
@@ -206,33 +209,18 @@ public class MapGenerator : MonoBehaviour
             }
         }
 
-        //Ninth floor is always a treasure
-        foreach (Room room in mapData[8])
-        {
-            if (room.nextRooms.Count > 0)
-            {
-                room.roomType = Room.Type.TREASURE;
-            }
-        }
+        SetTreasureFloor(1);
+        SetTreasureFloor(Mathf.Clamp(ActiveFloors / 2, 2, ActiveFloors - 2));
 
-        //last floor before the boss is always a campfire
-        /*foreach (Room room in mapData[13])
+        int campfireParentFloor = Mathf.Max(0, ActiveFloors - 3);
+        foreach (Room room in mapData[campfireParentFloor])
         {
-            if (room.nextRooms.Count > 0)
-            {
-                room.roomType = Room.Type.CAMPFIRE;
-            }
-        }*/
-        foreach(Room room in mapData[12])
-        {
-            if(room.nextRooms.Count>0)
+            if(room.nextRooms.Count > 0)
             {
                 foreach(Room campfireRoom in room.nextRooms)
                 {
                     if (campfireRoom.nextRooms.Count > 0)
-                    {
                         campfireRoom.roomType = Room.Type.CAMPFIRE;
-                    }
                 }
             }
         }
@@ -244,14 +232,24 @@ public class MapGenerator : MonoBehaviour
                 foreach(Room nextRoom in room.nextRooms)
                 {
                     if (nextRoom.roomType == Room.Type.NOT_ASSIGNED)
-                    {
                         SetRoomRandomly(nextRoom);
-                    }
                 }
             }
         }
         
       //  Debug.Log("All Rooms Setup!");
+    }
+
+    private void SetTreasureFloor(int floor)
+    {
+        if (floor < 0 || floor >= mapData.Count)
+            return;
+
+        foreach (Room room in mapData[floor])
+        {
+            if (room.nextRooms.Count > 0)
+                room.roomType = Room.Type.TREASURE;
+        }
     }
 
     public void SetRoomRandomly(Room roomToSet)
@@ -275,7 +273,7 @@ public class MapGenerator : MonoBehaviour
             campfireBelow4 = isCampfire && roomToSet.row < 3;
             consecutiveCampfire = isCampfire && hasCampfireParent;
             consecutiveShop = isShop && hasShopParent;
-            campfireOn13 = isCampfire && roomToSet.row == 12;
+            campfireOn13 = isCampfire && roomToSet.row == ActiveFloors - 3;
         }
         roomToSet.roomType = typeCandidate;
     }

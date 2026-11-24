@@ -25,11 +25,11 @@ public class Map : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        mainCamera = FindObjectOfType<Camera>();
-        cameraEdgeY = MapGenerator.Y_DIST * (MapGenerator.FLOORS - 1);
-        GenerateNewMap();
-        UnlockFloor(0);
-
+       mainCamera = FindObjectOfType<Camera>();
+       GenerateNewMap();
+       cameraEdgeY = MapGenerator.Y_DIST * (mapData.Count - 1);
+       UnlockFloor(0);
+        
     }
 
     public void FindCamera()
@@ -49,14 +49,14 @@ public class Map : MonoBehaviour
 
         mainCamera.transform.Translate(Vector3.up * Input.GetAxis("Mouse ScrollWheel") * SCROLL_SPEED);
         var clampedYPos = Mathf.Clamp(mainCamera.transform.position.y, -cameraEdgeY, 0);
-        Vector3 newPos = new Vector3(mainCamera.transform.position.x, clampedYPos, mainCamera.transform.position.z);
+        Vector3 newPos = new Vector3(mainCamera.transform.position.x, clampedYPos,mainCamera.transform.position.z);
         mainCamera.transform.position = newPos;
-        if (Input.GetKeyDown(KeyCode.Space))
+        if(Input.GetKeyDown(KeyCode.Space))
         {
             GenerateNewMap();
             UnlockFloor(0);
         }
-
+        
     }
 
     public void GenerateNewMap()
@@ -80,7 +80,7 @@ public class Map : MonoBehaviour
         }
         //Boss Room has no next room but we do need to spawn it
         int middle = (int)Mathf.Floor(MapGenerator.MAP_WIDTH * 0.5f);
-        SpawnRoom(mapData[MapGenerator.FLOORS - 1][middle]);
+        SpawnRoom(mapData[mapData.Count - 1][middle]);
         int mapWidthPixels = (int)MapGenerator.X_DIST * (MapGenerator.MAP_WIDTH - 1);
         Vector2 centerPosition = mainCamera.ScreenToWorldPoint(new Vector2(Screen.width / 2f, Screen.height / 2f));
         float newPositionX = centerPosition.x - (mapWidthPixels / 2f);
@@ -121,14 +121,20 @@ public class Map : MonoBehaviour
     }
     public void ShowMap()
     {
-        SceneManager.LoadScene("Map", LoadSceneMode.Additive);
+        SceneManager.LoadScene("Map",LoadSceneMode.Additive);
         mainCamera.enabled = true;
     }
     public void HideMap()
     {
         gameObject.SetActive(false);
-        SceneManager.UnloadSceneAsync("Map");
-        mainCamera.enabled = false;
+
+        bool mapIsActiveScene = SceneManager.GetActiveScene().name == "Map";
+        if (mainCamera != null && !mapIsActiveScene)
+            mainCamera.enabled = false;
+
+        Scene mapScene = SceneManager.GetSceneByName("Map");
+        if (mapScene.IsValid() && mapScene.isLoaded && SceneManager.sceneCount > 1 && SceneManager.GetActiveScene() != mapScene)
+            SceneManager.UnloadSceneAsync(mapScene);
     }
     public void SpawnRoom(Room room)
     {
@@ -152,7 +158,7 @@ public class Map : MonoBehaviour
         }
         foreach (Room next in roomToConnect.nextRooms)
         {
-
+            
             LineRenderer newMapLine = Instantiate(MapLine);
             newMapLine.SetPosition(0, roomToConnect.position);
             newMapLine.SetPosition(1, next.position);
@@ -163,19 +169,23 @@ public class Map : MonoBehaviour
     {
         foreach (MapRoom roommap in GetChildren(rooms))
         {
-            if (roommap.room.row == roomSelected.row)
-            {
-                roommap.available = false;
-            }
+            roommap.available = false;
         }
+
         lastRoom = roomSelected;
-        floorsClimbed += 1;
+        floorsClimbed = roomSelected.row + 1;
+
+        foreach (MapRoom roommap in GetChildren(rooms))
+        {
+            if (roomSelected.nextRooms.Contains(roommap.room))
+                roommap.SetAvailable(true);
+        }
     }
 
     public List<MapRoom> GetChildren(GameObject parent)
     {
         List<MapRoom> children = new List<MapRoom>();
-        foreach (Transform childTransform in parent.transform)
+        foreach(Transform childTransform in parent.transform)
         {
             children.Add(childTransform.gameObject.GetComponent<MapRoom>());
         }

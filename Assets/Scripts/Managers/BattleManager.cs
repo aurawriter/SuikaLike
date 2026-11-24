@@ -126,6 +126,13 @@ public class BattleManager : MonoBehaviour
     {
         playerManager = FindAnyObjectByType<PlayerManager>();
 
+        if (PlayerPrefs.GetInt("finalBossBattle", 0) == 1)
+        {
+            PlayerPrefs.SetInt("finalBossBattle", 0);
+            PlayerPrefs.Save();
+            StartCoroutine(ConfigureFinalBoss());
+        }
+
         GameObject mapManager = GameObject.FindWithTag("MapManager");
 
         if (mapManager != null)
@@ -153,6 +160,30 @@ public class BattleManager : MonoBehaviour
             playerManager.FindGoldCounter();
             playerManager.FindHealthBar();
             playerManager.FindArmorBar();
+
+            if (deckManager != null && deckManager.hasStartingArmorBuff)
+                playerManager.GainArmor(5);
+        }
+    }
+
+    private IEnumerator ConfigureFinalBoss()
+    {
+        yield return null;
+
+        foreach (Enemy enemy in enemies)
+        {
+            if (enemy == null)
+                continue;
+
+            enemy.enemyHealth *= 2;
+            enemy.currentHealth = enemy.enemyHealth;
+            enemy.startingDamage *= 2;
+
+            if (enemy.healthBar != null)
+            {
+                enemy.healthBar.SetMaxHealth(enemy.enemyHealth);
+                enemy.healthBar.SetHealth(enemy.currentHealth);
+            }
         }
     }
 
@@ -311,7 +342,7 @@ public class BattleManager : MonoBehaviour
         pendingConditions.Clear();
     }
 
-    private void ApplyDamage(PendingDamage damage, Enemy[] targets, bool critical)
+    private void ApplyDamage(PendingDamage damage,Enemy[] targets,bool critical)
     {
         List<Enemy> activeTargets = GetActiveTargets(targets);
 
@@ -326,7 +357,7 @@ public class BattleManager : MonoBehaviour
 
             int amount = GetDamageAmount(damage, target, critical);
 
-            ApplyAttachedConditions(damage.conditions, target);
+            ApplyAttachedConditions(damage.conditions,target);
 
             target.TakeDamage(amount, critical);
             return;
@@ -338,7 +369,7 @@ public class BattleManager : MonoBehaviour
             {
                 int amount = GetDamageAmount(damage, target, critical);
 
-                ApplyAttachedConditions(damage.conditions, target);
+                ApplyAttachedConditions(damage.conditions,target);
                 target.TakeDamage(amount, critical);
             }
 
@@ -360,32 +391,34 @@ public class BattleManager : MonoBehaviour
         {
             int amount = damagePerTarget + (i < remainder ? 1 : 0);
 
-            ApplyAttachedConditions(damage.conditions, activeTargets[i]);
+            ApplyAttachedConditions(damage.conditions,activeTargets[i]);
             activeTargets[i].TakeDamage(amount, critical);
         }
     }
 
-    private int GetDamageAmount(PendingDamage damage, Enemy target, bool critical)
+    private int GetDamageAmount(PendingDamage damage,Enemy target,bool critical)
     {
         int baseDamage = critical ? damage.criticalDamage : damage.normalDamage;
+        DeckManager deckManager = GameManager.Instance != null ? GameManager.Instance.DeckManager : null;
+        int treasureDamageBonus = deckManager != null && deckManager.hasSpellDamageBuff ? 1 : 0;
 
         if (!damage.usesTargetScaling)
         {
-            return baseDamage;
+            return baseDamage + treasureDamageBonus;
         }
 
         float scaling = critical ? damage.criticalScaling : damage.normalScaling;
 
-        int conditionAmount = GetEnemyConditionCount(target, damage.targetCondition);
+        int conditionAmount = GetEnemyConditionCount(target,damage.targetCondition);
 
         int scaledDamage = Mathf.RoundToInt((baseDamage + conditionAmount * scaling) * damage.level);
 
         int flowBonus = GetPlayerConditionCount(Conditions.Flow);
 
-        return scaledDamage + flowBonus;
+        return scaledDamage + flowBonus + treasureDamageBonus;
     }
 
-    private void ApplyAttachedConditions(List<Conditions> conditions, Enemy target)
+    private void ApplyAttachedConditions(List<Conditions> conditions,Enemy target)
     {
         if (conditions == null)
         {
@@ -394,17 +427,17 @@ public class BattleManager : MonoBehaviour
 
         foreach (Conditions condition in conditions)
         {
-            ConditionHandler.AddCondition(condition, null, target);
+            ConditionHandler.AddCondition(condition,null,target);
         }
     }
 
-    private void ApplyPendingConditions(PendingCondition pending, Enemy[] targets)
+    private void ApplyPendingConditions(PendingCondition pending,Enemy[] targets)
     {
         if (pending.target == ConditionTarget.Self)
         {
             foreach (ConditionApplication application in pending.conditions)
             {
-                ApplyConditionToPlayer(application, pending.level);
+                ApplyConditionToPlayer(application,pending.level);
             }
             return;
         }
@@ -420,7 +453,7 @@ public class BattleManager : MonoBehaviour
         {
             foreach (ConditionApplication application in pending.conditions)
             {
-                ApplyConditionToEnemy(application, pending.level, activeTargets[0]);
+                ApplyConditionToEnemy(application,pending.level,activeTargets[0]);
             }
             return;
         }
@@ -429,26 +462,26 @@ public class BattleManager : MonoBehaviour
         {
             foreach (ConditionApplication application in pending.conditions)
             {
-                ApplyConditionToEnemy(application, pending.level, enemy);
+                ApplyConditionToEnemy(application,pending.level,enemy);
             }
         }
     }
 
-    private void ApplyConditionToPlayer(ConditionApplication application, int level)
+    private void ApplyConditionToPlayer(ConditionApplication application,int level)
     {
         int amount = application.GetAmount(level);
         for (int i = 0; i < amount; i++)
         {
-            ConditionHandler.AddCondition(application.condition, playerManager, null);
+            ConditionHandler.AddCondition(application.condition,playerManager,null);
         }
     }
 
-    private void ApplyConditionToEnemy(ConditionApplication application, int level, Enemy enemy)
+    private void ApplyConditionToEnemy(ConditionApplication application,int level,Enemy enemy)
     {
         int amount = application.GetAmount(level);
         for (int i = 0; i < amount; i++)
         {
-            ConditionHandler.AddCondition(application.condition, null, enemy);
+            ConditionHandler.AddCondition(application.condition,null,enemy);
         }
     }
 
@@ -472,14 +505,11 @@ public class BattleManager : MonoBehaviour
         return activeTargets;
     }
 
-    private int GetEnemyConditionCount(
-        Enemy target,
-        Conditions condition)
+    private int GetEnemyConditionCount(Enemy target,Conditions condition)
     {
         int count = 0;
 
-        foreach (Conditions targetCondition
-                 in target.conditions)
+        foreach (Conditions targetCondition in target.conditions)
         {
             if (targetCondition == condition)
             {
@@ -492,8 +522,7 @@ public class BattleManager : MonoBehaviour
 
     private int GetPlayerConditionCount(Conditions condition)
     {
-        if (playerManager == null ||
-            playerManager.conditions == null)
+        if (playerManager == null || playerManager.conditions == null)
         {
             return 0;
         }
@@ -541,6 +570,10 @@ public class BattleManager : MonoBehaviour
                 totalGoldReward += enemy.goldReward;
             }
         }
+
+        DeckManager deckManager = GameManager.Instance != null ? GameManager.Instance.DeckManager : null;
+        if (deckManager != null && deckManager.hasBattleGoldBuff)
+            totalGoldReward += 10;
         goldRewardText.text = totalGoldReward + " Gold";
     }
 

@@ -16,7 +16,7 @@ public class RewardManager : MonoBehaviour
     public List<Card> RelevantRewardPool;
     //New eligible spell of types not necessarily present in the player's deck
     public List<Card> IrrelevantRewardPool;
-
+    
 
     [Header("Shared UI")]
     [SerializeField] private GameObject rewardChoicePrefab;
@@ -91,6 +91,14 @@ public class RewardManager : MonoBehaviour
         {
             playerManager = FindObjectOfType<PlayerManager>();
         }
+
+        if (playerManager != null)
+        {
+            playerManager.FindHealthBar();
+            playerManager.FindArmorBar();
+            playerManager.FindGoldCounter();
+        }
+
         if (deckManager == null)
         {
             Debug.LogError("RewardManager: DeckManager not found in the scene.");
@@ -197,7 +205,7 @@ public class RewardManager : MonoBehaviour
         }
     }
 
-    private void AddRandomCardFromPool(List<Card> pool, HashSet<Card> alreadyChosen)
+    private void AddRandomCardFromPool(List <Card> pool, HashSet<Card> alreadyChosen)
     {
         List<Card> availableCards = pool
             .Where(card => !alreadyChosen.Contains(card))
@@ -235,7 +243,7 @@ public class RewardManager : MonoBehaviour
             else
                 parent = rewardContainer;
             if (parent == null)
-            {
+            { 
                 Debug.LogError("RewardManager: Parent container is null for reward display.");
                 continue;
             }
@@ -253,7 +261,7 @@ public class RewardManager : MonoBehaviour
     {
         if (!shopMode)
             return rewardContainer;
-        return index < 3 ? shopRow1Container : shopRow2Container;
+        return index <3 ? shopRow1Container : shopRow2Container;
     }
     private void ClearShopRows()
     {
@@ -365,7 +373,7 @@ public class RewardManager : MonoBehaviour
 
     public void BeginRemovalSelection()
     {
-
+        
         if (!shopMode || removalPanel == null || removalContainer == null)
             return;
         if (playerManager.currentGold < GetRemovalCost())
@@ -406,7 +414,7 @@ public class RewardManager : MonoBehaviour
         Debug.Log($"Removed {removedCard.cardName} from the deck for {cost} gold.");
         CancelRemovalSelection();
 
-        if (removeCardPriceText != null)
+        if(removeCardPriceText != null)
             removeCardPriceText.text = GetRemovalCost() + " Gold";
     }
 
@@ -414,8 +422,8 @@ public class RewardManager : MonoBehaviour
     {
         if (removalPanel != null)
             SetShopVisible(true);
-        removalPanel.SetActive(false);
-        ClearContainer(removalContainer);
+            removalPanel.SetActive(false);
+        ClearContainer(removalContainer); 
     }
     private void SetShopVisible(bool visible)
     {

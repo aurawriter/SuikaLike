@@ -2452,8 +2452,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 223.20215, y: 288}
-  m_SizeDelta: {x: 1339.5957, y: 285.5916}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1342.4309, y: 285.5916}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!225 &1756710047
 CanvasGroup:
@@ -2726,6 +2726,8 @@ MonoBehaviour:
   goldRewardText: {fileID: 1206289316}
   isCrit: 0
   merges: 0
+  overchargeTriggered: 0
+  overchargeStartTime: -1
   turnStatusText: {fileID: 1756710048}
 --- !u!4 &1845727332
 Transform:
