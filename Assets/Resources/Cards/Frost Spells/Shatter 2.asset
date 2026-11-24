@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Shatter 2
   m_EditorClassIdentifier: Assembly-CSharp::MergeMage.Card
   spellPrefab: {fileID: 2985603598368906665, guid: de0435e01c1073140aa3790b9f256204, type: 3}
-  cardName: 
+  cardName: Shatter
   cardType: 02000000
   rarity: 1
   level: 3

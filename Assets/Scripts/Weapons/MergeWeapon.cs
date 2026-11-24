@@ -13,7 +13,7 @@ public class MergeWeapon : MonoBehaviour
     public int level;
    // public List<Color> colors;
 
-    protected bool hasMerged = false;
+    public bool hasMerged = false;
     public float requiredTime = 5f;
     private float timeInTrigger = 0f;
 
@@ -41,16 +41,35 @@ public class MergeWeapon : MonoBehaviour
     }
     private void OnTriggerStay2D(Collider2D other)
     {
+        if (hasMerged)
+            return;
         if (other.gameObject.tag == "OverchargeLine")
         {
             timeInTrigger += Time.deltaTime;
             if (timeInTrigger >= requiredTime)
             {
-                GameObject[] allSpells = GameObject.FindGameObjectsWithTag("Spell");
+                GameObject[] allSpells =
+                    GameObject.FindGameObjectsWithTag("Spell");
+
                 foreach (GameObject spell in allSpells)
                 {
+                    MergeWeapon weapon =
+                        spell.GetComponent<MergeWeapon>();
 
-                    player.TakeDamage(spell.GetComponent<MergeWeapon>().level);
+                    if (weapon != null)
+                        weapon.hasMerged = true;
+                }
+
+                if (player != null)
+                    player.TakeDamage(
+                        System.Array.ConvertAll(
+                            allSpells,
+                            spell => spell.GetComponent<MergeWeapon>()
+                        ).Length
+                    );
+
+                foreach (GameObject spell in allSpells)
+                {
                     Destroy(spell);
                 }
             }
@@ -58,31 +77,39 @@ public class MergeWeapon : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.tag == "Box" || other.gameObject.tag == "Grid")
+        if (other == null)
+            return;
+
+        if (other.CompareTag("Box") || other.CompareTag("Grid"))
+            return;
+
+        if (!other.TryGetComponent<MergeWeapon>(out MergeWeapon otherObject))
         {
             return;
         }
-        if (hasMerged || other.gameObject.GetComponent<MergeWeapon>().hasMerged)
-        {
+
+        if (hasMerged || otherObject.hasMerged)
             return;
-        }
-        MergeWeapon otherObject = other.gameObject.GetComponent<MergeWeapon>();
-        if (otherObject && Utility.checkTypes<CardType>(otherObject.weaponType, weaponType) && otherObject.level == level)
+
+        if (Utility.checkTypes<CardType>(otherObject.weaponType,weaponType) &&
+            otherObject.level == level)
         {
-                print("Same object and level");
-                if (level == 11)
-                {
-                    Destroy(gameObject);
-                    Destroy(other.gameObject);
-                }
-                Merge(otherObject);
-                PlayAudio();
+            Debug.Log("Same object and level");
+            if (level == 11)
+            {
+                Destroy(gameObject);
+                Destroy(other.gameObject);
+            }
+
+            // Keep this here so level 11 still awards the merge score/effect.
+            Merge(otherObject);
+            PlayAudio();
         }
     }
 
-    
 
-   public virtual void Merge(MergeWeapon otherObject)
+
+    public virtual void Merge(MergeWeapon otherObject)
     {
         hasMerged = true;
 
@@ -115,9 +142,12 @@ public class MergeWeapon : MonoBehaviour
     }
     private void PlayAudio()
     {
-        audioSource.PlayOneShot(audioClip);
+        if (audioSource != null && audioClip != null)
+        {
+            audioSource.PlayOneShot(audioClip);
+        }
     }
-   protected void ExecuteCardEffects()
+    protected void ExecuteCardEffects()
     {
         if (cardData == null)
         {

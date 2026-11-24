@@ -45,7 +45,7 @@ public class HandManager : MonoBehaviour
         newCard.GetComponent<CardDisplay>().cardData = cardData;
         newCard.GetComponent<CardDisplay>().UpdateCardDisplay();
 
-        newCard.SetActive(!tutorialLocked);
+        newCard.SetActive(!tutorialLocked && !locked);
 
 
         UpdateHandVisuals();
@@ -125,6 +125,11 @@ public class HandManager : MonoBehaviour
         }
         ConditionHandler.Burn(battleManager.playerManager);
         battleManager.DoCardEffect(battleManager.enemies);
+        if (battleManager.battleEnded)
+            return;
+
+        if (CheckWin())
+            return;
         foreach (Enemy enemy in battleManager.enemies)
         {
             enemy.AdvanceTurn();

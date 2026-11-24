@@ -62,6 +62,10 @@ public class DrawPileManager : MonoBehaviour
         {
             Debug.Log("Refill from discard");
             RefillDeckFromDiscard();
+            if (drawPile.Count == 0)
+            {
+                return;
+            }
         }
 
         if (currentHandSize < maxHandSize)
@@ -77,9 +81,17 @@ public class DrawPileManager : MonoBehaviour
 
     public void DrawCardButton(HandManager handManager)
     {
+        if (handManager == null || handManager.locked)
+        {
+            return;
+        }
         if (drawPile.Count == 0)
         {
             RefillDeckFromDiscard();
+            if (drawPile.Count == 0)
+            {
+                return;
+            }
         }
 
         if (currentHandSize < maxHandSize)

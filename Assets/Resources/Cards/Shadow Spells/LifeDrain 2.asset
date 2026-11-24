@@ -16,7 +16,7 @@ MonoBehaviour:
   cardName: Life Drain
   cardType: 04000000
   rarity: 0
-  level: 1
+  level: 3
   effect: Steal life from enemies
   isRewardCard: 1
   effects:

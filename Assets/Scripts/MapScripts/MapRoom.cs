@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+
 public class MapRoom : MonoBehaviour
 {
     public List<Sprite> icons = new List<Sprite>();
@@ -58,14 +59,24 @@ public class MapRoom : MonoBehaviour
     public void OnInputEvent()
     {
         Debug.Log("Received Click on Maproom");
-        if(!available)
-        {
+
+        if (!available)
             return;
-        }
-        Debug.Log("It's available, play the animation");
+
+        available = false;
         room.selected = true;
+
+        StartCoroutine(PlaySelectionAnimation());
+    }
+    private IEnumerator PlaySelectionAnimation()
+    {
+        Debug.Log("It's available, play the animation");
+
         animationPlayer.SetTrigger("Selected");
-        GameObject.FindWithTag("map").SetActive(false);
+
+        // Adjust this to match the animation length.
+        yield return new WaitForSeconds(3f);
+
         OnMapRoomSelected();
     }
 

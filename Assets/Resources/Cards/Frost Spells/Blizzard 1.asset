@@ -16,7 +16,7 @@ MonoBehaviour:
   cardName: Blizzard
   cardType: 02000000
   rarity: 0
-  level: 1
+  level: 2
   effect: 'Freeze all enemies.
 
 '
@@ -39,6 +39,7 @@ MonoBehaviour:
       type: {class: DealDamageEffect, ns: MergeMage, asm: Assembly-CSharp}
       data:
         valueSource: 0
+        targetCondition: 0
         normalDamage: 1
         criticalDamage: 1
         normalScaling: 0

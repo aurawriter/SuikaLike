@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2220530aa330604d9a2a348d73790fb, type: 3}
   m_Name: Sunburst 1
   m_EditorClassIdentifier: Assembly-CSharp::MergeMage.DamageCard
-  spellPrefab: {fileID: 2985603598368906665, guid: 15a49e6c8081b5640952ac755cc98a90, type: 3}
+  spellPrefab: {fileID: 2985603598368906665, guid: 72379b5557fd5f34b86368717ec010e8, type: 3}
   cardName: Sunburst
   cardType: 08000000
   rarity: 0
@@ -28,6 +28,7 @@ MonoBehaviour:
       type: {class: DealDamageEffect, ns: MergeMage, asm: Assembly-CSharp}
       data:
         valueSource: 0
+        targetCondition: 0
         normalDamage: 9
         criticalDamage: 3
         normalScaling: 0

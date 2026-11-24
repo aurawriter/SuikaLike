@@ -29,14 +29,35 @@ public class PlayerManager : MonoBehaviour
         currentHealth = playerHealth;
         currentArmor = playerArmor;
         currentGold = startingGold;
-        healthbar = GameObject.FindWithTag("PlayerHealthBar").GetComponent<HealthBar>();
-        armorbar = GameObject.FindWithTag("PlayerArmorBar").GetComponent<HealthBar>();
-        healthbar.SetMaxHealth(playerHealth);
-        armorbar.SetMaxHealth(maxArmor);
-        
 
-        goldCounter = GameObject.FindWithTag("GoldCounter").GetComponent<TextMeshProUGUI>();
-        goldCounter.text = currentGold.ToString();
+        GameObject healthObject =
+            GameObject.FindWithTag("PlayerHealthBar");
+
+        if (healthObject != null)
+        {
+            healthbar = healthObject.GetComponent<HealthBar>();
+            healthbar.SetMaxHealth(playerHealth);
+        }
+
+        GameObject armorObject =
+            GameObject.FindWithTag("PlayerArmorBar");
+
+        if (armorObject != null)
+        {
+            armorbar = armorObject.GetComponent<HealthBar>();
+            armorbar.SetMaxHealth(maxArmor);
+        }
+
+        GameObject goldObject =
+            GameObject.FindWithTag("GoldCounter");
+
+        if (goldObject != null)
+        {
+            goldCounter =
+                goldObject.GetComponent<TextMeshProUGUI>();
+
+            goldCounter.text = currentGold.ToString();
+        }
     }
 
     public void FindGoldCounter()
@@ -78,7 +99,12 @@ public class PlayerManager : MonoBehaviour
         healthbar.SetHealth(currentHealth);
         if (currentHealth <= 0)
         {
-            FindObjectOfType<BattleManager>().Lose();
+            BattleManager battleManager = FindObjectOfType<BattleManager>();
+
+            if (battleManager != null)
+            {
+                battleManager.Lose();
+            }
             GameObject.FindWithTag("Hand").SetActive(false);
         }
     }

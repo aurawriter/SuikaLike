@@ -61,6 +61,8 @@ public class BattleManager : MonoBehaviour
 
     private readonly List<PendingCondition> pendingConditions = new List<PendingCondition>();
 
+    public bool battleEnded { get; private set; }
+
     private void Awake()
     {
         playerManager = FindAnyObjectByType<PlayerManager>();
@@ -284,22 +286,45 @@ public class BattleManager : MonoBehaviour
             return;
         }
 
-        int totalDamage = 0;
+        int totalDamage;
 
-        foreach (Enemy target in activeTargets)
+        if (damage.usesTargetScaling)
         {
-            totalDamage += GetDamageAmount(damage, target, critical);
+            totalDamage = 0;
+
+            foreach (Enemy target in activeTargets)
+            {
+                totalDamage += GetDamageAmount(
+                    damage,
+                    target,
+                    critical
+                );
+            }
+        }
+        else
+        {
+            // Fixed damage is the total pool, not damage per enemy.
+            totalDamage = GetDamageAmount(
+                damage,
+                activeTargets[0],
+                critical
+            );
         }
 
         int damagePerTarget = totalDamage / activeTargets.Count;
-
         int remainder = totalDamage % activeTargets.Count;
 
         for (int i = 0; i < activeTargets.Count; i++)
         {
-            int amount = damagePerTarget + (i < remainder ? 1 : 0);
+            int amount =
+                damagePerTarget +
+                (i < remainder ? 1 : 0);
 
-            ApplyAttachedConditions(damage.conditions,activeTargets[i]);
+            ApplyAttachedConditions(
+                damage.conditions,
+                activeTargets[i]
+            );
+
             activeTargets[i].TakeDamage(amount, critical);
         }
     }
@@ -451,14 +476,31 @@ public class BattleManager : MonoBehaviour
 
     public void Lose()
     {
+        if (battleEnded)
+            return;
+
+        battleEnded = true;
         loseScreen.SetActive(true);
     }
 
     public void Win()
     {
+        if (battleEnded)
+            return;
+
+        battleEnded = true;
         CalculateGoldReward();
         winScreen.SetActive(true);
-        FindAnyObjectByType<HandManager>().locked = true;
+
+        HandManager hand = FindAnyObjectByType<HandManager>();
+
+        if (hand != null)
+            hand.locked = true;
+
+        GameObject handObject = GameObject.FindWithTag("Hand");
+
+        if (handObject != null)
+            handObject.SetActive(false);
     }
 
     public void CalculateGoldReward()
