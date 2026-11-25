@@ -10105,7 +10105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c75074fba7da2cb4bb07dce1fd6690aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MergeWeapon
-  cardData: {fileID: 11400000, guid: 36a797c094be0454cb341779b0b00b06, type: 2}
+  cardData: {fileID: 11400000, guid: 0cf4521a5e35aba488663e5510362368, type: 2}
   weaponType: 00000000
   level: 1
   requiredTime: 5

@@ -376,11 +376,21 @@ public class BattleManager : MonoBehaviour
             return;
         }
 
-        int totalDamage = 0;
+        int totalDamage;
 
-        foreach (Enemy target in activeTargets)
+        if (damage.usesTargetScaling)
         {
-            totalDamage += GetDamageAmount(damage, target, critical);
+            totalDamage = 0;
+
+            foreach (Enemy target in activeTargets)
+            {
+                totalDamage += GetDamageAmount(damage, target, critical);
+            }
+        }
+        else
+        {
+            // Fixed damage is one shared pool. Do not calculate it once per target.
+            totalDamage = GetDamageAmount(damage, activeTargets[0], critical);
         }
 
         int damagePerTarget = totalDamage / activeTargets.Count;
@@ -505,11 +515,14 @@ public class BattleManager : MonoBehaviour
         return activeTargets;
     }
 
-    private int GetEnemyConditionCount(Enemy target,Conditions condition)
+    private int GetEnemyConditionCount(
+        Enemy target,
+        Conditions condition)
     {
         int count = 0;
 
-        foreach (Conditions targetCondition in target.conditions)
+        foreach (Conditions targetCondition
+                 in target.conditions)
         {
             if (targetCondition == condition)
             {
@@ -522,7 +535,8 @@ public class BattleManager : MonoBehaviour
 
     private int GetPlayerConditionCount(Conditions condition)
     {
-        if (playerManager == null || playerManager.conditions == null)
+        if (playerManager == null ||
+            playerManager.conditions == null)
         {
             return 0;
         }

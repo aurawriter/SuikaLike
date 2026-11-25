@@ -31,7 +31,7 @@ public class MergeWeapon : MonoBehaviour
 
     private void Awake()
     {
-        gameObject.transform.localScale = new Vector3(.5f * level, .5f * level, .5f * level);
+        gameObject.transform.localScale = new Vector3(.33f * level, .33f * level, .33f * level);
         audioSource = GameObject.FindWithTag("AudioManager").GetComponent<AudioSource>();
         enemy = FindAnyObjectByType<Enemy>();
         player = FindAnyObjectByType<PlayerManager>();
@@ -55,7 +55,7 @@ public class MergeWeapon : MonoBehaviour
                 continue;
 
             if (player != null)
-                player.TakeDamage(spellWeapon.level);
+                player.TakeDamage(spellWeapon.level/2);
 
             Destroy(spell);
         }
@@ -120,7 +120,7 @@ public class MergeWeapon : MonoBehaviour
         newWeapon.created = true;
 
         Vector3 finalScale =
-            new Vector3(newLevel * 0.5f, newLevel * 0.5f, newLevel * 0.5f);
+            new Vector3(newLevel * 0.33f, newLevel * 0.33f, newLevel * 0.33f);
 
         // Give every merge an immediate visual payoff without requiring a
         // new art asset.

@@ -16,15 +16,15 @@ MonoBehaviour:
   cardName: Arcane Bolt
   cardType: 00000000
   rarity: 0
-  level: 2
+  level: 3
   effect: Deals basic damage.
   isRewardCard: 1
   effects:
-  - rid: 2192804825907593269
+  - rid: 2192804825907593270
   references:
     version: 2
     RefIds:
-    - rid: 2192804825907593269
+    - rid: 2192804825907593270
       type: {class: DealDamageEffect, ns: MergeMage, asm: Assembly-CSharp}
       data:
         valueSource: 0

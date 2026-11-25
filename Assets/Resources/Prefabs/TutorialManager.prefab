@@ -197,6 +197,7 @@ MonoBehaviour:
   mapTutorial: {fileID: 3829985990779489602}
   combatTutorial: {fileID: 7940446765202266485}
   combatTutorialText: {fileID: 2905330321722911651}
+  combatTutorialDone: 0
   combatTutorialStep: 1
 --- !u!1 &3829985990779489602
 GameObject:
@@ -627,22 +628,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'This is the map!
-
-    Purple dust is a combat encounter
-
-    Gold coin
-    is a shop (unimplemented)
-
-    Campfire is a campfire (half implemented)
-
-    Diamond
-    is a treasure (unimplemented)
-
-    Globe at the end is the boss (unimplemented)
-
-    Just
-    click whatever you want to do!'
+  m_text: "This is the map!\nPurple dust is a combat encounter\nGold coin is a shop\nCampfire
+    is a campfire\nDiamond is a treasure \nGlobe at the end is the boss \nJust click
+    whatever you want to do!"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

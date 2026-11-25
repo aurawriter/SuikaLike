@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16979d6cfa1eed340bff5d3e3553fcf7, type: 3}
+  m_Name: Tidecaller
+  m_EditorClassIdentifier: Assembly-CSharp::MergeMage.Deck
+  deckName: Tidecaller
+  cards:
+  - {fileID: 11400000, guid: d627fdbe8d1bc084a86b4f3b41ff3ef1, type: 2}
+  - {fileID: 11400000, guid: d627fdbe8d1bc084a86b4f3b41ff3ef1, type: 2}
+  - {fileID: 11400000, guid: fd21693c6409f2c4f957f0424c4b6214, type: 2}
+  - {fileID: 11400000, guid: fd21693c6409f2c4f957f0424c4b6214, type: 2}
+  - {fileID: 11400000, guid: 0cf4521a5e35aba488663e5510362368, type: 2}
+  - {fileID: 11400000, guid: 10a255e10244db648b9da12109a4daff, type: 2}
+  - {fileID: 11400000, guid: b3fad9b38e25522439b15d93d1289c8b, type: 2}
+  - {fileID: 11400000, guid: b3fad9b38e25522439b15d93d1289c8b, type: 2}
+  - {fileID: 11400000, guid: 50b125995160f5d448594c8e4c598189, type: 2}
+  - {fileID: 11400000, guid: 385531bc31860c744baa512253e72b54, type: 2}
+  deckDescription: Build up Flow to deal damage!
+  starterTypes: 

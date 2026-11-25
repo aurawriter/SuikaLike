@@ -18,11 +18,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 783659d6907026340a515150df3f6564, type: 2}
   - {fileID: 11400000, guid: 887454d21c2959c45948506bf1a72087, type: 2}
   - {fileID: 11400000, guid: 887454d21c2959c45948506bf1a72087, type: 2}
-  - {fileID: 11400000, guid: 2305d7bba20d43145b7457e7de72f1a3, type: 2}
-  - {fileID: 11400000, guid: 2305d7bba20d43145b7457e7de72f1a3, type: 2}
-  - {fileID: 11400000, guid: 0f51f2cbcd40df64c800eb0f38082523, type: 2}
+  - {fileID: 11400000, guid: c031e27fc4cfa57449c32f1d87135131, type: 2}
+  - {fileID: 11400000, guid: 147724fbf58ea3249a29f324a5882c8b, type: 2}
   - {fileID: 11400000, guid: 64de64cbfdd323a4f9106f8b7e4d2276, type: 2}
-  - {fileID: 11400000, guid: 0cf4521a5e35aba488663e5510362368, type: 2}
+  - {fileID: 11400000, guid: 64de64cbfdd323a4f9106f8b7e4d2276, type: 2}
+  - {fileID: 11400000, guid: 513192d4cac626c4785201e8516fa88d, type: 2}
+  - {fileID: 11400000, guid: ef483be5525094b4c8e618a2a5d9107f, type: 2}
   deckDescription: A patient defender who builds up armor, before turning their protection
     into devastation.
   starterTypes: 05000000

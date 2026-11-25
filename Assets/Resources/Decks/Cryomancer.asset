@@ -12,18 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16979d6cfa1eed340bff5d3e3553fcf7, type: 3}
   m_Name: Cryomancer
   m_EditorClassIdentifier: 
-  deckName: Cryomancer
+  deckName: Frostweaver
   cards:
-  - {fileID: 11400000, guid: 028c4582559d65f4db124f3d1574af42, type: 2}
-  - {fileID: 11400000, guid: 028c4582559d65f4db124f3d1574af42, type: 2}
-  - {fileID: 11400000, guid: 8a9945d9c5846784480e305afcdd12f0, type: 2}
-  - {fileID: 11400000, guid: 8a9945d9c5846784480e305afcdd12f0, type: 2}
-  - {fileID: 11400000, guid: 5fadbb340d260ba448dce5a6e0da7551, type: 2}
-  - {fileID: 11400000, guid: 5fadbb340d260ba448dce5a6e0da7551, type: 2}
-  - {fileID: 11400000, guid: 7f6a7c29309f512448a74956250bd1c9, type: 2}
-  - {fileID: 11400000, guid: 7f6a7c29309f512448a74956250bd1c9, type: 2}
+  - {fileID: 11400000, guid: d8b18e4433737d345885d065ace54d17, type: 2}
+  - {fileID: 11400000, guid: d8b18e4433737d345885d065ace54d17, type: 2}
+  - {fileID: 11400000, guid: 54848bf9baa57d8409b17cc6f6edbe1a, type: 2}
+  - {fileID: 11400000, guid: 4eead027135f3de4885752dc6ecc05fe, type: 2}
   - {fileID: 11400000, guid: 0cf4521a5e35aba488663e5510362368, type: 2}
   - {fileID: 11400000, guid: 64de64cbfdd323a4f9106f8b7e4d2276, type: 2}
+  - {fileID: 11400000, guid: 2c976da0c3a7c0845b70e599e7b99ab3, type: 2}
+  - {fileID: 11400000, guid: dd1209a4437bc8d48908b3a5b6cddd23, type: 2}
+  - {fileID: 11400000, guid: 337e1b6b85a0f9c41aa0eaeb0ad50110, type: 2}
+  - {fileID: 11400000, guid: 8d19ab8788d32e8448210db6077d3e6c, type: 2}
   deckDescription: Chilly controller who freezes enemies in place and creates safe
     opportunities to attack,
   starterTypes: 02000000
