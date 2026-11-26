@@ -36,6 +36,7 @@ namespace MergeMage
         private int actionTurnsTaken;
 
         public PlayerManager player;
+        private BattleManager battleManager;
         public GameObject winScreen;
 
         public GameObject attack;
@@ -53,6 +54,14 @@ namespace MergeMage
         public GameObject specialActionPrefab;
         public GameObject junkObjectSpawner;
 
+        [Header("Feedback")]
+        [SerializeField] private float attackPulseAmount = 1.12f;
+        [SerializeField] private float attackPulseDuration = 0.16f;
+        [SerializeField] private float damageFlashDuration = 0.12f;
+        [SerializeField] private int attackFlashCount = 2;
+        [SerializeField] private float attackFlashDuration = 0.08f;
+        private Coroutine spriteFlashCoroutine;
+
         [Header("Rewards")]
         public int minGoldReward;
         public int maxGoldReward;
@@ -64,24 +73,32 @@ namespace MergeMage
         void Start()
         {
             goldReward = Random.Range(minGoldReward, maxGoldReward);
-            player = FindObjectOfType<PlayerManager>();
+            player = FindAnyObjectByType<PlayerManager>();
+            battleManager = FindAnyObjectByType<BattleManager>();
+            if (conditions == null)
+                conditions = new List<Conditions>();
             currentHealth = enemyHealth;
-            healthBar.SetMaxHealth(enemyHealth);
+            if (healthBar != null)
+            {
+                healthBar.SetMaxHealth(enemyHealth);
+                healthBar.SetHealth(currentHealth);
+            }
             if (enemyAction == EnemyAction.JunkObject)
             {
                 junkObjectSpawner = GameObject.FindWithTag("JunkObjectSpawner");
             }
+
         }
 
         // Update is called once per frame
         void Update()
         {
-            attackCounter.text = (attackTurn - turnsTaken).ToString();
-            damageCounter.text = startingDamage.ToString();
+            if (attackCounter != null)
+                attackCounter.text = Mathf.Max(0, attackTurn - turnsTaken).ToString();
+            if (damageCounter != null)
+                damageCounter.text = startingDamage.ToString();
             if (actionCounter != null)
-            {
-                actionCounter.text = (actionTurn - actionTurnsTaken).ToString();
-            }
+                actionCounter.text = Mathf.Max(0, actionTurn - actionTurnsTaken).ToString();
         }
 
         public void TakeDamage(int damage, bool crit)
@@ -89,9 +106,15 @@ namespace MergeMage
             if (damage > 0)
             {
                 ShowDamage(damage.ToString(), crit);
+                FlashDamage();
             }
             currentHealth -= damage;
-            healthBar.SetHealth(currentHealth);
+            if (healthBar != null)
+            {
+                healthBar.SetHealth(currentHealth);
+                if (damage > 0)
+                    healthBar.FlashDamage();
+            }
             if (currentHealth <= 0 && !isDead)
             {
                 isDead = true;
@@ -141,7 +164,10 @@ namespace MergeMage
             if (turnsTaken >= attackTurn && !isDead)
             {
                 turnsTaken = 0;
-                player.TakeDamage(Mathf.Max(0, startingDamage - shockAmount));
+                StartCoroutine(PlayAttackFlash());
+                StartCoroutine(PlayAttackPulse());
+                if (player != null)
+                    player.TakeDamage(Mathf.Max(0, startingDamage - shockAmount));
                 startingDamage++;
                 ConditionHandler.Burn(this);
             }
@@ -185,6 +211,33 @@ namespace MergeMage
             SpecialActionCheck();
         }
 
+        private IEnumerator PlayAttackPulse()
+        {
+            Vector3 finalScale = transform.localScale;
+            Vector3 enlargedScale = finalScale * attackPulseAmount;
+            float halfDuration = Mathf.Max(0.01f, attackPulseDuration * 0.5f);
+            float elapsed = 0f;
+
+            while (elapsed < halfDuration)
+            {
+                elapsed += Time.deltaTime;
+                float progress = Mathf.Clamp01(elapsed / halfDuration);
+                transform.localScale = Vector3.Lerp(finalScale, enlargedScale, progress);
+                yield return null;
+            }
+
+            elapsed = 0f;
+            while (elapsed < halfDuration)
+            {
+                elapsed += Time.deltaTime;
+                float progress = Mathf.Clamp01(elapsed / halfDuration);
+                transform.localScale = Vector3.Lerp(enlargedScale, finalScale, progress);
+                yield return null;
+            }
+
+            transform.localScale = finalScale;
+        }
+
         void ShowDamage(string text, bool crit)
         {
             if (floatingTextPrefab)
@@ -193,10 +246,47 @@ namespace MergeMage
                 prefab.GetComponentInChildren<TextMesh>().text = text;
                 if (crit)
                 {
-                    prefab.GetComponentInChildren<TextMesh>().color = new Color(255, 107, 0);
+                    prefab.GetComponentInChildren<TextMesh>().color = new Color32(255, 107, 0, 255);
                     prefab.GetComponentInChildren<TextMesh>().text = text + "!";
                 }
             }
+        }
+
+        private void FlashDamage()
+        {
+            if (spriteFlashCoroutine != null)
+                StopCoroutine(spriteFlashCoroutine);
+
+            spriteFlashCoroutine = StartCoroutine(FlashSprite(Color.white, 1, damageFlashDuration));
+        }
+
+        private IEnumerator PlayAttackFlash()
+        {
+            if (spriteFlashCoroutine != null)
+                StopCoroutine(spriteFlashCoroutine);
+
+            spriteFlashCoroutine = StartCoroutine(FlashSprite(Color.white, attackFlashCount, attackFlashDuration));
+            yield return spriteFlashCoroutine;
+        }
+
+        private IEnumerator FlashSprite(Color flashColor, int flashes, float duration)
+        {
+            if (enemySprite == null)
+                yield break;
+
+            Color originalColor = enemySprite.color;
+            int safeFlashCount = Mathf.Max(1, flashes);
+
+            for (int i = 0; i < safeFlashCount; i++)
+            {
+                enemySprite.color = flashColor;
+                yield return new WaitForSecondsRealtime(duration);
+                enemySprite.color = originalColor;
+                yield return new WaitForSecondsRealtime(duration);
+            }
+
+            enemySprite.color = originalColor;
+            spriteFlashCoroutine = null;
         }
 
         void SpecialAction(string action)

@@ -16,7 +16,7 @@ public class MapGenerator : MonoBehaviour
     const float SHOP_ROOM_WEIGHT = 2.5f;
     const float CAMPFIRE_ROOM_WEIGHT = 4.0f;
 
-    public Dictionary<Room.Type, double> randomRoomTypeWeights = new Dictionary<Room.Type, double>()
+    [System.NonSerialized] public Dictionary<Room.Type, double> randomRoomTypeWeights = new Dictionary<Room.Type, double>()
     {
         {Room.Type.MONSTER, 0.0},
         {Room.Type.CAMPFIRE, 0.0},
@@ -24,7 +24,7 @@ public class MapGenerator : MonoBehaviour
     };
 
     public double totalWeight = 0;
-    public List<List<Room>> mapData;
+    [System.NonSerialized] public List<List<Room>> mapData;
     public int ActiveFloors => playtesterMode ? Mathf.Max(3, playtesterFloors) : FLOORS;
 
     // Start is called before the first frame update

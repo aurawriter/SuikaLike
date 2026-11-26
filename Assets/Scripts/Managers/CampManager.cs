@@ -37,11 +37,15 @@ public class CampManager : MonoBehaviour
         }
 
         PlayerManager player = FindAnyObjectByType<PlayerManager>();
+        if (player == null)
+            return;
+
         player.FindHealthBar();
-        FindAnyObjectByType<PlayerManager>().FindGoldCounter();
+        player.FindGoldCounter();
         healthRestored = (int)Mathf.Floor(player.playerHealth * .2f);
         Debug.Log("HP:" + healthRestored);
-        healthText.text = "Restore " + healthRestored + " HP";
+        if (healthText != null)
+            healthText.text = "Restore " + healthRestored + " HP";
     }
 
     public void Rest()

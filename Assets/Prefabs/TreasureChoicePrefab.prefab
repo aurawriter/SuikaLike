@@ -1143,7 +1143,7 @@ GameObject:
   - component: {fileID: 2074430991636011523}
   - component: {fileID: 6254107598992779834}
   - component: {fileID: 3324632368772264486}
-  - component: {fileID: 5177193270048417291}
+  - component: {fileID: 1637813011841128805}
   m_Layer: 0
   m_Name: TreasureChoicePrefab
   m_TagString: Untagged
@@ -1235,7 +1235,7 @@ MonoBehaviour:
   m_FlexibleWidth: 0
   m_FlexibleHeight: 0
   m_LayoutPriority: 1
---- !u!114 &5177193270048417291
+--- !u!114 &1637813011841128805
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1244,7 +1244,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3711147820323040733}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 303887b08c23c9849b9d826e14c4e75d, type: 3}
+  m_Script: {fileID: 11500000, guid: 8ac8a21a7ba13354eb60066653d1a055, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TreasureCard
   titleText: {fileID: 4933417740066083644}

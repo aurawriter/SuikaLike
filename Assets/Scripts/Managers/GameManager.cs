@@ -42,8 +42,14 @@ public class GameManager : MonoBehaviour
 
     private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (MapManager != null && scene.name != "Map")
-            MapManager.gameObject.SetActive(false);
+        if (MapManager == null)
+            return;
+
+        bool isMapScene = scene.name == "Map";
+        MapManager.gameObject.SetActive(isMapScene);
+
+        if (isMapScene)
+            MapManager.FindCamera();
     }
 
     public void ResetRun()

@@ -53,7 +53,7 @@ public class TutorialManager : MonoBehaviour
                 }
             }
             Debug.Log(drawButton);
-            HandManager handManager = FindObjectOfType<HandManager>();
+            HandManager handManager = FindAnyObjectByType<HandManager>();
             if (handManager != null)
             {
                 handManager.LockHandNoAuto();
@@ -79,7 +79,7 @@ public class TutorialManager : MonoBehaviour
 
         if(combatTutorialStep ==1 )
         {
-        HandManager handManager = FindObjectOfType<HandManager>();
+        HandManager handManager = FindAnyObjectByType<HandManager>();
         if (handManager != null)
             handManager.UnlockHandTutorial();
 

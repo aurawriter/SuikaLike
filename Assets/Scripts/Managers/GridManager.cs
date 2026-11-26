@@ -9,7 +9,7 @@ public class GridManager : MonoBehaviour
     public int height = 1;
     public GameObject gridCellPrefab;
     public List<GameObject> gridObjects = new List<GameObject>();
-    public GameObject[,] gridCells;
+    [System.NonSerialized] public GameObject[,] gridCells;
         
     void Start()
     {

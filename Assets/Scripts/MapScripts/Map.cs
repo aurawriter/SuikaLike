@@ -16,16 +16,16 @@ public class Map : MonoBehaviour
 
     public Camera mainCamera;
 
-    public List<List<Room>> mapData;
+    [System.NonSerialized] public List<List<Room>> mapData;
     public int floorsClimbed;
-    public Room lastRoom;
+    [System.NonSerialized] public Room lastRoom;
     public float cameraEdgeY;
 
     public string environment;
     // Start is called before the first frame update
     void Start()
     {
-       mainCamera = FindObjectOfType<Camera>();
+       mainCamera = FindAnyObjectByType<Camera>();
        GenerateNewMap();
        cameraEdgeY = MapGenerator.Y_DIST * (mapData.Count - 1);
        UnlockFloor(0);
@@ -34,14 +34,14 @@ public class Map : MonoBehaviour
 
     public void FindCamera()
     {
-        mainCamera = FindObjectOfType<Camera>();
+        mainCamera = FindAnyObjectByType<Camera>();
     }
     // Update is called once per frame
     void Update()
     {
         if (mainCamera == null)
         {
-            mainCamera = FindObjectOfType<Camera>();
+            mainCamera = FindAnyObjectByType<Camera>();
 
             if (mainCamera == null)
                 return;

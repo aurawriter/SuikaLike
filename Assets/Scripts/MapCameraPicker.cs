@@ -8,10 +8,10 @@ public class MapCameraPicker : MonoBehaviour
     // Start is called before the first frame update
     void Awake()
     {
-        MapManager = GameObject.FindObjectOfType<Map>(true);
+        MapManager = GameObject.FindAnyObjectByType<Map>(FindObjectsInactive.Include);
         MapManager.gameObject.SetActive(true);
         MapManager.FindCamera();
         MapManager.UnlockNextRooms();
-        GameObject.FindObjectOfType<InputHandler>(true).FindCamera();
+        GameObject.FindAnyObjectByType<InputHandler>(FindObjectsInactive.Include).FindCamera();
     }
 }

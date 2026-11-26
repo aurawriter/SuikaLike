@@ -28,6 +28,8 @@ public class PlayerManager : MonoBehaviour
     {
         currentHealth = playerHealth;
         currentArmor = playerArmor;
+        if (conditions == null)
+            conditions = new List<Conditions>();
         currentGold = startingGold;
         FindHealthBar();
         FindArmorBar();
@@ -73,6 +75,10 @@ public class PlayerManager : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        if (damage <= 0)
+            return;
+
+        int armorDamage = Mathf.Min(currentArmor, damage);
         if(currentArmor>0)
         {
             int newArmor = currentArmor - damage;
@@ -86,21 +92,35 @@ public class PlayerManager : MonoBehaviour
                 currentArmor = newArmor;
                 damage = 0;
             }
-            armorbar.SetHealth(currentArmor);
+            if (armorbar != null)
+            {
+                armorbar.SetHealth(currentArmor);
+                if (armorDamage > 0)
+                    armorbar.FlashDamage();
+            }
         }
         currentHealth -= damage;
-        healthbar.SetHealth(currentHealth);
+        if (healthbar != null)
+        {
+            healthbar.SetHealth(currentHealth);
+            if (damage > 0)
+                healthbar.FlashDamage();
+        }
         if (currentHealth <= 0)
         {
-            FindObjectOfType<BattleManager>().Lose();
-            GameObject.FindWithTag("Hand").SetActive(false);
+            BattleManager battleManager = FindAnyObjectByType<BattleManager>();
+            battleManager?.Lose();
+            GameObject hand = GameObject.FindWithTag("Hand");
+            if (hand != null)
+                hand.SetActive(false);
         }
     }
 
     public void HealHealth(int healing)
     {
-        currentHealth += healing;
-        healthbar.SetHealth(currentHealth);
+        currentHealth = Mathf.Min(playerHealth, currentHealth + healing);
+        if (healthbar != null)
+            healthbar.SetHealth(currentHealth);
     }
 
     public void GainArmor(int armor)
@@ -110,7 +130,8 @@ public class PlayerManager : MonoBehaviour
         {
             currentArmor = maxArmor;
         }
-        armorbar.SetHealth(currentArmor);
+        if (armorbar != null)
+            armorbar.SetHealth(currentArmor);
 
     }
 

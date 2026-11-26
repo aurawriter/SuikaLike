@@ -8,6 +8,7 @@ public class CardMovement : MonoBehaviour, IDragHandler, IPointerDownHandler, IP
     private Canvas canvas;
     private RectTransform canvasRectTransform;
     private Vector3 originalScale;
+    private Vector3 restingScale;
     private int currentState = 0;
     private Quaternion originalRotation;
     private Vector3 originalPosition;
@@ -29,8 +30,6 @@ public class CardMovement : MonoBehaviour, IDragHandler, IPointerDownHandler, IP
     [SerializeField] private float playPositionXMultiplier = 1f;
     [SerializeField] private bool needUpdatePlayPosition = false;
 
-    public Vector3 OriginalScale => originalScale;
-
     void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
@@ -41,12 +40,13 @@ public class CardMovement : MonoBehaviour, IDragHandler, IPointerDownHandler, IP
             canvasRectTransform = canvas.GetComponent<RectTransform>();
         }
         originalScale = rectTransform.localScale;
+        restingScale = originalScale;
         originalPosition = rectTransform.localPosition;
         originalRotation = rectTransform.localRotation;
 
         UpdateCardPlayPosition();
         UpdatePlayPosition();
-        gridManager = FindObjectOfType<GridManager>();
+        gridManager = FindAnyObjectByType<GridManager>();
     }
 
     void Update()
@@ -85,14 +85,24 @@ public class CardMovement : MonoBehaviour, IDragHandler, IPointerDownHandler, IP
         rectTransform.localScale = originalScale; //Reset scale
         rectTransform.localPosition = originalPosition; //Reset position
         rectTransform.localRotation = originalRotation; //Reset rotation
-        glowEffect.SetActive(false); //Disable glow effect
-        playArrow.SetActive(false); //Disable playArrow
+        if (glowEffect != null)
+            glowEffect.SetActive(false); //Disable glow effect
+        if (playArrow != null)
+            playArrow.SetActive(false); //Disable playArrow
+    }
+
+    public void SetRestingScale(Vector3 scale)
+    {
+        restingScale = scale;
+        if (currentState == 0)
+            originalScale = scale;
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (currentState == 0)
+        if(currentState == 0)
         {
+            originalScale = restingScale;
             originalPosition = rectTransform.localPosition;
             originalRotation = rectTransform.localRotation;
 
@@ -123,7 +133,8 @@ public class CardMovement : MonoBehaviour, IDragHandler, IPointerDownHandler, IP
            if(Input.mousePosition.y > cardPlay.y)
             {
                 currentState = 3;
-                playArrow.SetActive(true);
+                if (playArrow != null)
+                    playArrow.SetActive(true);
                 rectTransform.localPosition = Vector3.Lerp(rectTransform.position, playPosition, lerpFactor);
             }
         }
@@ -131,7 +142,8 @@ public class CardMovement : MonoBehaviour, IDragHandler, IPointerDownHandler, IP
 
     private void HandleHoverState()
     {
-        glowEffect.SetActive(true);
+        if (glowEffect != null)
+            glowEffect.SetActive(true);
         rectTransform.localScale = originalScale * selectScale;
     }
 
@@ -161,8 +173,8 @@ public class CardMovement : MonoBehaviour, IDragHandler, IPointerDownHandler, IP
                 {
                     DrawPileManager drawPileManager = FindAnyObjectByType<DrawPileManager>();
                     HandManager handManager = FindAnyObjectByType<HandManager>();
-                    DiscardManager discardManager = FindObjectOfType<DiscardManager>();
-                    BattleManager battleManager = FindObjectOfType<BattleManager>();
+                    DiscardManager discardManager = FindAnyObjectByType<DiscardManager>();
+                    BattleManager battleManager = FindAnyObjectByType<BattleManager>();
                     discardManager.AddToDiscard(GetComponent<CardDisplay>().cardData);
                     handManager.cardsInHand.Remove(gameObject);
                     foreach (GameObject card in handManager.cardsInHand)
@@ -189,7 +201,8 @@ public class CardMovement : MonoBehaviour, IDragHandler, IPointerDownHandler, IP
         if (Input.mousePosition.y < cardPlay.y)
         {
             currentState = 2;
-            playArrow.SetActive(false);
+                if (playArrow != null)
+                    playArrow.SetActive(false);
         }
     }
 

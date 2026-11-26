@@ -9,7 +9,7 @@ public class MapRoom : MonoBehaviour
 
 
     public bool available = false;
-    public Room room;
+    [System.NonSerialized] public Room room;
     public Animator animationPlayer;
     public SpriteRenderer sprite2D;
     public SpriteRenderer selectCircle;
@@ -29,11 +29,11 @@ public class MapRoom : MonoBehaviour
         available = newValue;
 
         Debug.Log("availablity is now" + available);
-        if (available)
+        if (available && animationPlayer != null)
         {
             animationPlayer.SetTrigger("Highlighted");
         }
-        else if (room.selected)
+        else if (room != null && room.selected && animationPlayer != null)
         {
             animationPlayer.SetTrigger("Reset");
         }
@@ -43,14 +43,18 @@ public class MapRoom : MonoBehaviour
     {
         room = newData;
         gameObject.transform.position = room.position;
-        sprite2D.sprite = icons[(int)room.roomType];
-        if(sprite2D.sprite ==null)
+        if (sprite2D != null && icons != null && (int)room.roomType < icons.Count)
+            sprite2D.sprite = icons[(int)room.roomType];
+        if (sprite2D != null && sprite2D.sprite == null && background != null)
         {
             background.gameObject.SetActive(false);
         }
     }
     public void ShowSelected()
     {
+        if (selectCircle == null)
+            return;
+
         Color newColor = selectCircle.color;
         newColor.a = 1f;
         selectCircle.color = newColor;
@@ -67,9 +71,13 @@ public class MapRoom : MonoBehaviour
         selectionInProgress = true;
         available = false;
         Debug.Log("It's available, play the animation");
+        if (room == null)
+            return;
+
         room.selected = true;
         ShowSelected();
-        animationPlayer.SetTrigger("Selected");
+        if (animationPlayer != null)
+            animationPlayer.SetTrigger("Selected");
         StartCoroutine(PlaySelectionAnimation());
     }
 
@@ -78,9 +86,10 @@ public class MapRoom : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         OnMapRoomSelected();
     }
+
     public void OnMapRoomSelected()
     {
-        Map mapManager = FindObjectOfType<Map>(true);
+        Map mapManager = FindAnyObjectByType<Map>(FindObjectsInactive.Include);
         if (mapManager != null)
         {
             mapManager.OnMapRoomSelected(room);

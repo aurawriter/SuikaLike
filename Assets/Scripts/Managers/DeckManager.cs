@@ -38,17 +38,17 @@ public class DeckManager : MonoBehaviour
     {
         if (drawPileManager == null)
         {
-            drawPileManager = FindObjectOfType<DrawPileManager>();
+            drawPileManager = FindAnyObjectByType<DrawPileManager>();
         }
         if (handManager == null)
         {
-            handManager = FindObjectOfType<HandManager>();
+            handManager = FindAnyObjectByType<HandManager>();
         }
     }
     public void FindCardManagers()
     {
-        handManager = FindObjectOfType<HandManager>();
-        drawPileManager = FindObjectOfType<DrawPileManager>();
+        handManager = FindAnyObjectByType<HandManager>();
+        drawPileManager = FindAnyObjectByType<DrawPileManager>();
     }
     void Update()
     {

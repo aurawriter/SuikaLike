@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[System.Serializable]
 public class Room
 {
     public enum Type { NOT_ASSIGNED, MONSTER, TREASURE, CAMPFIRE, SHOP, BOSS };

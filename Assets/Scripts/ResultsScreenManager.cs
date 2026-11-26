@@ -12,8 +12,8 @@ public class ResultsScreenManager : MonoBehaviour
 
     public void GoldRewardButton()
     {
-        PlayerManager playerManager = FindObjectOfType<PlayerManager>();
-        BattleManager battleManager = FindObjectOfType<BattleManager>();
+        PlayerManager playerManager = FindAnyObjectByType<PlayerManager>();
+        BattleManager battleManager = FindAnyObjectByType<BattleManager>();
         playerManager.AddGold(battleManager.totalGoldReward);
         goldReward = battleManager.totalGoldReward;
         goldRewardButton.SetActive(false);
@@ -26,7 +26,7 @@ public class ResultsScreenManager : MonoBehaviour
     public void QuitButton()
     {
         SceneManager.LoadScene(0);
-        Destroy(FindObjectOfType<GameManager>().gameObject);
+        Destroy(FindAnyObjectByType<GameManager>().gameObject);
     }
     public void SpellsButton()
     {

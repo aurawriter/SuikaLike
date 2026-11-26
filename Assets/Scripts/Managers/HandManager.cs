@@ -47,21 +47,51 @@ public class HandManager : MonoBehaviour
         newCard.GetComponent<CardDisplay>().UpdateCardDisplay();
 
         newCard.SetActive(!tutorialLocked && !locked);
-        UpdateHandVisuals();
-        if (newCard.activeSelf)
-        {
-            Vector3 targetScale = newCard.transform.localScale;
-            newCard.transform.localScale = Vector3.zero;
 
-            StartCoroutine(AnimateCardIntoHand(newCard, targetScale)
+        // Animate cards into the hand instead of having them appear instantly.
+        Vector3 targetScale = newCard.transform.localScale;
+        CardMovement cardMovement = newCard.GetComponent<CardMovement>();
+        if (cardMovement != null)
+            cardMovement.SetRestingScale(targetScale);
+        newCard.transform.localScale = Vector3.zero;
+        StartCoroutine(AnimateCardIntoHand(newCard, targetScale));
+
+
+        UpdateHandVisuals();
+    }
+
+    private IEnumerator AnimateCardIntoHand(
+        GameObject card,
+        Vector3 targetScale)
+    {
+        const float animationDuration = 0.18f;
+        float elapsed = 0f;
+
+        while (elapsed < animationDuration)
+        {
+            if (card == null)
+                yield break;
+
+            elapsed += Time.deltaTime;
+            float progress = Mathf.Clamp01(elapsed / animationDuration);
+            float easedProgress = Mathf.SmoothStep(0f, 1f, progress);
+
+            card.transform.localScale = Vector3.Lerp(
+                Vector3.zero,
+                targetScale,
+                easedProgress
             );
+
+            yield return null;
         }
 
+        if (card != null)
+            card.transform.localScale = targetScale;
     }
 
     void Update()
     {
-       //UpdateHandVisuals();
+        //UpdateHandVisuals();
     }
 
     public void BattleSetup(int setMaxHandSize)
@@ -75,7 +105,7 @@ public class HandManager : MonoBehaviour
     {
         int cardCount = cardsInHand.Count;
 
-        if(cardCount == 1)
+        if (cardCount == 1)
         {
 
             cardsInHand[0].transform.localRotation = Quaternion.Euler(0f, 0f, 0f);
@@ -86,34 +116,44 @@ public class HandManager : MonoBehaviour
 
         for (int i = 0; i < cardCount; i++)
         {
-            float rotationAngle = fanSpread * (i - (cardCount - 1) / 2f);
-
+            float rotationAngle = (fanSpread * (i - (cardCount - 1) / 2f));
             cardsInHand[i].transform.localRotation = Quaternion.Euler(0f, 0f, rotationAngle);
-
-            float horizontalOffset = cardSpacing * (i - (cardCount - 1) / 2f);
-
-            float normalizedPosition = 2f * i / (cardCount - 1) - 1f;
-
+            float horizontalOffset = (cardSpacing * (i - (cardCount - 1) / 2f));
+            float normalizedPosition = (2f * i / (cardCount - 1) - 1f); //Normalize card position between -1 and 1
             float verticalOffset = verticalSpacing * (1 - normalizedPosition * normalizedPosition);
 
-            cardsInHand[i].transform.localPosition = new Vector3(horizontalOffset,verticalOffset,0f);
+            //set card positions
+            cardsInHand[i].transform.localPosition = new Vector3(horizontalOffset, verticalOffset, 0f);
         }
     }
 
     public void LockHand()
     {
+        if (locked)
+            return;
+
         locked = true;
-        for(int i = 0;i< cardsInHand.Count; i++)
+        for (int i = 0; i < cardsInHand.Count; i++)
         {
             cardsInHand[i].SetActive(false);
         }
         StartCoroutine("CardCooldown");
     }
-    
+
+    public void LockHandAfterDraw()
+    {
+        if (locked)
+            return;
+
+        locked = true;
+        for (int i = 0; i < cardsInHand.Count; i++)
+            cardsInHand[i].SetActive(false);
+    }
+
     public void LockHandNoAuto()
     {
         tutorialLocked = true;
-        for(int i = 0;i< cardsInHand.Count; i++)
+        for (int i = 0; i < cardsInHand.Count; i++)
         {
             cardsInHand[i].SetActive(false);
         }
@@ -121,73 +161,96 @@ public class HandManager : MonoBehaviour
     public void UnlockHandTutorial()
     {
         tutorialLocked = false;
-        StartCoroutine(RevealHandWithAnimation());
+        for (int i = 0; i < cardsInHand.Count; i++)
+        {
+            GameObject card = cardsInHand[i];
+            card.GetComponent<CardDisplay>().UpdateCardDisplay();
+            card.SetActive(true);
+            Vector3 targetScale = card.transform.localScale;
+            CardMovement cardMovement = card.GetComponent<CardMovement>();
+            if (cardMovement != null)
+                cardMovement.SetRestingScale(targetScale);
+            card.transform.localScale = Vector3.zero;
+            StartCoroutine(AnimateCardIntoHand(card, targetScale));
+        }
+        battleManager.ShowTurnStatus("Your Turn", Color.white, 0.8f);
+        UpdateHandVisuals();
     }
 
     public void UnlockHand()
     {
-        if (turnResolutionInProgress)
-            return;
-
-        if (FindObjectOfType<TutorialManager>().combatTutorialStep == 2)
-        {
-            FindObjectOfType<TutorialManager>().NextCombatTutorialStep();
-        }
-
-        ConditionHandler.Burn(battleManager.playerManager);
-        battleManager.DoCardEffect(battleManager.enemies);
-
-        if (battleManager.battleEnded)
-            return;
-
-        if (CheckWin())
-            return;
-
         BeginEnemyTurn();
+    }
+
+    public void BeginEnemyTurn()
+    {
+        if (turnResolutionInProgress || battleManager == null || battleManager.battleEnded)
+            return;
+
+        StartCoroutine(ResolveEnemyTurns());
+    }
+
+    private IEnumerator ResolveEnemyTurns()
+    {
+        turnResolutionInProgress = true;
+
+        TutorialManager tutorialManager = FindAnyObjectByType<TutorialManager>();
+        if (tutorialManager != null && tutorialManager.combatTutorialStep == 2)
+        {
+            tutorialManager.NextCombatTutorialStep();
+        }
+        ConditionHandler.Burn(battleManager.playerManager);
+        if (battleManager.battleEnded)
+        {
+            turnResolutionInProgress = false;
+            yield break;
+        }
+        battleManager.DoCardEffect(battleManager.enemies);
+        battleManager.ShowTurnStatus("Enemy Turn", Color.white, 0.65f);
+        yield return new WaitForSeconds(0.1f);
+        for (int i = 0; i < battleManager.enemies.Length; i++)
+        {
+            Enemy enemy = battleManager.enemies[i];
+            if (enemy != null && !enemy.isDead)
+            {
+                enemy.AdvanceTurn();
+                yield return new WaitForSeconds(0.3f);
+            }
+        }
+        battleManager.ClearTemporaryArmor();
+        bool won = CheckWin();
+
+        if (!won && !battleManager.battleEnded)
+            yield return StartCoroutine(UnlockWhenJunkSpawningIsComplete());
+
+        turnResolutionInProgress = false;
     }
 
     private IEnumerator UnlockWhenJunkSpawningIsComplete()
     {
-        JunkSpawner junkSpawner = FindObjectOfType<JunkSpawner>();
-
+        JunkSpawner junkSpawner = FindAnyObjectByType<JunkSpawner>();
         while (junkSpawner != null && junkSpawner.HasPendingSpawns)
         {
             yield return null;
         }
 
-        for (int i = 0; i < cardsInHand.Count; i++)
-        {
-            GameObject card = cardsInHand[i];
+        if (battleManager.battleEnded)
+            yield break;
 
-            card.GetComponent<CardDisplay>().UpdateCardDisplay();
-
-            card.SetActive(true);
-        }
-
-        // Reapply the fan positions after activating the cards.
-        UpdateHandVisuals();
+        battleManager.ShowTurnStatus("Your Turn", Color.white, 0.8f);
 
         for (int i = 0; i < cardsInHand.Count; i++)
         {
-            GameObject card = cardsInHand[i];
-
-            Vector3 targetScale =card.GetComponent<CardMovement>().OriginalScale;
-
-            card.transform.localScale = Vector3.zero;
-
-            StartCoroutine(AnimateCardIntoHand(card, targetScale));
+            cardsInHand[i].GetComponent<CardDisplay>().UpdateCardDisplay();
+            cardsInHand[i].SetActive(true);
         }
-
-        // Reapply positions once more after the animation starts.
-        UpdateHandVisuals();
-
         locked = false;
     }
 
     public IEnumerator CardCooldown()
     {
         yield return new WaitForSeconds(3);
-        UnlockHand();
+        BeginEnemyTurn();
     }
 
     public void ResetCooldown()
@@ -207,112 +270,5 @@ public class HandManager : MonoBehaviour
         battleManager.Win();
         return true;
     }
-    private IEnumerator AnimateCardIntoHand(GameObject card,Vector3 targetScale)
-    {
-        const float animationDuration = 0.18f;
-        float elapsed = 0f;
 
-        while (elapsed < animationDuration)
-        {
-            if (card == null)
-                yield break;
-
-            elapsed += Time.deltaTime;
-
-            float progress = Mathf.Clamp01(elapsed / animationDuration);
-
-            float easedProgress = Mathf.SmoothStep(0f, 1f, progress);
-
-            card.transform.localScale = Vector3.Lerp(Vector3.zero,targetScale,easedProgress);
-
-            yield return null;
-        }
-
-        if (card != null)
-        {
-            card.transform.localScale = targetScale;
-            UpdateHandVisuals();
-        }
-    }
-    private IEnumerator RevealHandWithAnimation()
-    {
-        for (int i = 0; i < cardsInHand.Count; i++)
-        {
-            GameObject card = cardsInHand[i];
-
-            card.GetComponent<CardDisplay>().UpdateCardDisplay();
-            card.SetActive(true);
-        }
-
-        UpdateHandVisuals();
-
-        for (int i = 0; i < cardsInHand.Count; i++)
-        {
-            GameObject card = cardsInHand[i];
-            Vector3 targetScale = card.GetComponent<CardMovement>().OriginalScale;
-
-            card.transform.localScale = Vector3.zero;
-            StartCoroutine(AnimateCardIntoHand(card, targetScale));
-        }
-
-        yield return new WaitForSeconds(0.18f);
-
-        UpdateHandVisuals();
-    }
-    public void LockHandAfterDraw()
-    {
-        locked = true;
-
-        for (int i = 0; i < cardsInHand.Count; i++)
-        {
-            cardsInHand[i].SetActive(false);
-        }
-    }
-    public void BeginEnemyTurn()
-    {
-        battleManager.ShowTurnStatus("ENEMY TURN",new Color(1f, 0.4f, 0.3f),1f);
-        if (turnResolutionInProgress)
-            return;
-
-        turnResolutionInProgress = true;
-        StartCoroutine(ResolveEnemyTurns());
-    }
-
-    private IEnumerator ResolveEnemyTurns()
-    {
-        if (battleManager.battleEnded)
-        {
-            turnResolutionInProgress = false;
-            yield break;
-        }
-
-        for (int i = 0; i < battleManager.enemies.Length; i++)
-        {
-            if (battleManager.battleEnded)
-                break;
-
-            Enemy enemy = battleManager.enemies[i];
-
-            if (enemy != null && !enemy.isDead)
-            {
-                enemy.AdvanceTurn();
-                yield return new WaitForSeconds(0.3f);
-            }
-        }
-
-        if (!battleManager.battleEnded)
-        {
-            battleManager.ClearTemporaryArmor();
-            CheckWin();
-
-            if (!battleManager.battleEnded)
-                yield return StartCoroutine(UnlockWhenJunkSpawningIsComplete());
-        }
-
-        turnResolutionInProgress = false;
-        if (!battleManager.battleEnded)
-        {
-            battleManager.ShowTurnStatus("YOUR TURN",Color.white,1.2f);
-        }
-    }
 }

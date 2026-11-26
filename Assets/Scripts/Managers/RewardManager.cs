@@ -85,11 +85,11 @@ public class RewardManager : MonoBehaviour
         }
         if (deckManager == null)
         {
-            deckManager = FindObjectOfType<DeckManager>();
+            deckManager = FindAnyObjectByType<DeckManager>();
         }
         if (playerManager == null)
         {
-            playerManager = FindObjectOfType<PlayerManager>();
+            playerManager = FindAnyObjectByType<PlayerManager>();
         }
 
         if (playerManager != null)

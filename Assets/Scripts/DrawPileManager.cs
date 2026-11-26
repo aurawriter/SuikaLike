@@ -20,7 +20,7 @@ public class DrawPileManager : MonoBehaviour
 
     void Start()
     {
-        handManager = FindObjectOfType<HandManager>();
+        handManager = FindAnyObjectByType<HandManager>();
     }
 
     
@@ -58,17 +58,19 @@ public class DrawPileManager : MonoBehaviour
     public void DrawCard(HandManager handManager)
     {
         Debug.Log("Trying to draw cards");
+        if (handManager == null)
+            return;
+
         if (drawPile.Count == 0)
         {
             Debug.Log("Refill from discard");
             RefillDeckFromDiscard();
-            if (drawPile.Count == 0)
-            {
-                return;
-            }
         }
 
-        if (currentHandSize < maxHandSize)
+        if (drawPile.Count == 0 || handManager.cardsInHand.Count >= maxHandSize)
+            return;
+
+        if (handManager.cardsInHand.Count < maxHandSize)
         {
             Debug.Log("Current handsize is less than max HandSize");
             Card nextCard = drawPile[currentIndex];
@@ -82,27 +84,27 @@ public class DrawPileManager : MonoBehaviour
     public void DrawCardButton(HandManager handManager)
     {
         if (handManager == null || handManager.locked)
-        {
             return;
-        }
+
+        BattleManager battleManager = FindAnyObjectByType<BattleManager>();
+        if (battleManager != null && battleManager.battleEnded)
+            return;
+
         if (drawPile.Count == 0)
         {
             RefillDeckFromDiscard();
-            if (drawPile.Count == 0)
-            {
-                return;
-            }
         }
 
-        if (currentHandSize < maxHandSize)
+        if (drawPile.Count == 0 || handManager.cardsInHand.Count >= maxHandSize)
+            return;
+
+        if (handManager.cardsInHand.Count < maxHandSize)
         {
             Card nextCard = drawPile[currentIndex];
             handManager.AddCardToHand(nextCard);
             drawPile.RemoveAt(currentIndex);
             UpdateDrawPileCount();
             if (drawPile.Count > 0) currentIndex = (currentIndex + 1) % drawPile.Count;
-            BattleManager battleManager = FindAnyObjectByType<BattleManager>();
-
             handManager.LockHandAfterDraw();
             handManager.BeginEnemyTurn();
         }
@@ -113,7 +115,7 @@ public class DrawPileManager : MonoBehaviour
     {
         if(discardManager == null)
         {
-            discardManager = FindObjectOfType<DiscardManager>();
+            discardManager = FindAnyObjectByType<DiscardManager>();
         }
         if(discardManager != null && discardManager.discardCardsCount > 0)
         {
@@ -126,6 +128,7 @@ public class DrawPileManager : MonoBehaviour
     private void UpdateDrawPileCount()
     {
         Debug.Log("Draw pile count updated!");
-        drawPileCounter.text = drawPile.Count.ToString();
+        if (drawPileCounter != null)
+            drawPileCounter.text = drawPile.Count.ToString();
     }
 }
