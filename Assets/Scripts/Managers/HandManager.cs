@@ -193,12 +193,6 @@ public class HandManager : MonoBehaviour
     private IEnumerator ResolveEnemyTurns()
     {
         turnResolutionInProgress = true;
-
-        TutorialManager tutorialManager = FindAnyObjectByType<TutorialManager>();
-        if (tutorialManager != null && tutorialManager.combatTutorialStep == 2)
-        {
-            tutorialManager.NextCombatTutorialStep();
-        }
         ConditionHandler.Burn(battleManager.playerManager);
         if (battleManager.battleEnded)
         {

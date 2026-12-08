@@ -168,6 +168,10 @@ namespace MergeMage
                 StartCoroutine(PlayAttackPulse());
                 if (player != null)
                     player.TakeDamage(Mathf.Max(0, startingDamage - shockAmount));
+                TutorialManager tutorialManager = FindAnyObjectByType<TutorialManager>();
+
+                if (tutorialManager != null)
+                    tutorialManager.NotifyEnemyAttacked();
                 startingDamage++;
                 ConditionHandler.Burn(this);
             }

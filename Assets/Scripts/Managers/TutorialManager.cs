@@ -1,16 +1,39 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using TMPro;
 
 public class TutorialManager : MonoBehaviour
 {
+    private enum CombatTutorialStep
+    {
+        Health,
+        Card,
+        CardDrop,
+        Merge,
+        Casting,
+        Enemy,
+        Win,
+        Complete
+    }
+
+    [Header("Map Tutorial")]
     [SerializeField] private GameObject mapTutorial;
-    [SerializeField] private GameObject combatTutorial;
-    [SerializeField] private TMP_Text combatTutorialText;
+
+    [Header("Combat Tutorial")]
+    [SerializeField] private GameObject healthPanel;
+    [SerializeField] private GameObject cardPanel;
+    [SerializeField] private GameObject cardDropPanel;
+    [SerializeField] private GameObject mergePanel;
+    [SerializeField] private GameObject castingPanel;
+    [SerializeField] private GameObject enemyPanel;
+    [SerializeField] private GameObject winPanel;
+    
     public bool combatTutorialDone = false;
+    public int combatTutorialStep = 0;
+
+    private CombatTutorialStep currentStep;
     private GameObject drawButton;
-    public int combatTutorialStep = 1;
+
     private void Awake()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
@@ -27,119 +50,194 @@ public class TutorialManager : MonoBehaviour
         {
             if (mapTutorial != null)
                 mapTutorial.SetActive(true);
-            Debug.Log("Map scene loaded. Starting tutorial...");
+             return;
         }
-        else if (scene.name == "ForestMonster")
+
+        if (scene.name != "ForestMonster")
         {
             if (mapTutorial != null)
                 mapTutorial.SetActive(false);
-            if(combatTutorialDone)
-            {
-                return;
-            }
-            if (combatTutorial != null)
-                combatTutorial.SetActive(true);
-            Debug.Log("ForestMonster scene loaded. Starting tutorial...");
-            
-            drawButton = GameObject.FindWithTag("DrawButton");
-            if (drawButton != null)
-            {
-                Button button = drawButton.GetComponent<Button>();
-                if (button != null)
-                {
-                    button.interactable = false;
-                    button.onClick.RemoveListener(NextCombatTutorialStep);
-                    button.onClick.AddListener(NextCombatTutorialStep);
-                }
-            }
-            Debug.Log(drawButton);
-            HandManager handManager = FindAnyObjectByType<HandManager>();
-            if (handManager != null)
-            {
-                handManager.LockHandNoAuto();
-            }
-            else
-            {
-                Debug.LogWarning("HandManager not found in the scene.");
-            }
+            return;
         }
-        else
+
+        if (mapTutorial != null)
+            mapTutorial.SetActive(false);
+
+        if (combatTutorialDone)
         {
-            if (mapTutorial != null)
-                mapTutorial.SetActive(false);
-            if (combatTutorial != null)
-                combatTutorial.SetActive(false);
+            return;
         }
+
+        StartCombatTutorial();
     }
 
-    public void NextCombatTutorialStep()
+    private void StartCombatTutorial()
     {
-        if (combatTutorial == null)
-            return;
+        HideAllCombatPanels();
 
-        if(combatTutorialStep ==1 )
-        {
-        HandManager handManager = FindAnyObjectByType<HandManager>();
-        if (handManager != null)
-            handManager.UnlockHandTutorial();
+        drawButton = GameObject.FindWithTag("DrawButton");
 
         if (drawButton != null)
         {
             Button button = drawButton.GetComponent<Button>();
+
             if (button != null)
-                button.interactable = true;
+                button.interactable = false;
         }
 
-        if (combatTutorialText != null)
-            combatTutorialText.text = 
-        "On your turn, you may either drag a spell card from your hand " + 
-        "to the white square above the Spellframe to drop it there, " + 
-        "or you may click the book icon in the bottom left to draw a new card." + 
-        "Do so now to continue!";
-        }
-        else if(combatTutorialStep == 2)
-        {
-        if (combatTutorialText != null)
-            combatTutorialText.text = 
-            "The counters above the enemies changed!" + 
-            "Whenever you play a card or push the draw button," + 
-            "Your enemies will get closer to their actions - the bottom one is their damage" + 
-            "The one on the top is their special action - in the case of these slimes, its adding slimeballs to your Spellframe" +
-            "The icon on the right above the enemy tells you how much damage they'll do." + 
-            "This increases each time they attack." +
-            "(Click this panel to continue.)";
-        }
-        else if(combatTutorialStep == 3)
-        {
-            if (combatTutorialText != null)
-                combatTutorialText.text =
-            "When two orbs of the same Spell Type and Level touch," +
-            "they will merge into a single orb of the next level and cast the spell!" + 
-            "If you merge multiple times in the same turn, your spells go Critical!" +
-            "Critical spells have increased effects!" + 
-            "(Click this panel to continue.)";
-        }
-        else if(combatTutorialStep == 4)
-        {
-            if (combatTutorialText != null)
-                combatTutorialText.text = 
-            "Be careful! If any orbs reach the red line at the top, you'll Overload!" +
-            "Overloading will delete all your orbs and you'll take damage for each one!" + 
-            "(Click this panel to continue.)";
-        }
-        else if(combatTutorialStep == 5)
-        {
-            if (combatTutorialText != null)
-                combatTutorialText.text = 
-            "That's all for now! Good luck on beating these enemies!" + 
-            "(Click this panel to close the tutorial.)";
-        }
-        else
-        {
-            combatTutorial.SetActive(false);
-            combatTutorialDone = true;
-        }
-        combatTutorialStep++;
+        HandManager handManager = FindAnyObjectByType<HandManager>();
+
+        if (handManager != null)
+            handManager.LockHandNoAuto();
+
+        ShowCombatStep(CombatTutorialStep.Health);
     }
 
+    private void ShowCombatStep(CombatTutorialStep step)
+    {
+        currentStep = step;
+        combatTutorialStep = (int)step;
+
+        HideAllCombatPanels();
+
+        GameObject panel = GetPanelForStep(step);
+
+        if (panel != null)
+            panel.SetActive(true);
+
+        bool requiresClick =
+            step == CombatTutorialStep.Health ||
+            step == CombatTutorialStep.Card ||
+            step == CombatTutorialStep.Merge ||
+            step == CombatTutorialStep.Casting ||
+            step == CombatTutorialStep.Enemy ||
+            step == CombatTutorialStep.Win;
+
+    }
+
+    private GameObject GetPanelForStep(CombatTutorialStep step)
+    {
+        switch (step)
+        {
+            case CombatTutorialStep.Health:
+                return healthPanel;
+
+            case CombatTutorialStep.Card:
+                return cardPanel;
+
+            case CombatTutorialStep.CardDrop:
+                return cardDropPanel;
+
+            case CombatTutorialStep.Merge:
+                return mergePanel;
+
+            case CombatTutorialStep.Casting:
+                return castingPanel;
+
+            case CombatTutorialStep.Enemy:
+                return enemyPanel;
+
+            case CombatTutorialStep.Win:
+                return winPanel;
+
+            default:
+                return null;
+        }
+    }
+
+    private void HideAllCombatPanels()
+    {
+        if (healthPanel != null)
+            healthPanel.SetActive(false);
+
+        if (cardPanel != null)
+            cardPanel.SetActive(false);
+
+        if (cardDropPanel != null)
+            cardDropPanel.SetActive(false);
+
+        if (mergePanel != null)
+            mergePanel.SetActive(false);
+
+        if (castingPanel != null)
+            castingPanel.SetActive(false);
+
+        if (enemyPanel != null)
+            enemyPanel.SetActive(false);
+
+        if (winPanel != null)
+            winPanel.SetActive(false);
+    }
+
+    public void ContinueCombatTutorial()
+    {
+        switch (currentStep)
+        {
+            case CombatTutorialStep.Health:
+                UnlockCardsForTutorial();
+                SetDrawButtonInteractable(true);
+                ShowCombatStep(CombatTutorialStep.Card);
+                break;
+
+            case CombatTutorialStep.Card:
+                ShowCombatStep(CombatTutorialStep.CardDrop);
+                break;
+
+            case CombatTutorialStep.Win:
+                CompleteCombatTutorial();
+                break;
+        }
+    }
+
+    private void UnlockCardsForTutorial()
+    {
+        HandManager handManager = FindAnyObjectByType<HandManager>();
+
+        if (handManager != null)
+            handManager.UnlockHandTutorial();
+    }
+
+    private void CompleteCombatTutorial()
+    {
+        HideAllCombatPanels();
+
+        SetDrawButtonInteractable(true);
+
+        combatTutorialDone = true;
+        currentStep = CombatTutorialStep.Complete;
+        combatTutorialStep = (int)currentStep;
+    }
+    public void NotifyCardDropped()
+    {
+        if (currentStep == CombatTutorialStep.CardDrop)
+            ShowCombatStep(CombatTutorialStep.Merge);
+    }
+
+    public void NotifyMergeOccurred()
+    {
+        if (currentStep == CombatTutorialStep.Merge)
+            ShowCombatStep(CombatTutorialStep.Casting);
+    }
+
+    public void NotifySpellCast()
+    {
+        if (currentStep == CombatTutorialStep.Casting)
+            ShowCombatStep(CombatTutorialStep.Enemy);
+    }
+
+    public void NotifyEnemyAttacked()
+    {
+        if (currentStep == CombatTutorialStep.Enemy)
+            ShowCombatStep(CombatTutorialStep.Win);
+    }
+    private void SetDrawButtonInteractable(bool interactable)
+    {
+        if (drawButton == null)
+            return;
+
+        Button button = drawButton.GetComponent<Button>();
+
+        if (button != null)
+            button.interactable = interactable;
+    }
 }

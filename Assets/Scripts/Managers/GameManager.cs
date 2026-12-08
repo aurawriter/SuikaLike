@@ -11,11 +11,11 @@ public class GameManager : MonoBehaviour
     private int difficulty = 5;*/
 
     public OptionsManager OptionsManager { get; private set; }
-    public AudioManager AudioManager { get; private set; }
     public DeckManager DeckManager { get; private set; }
     public PlayerManager PlayerManager { get; private set; }
     public Map MapManager { get; private set; }
     public TutorialManager TutorialManager { get; private set; }
+    public MusicManager MusicManager { get; private set; }
 
 
     private void Awake()
@@ -76,7 +76,7 @@ public class GameManager : MonoBehaviour
     private void InitializeManagers()
     {
         OptionsManager = GetComponentInChildren<OptionsManager>();
-        AudioManager = GetComponentInChildren<AudioManager>();
+        MusicManager = GetComponentInChildren<MusicManager>();
         DeckManager = GetComponentInChildren<DeckManager>();
         PlayerManager = GetComponentInChildren<PlayerManager>();
         MapManager = GetComponentInChildren<Map>();
@@ -95,17 +95,17 @@ public class GameManager : MonoBehaviour
                 OptionsManager = GetComponentInChildren<OptionsManager>();
             }
         }
-        if (AudioManager == null)
+        if (MusicManager == null)
         {
-            GameObject prefab = Resources.Load<GameObject>("Prefabs/AudioManager");
+            GameObject prefab = Resources.Load<GameObject>("Prefabs/MusicManager");
             if (prefab == null)
             {
-                Debug.Log($"AudioManager prefab not found");
+                Debug.Log($"MusicManager prefab not found");
             }
             else
             {
                 Instantiate(prefab, transform.position, Quaternion.identity, transform);
-                AudioManager = GetComponentInChildren<AudioManager>();
+                MusicManager = GetComponentInChildren<MusicManager>();
             }
         }
         if (DeckManager == null)

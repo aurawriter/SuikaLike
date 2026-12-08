@@ -103,9 +103,16 @@ public class MergeWeapon : MonoBehaviour
 
    public virtual void Merge(MergeWeapon otherObject)
     {
+
         hasMerged = true;
 
         ExecuteCardEffects();
+
+        TutorialManager tutorialManager =
+            FindAnyObjectByType<TutorialManager>();
+
+        if (tutorialManager != null)
+            tutorialManager.NotifySpellCast();
 
         int newLevel = level + 1;
 
@@ -139,7 +146,21 @@ public class MergeWeapon : MonoBehaviour
         Destroy(gameObject);
 
         if (battleMan != null)
+        {
             battleMan.merges++;
+
+            string message = battleMan.merges > 1
+                ? "CRITICAL!"
+                : "SPELL CAST!";
+
+            Color color = battleMan.merges > 1
+                ? new Color(1f, 0.5f, 0.1f)
+                : Color.cyan;
+
+            battleMan.ShowTurnStatus(message, color, 0.6f);
+        }
+        if (tutorialManager != null)
+            tutorialManager.NotifyMergeOccurred();
         handMan?.ResetCooldown();
     }
 

@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class HealthBar : MonoBehaviour
 {
@@ -8,7 +9,9 @@ public class HealthBar : MonoBehaviour
     [SerializeField] private Image fillImage;
     [SerializeField] private Color damageFlashColor = Color.white;
     [SerializeField] private float damageFlashDuration = 0.12f;
-
+    [SerializeField] private bool showHealthText = true;
+    [SerializeField] private TMP_Text healthText;
+    [SerializeField] private string textPrefix = "";
     private Color originalFillColor = Color.white;
     private Coroutine flashCoroutine;
 
@@ -22,6 +25,8 @@ public class HealthBar : MonoBehaviour
 
         if (fillImage != null)
             originalFillColor = fillImage.color;
+        if (healthText != null)
+            healthText.gameObject.SetActive(showHealthText);
     }
 
 
@@ -32,6 +37,8 @@ public class HealthBar : MonoBehaviour
 
         slider.maxValue = maxHealth;
         slider.value = maxHealth;
+
+        UpdateHealthText(maxHealth);
     }
     public void SetHealth(int health)
     {
@@ -39,6 +46,7 @@ public class HealthBar : MonoBehaviour
             return;
 
         slider.value = Mathf.Clamp(health, 0, slider.maxValue);
+        UpdateHealthText(health);
     }
 
     public void FlashDamage()
@@ -61,5 +69,12 @@ public class HealthBar : MonoBehaviour
             fillImage.color = originalFillColor;
 
         flashCoroutine = null;
+    }
+    private void UpdateHealthText(int health)
+    {
+        if (!showHealthText || healthText == null || slider == null)
+            return;
+        int maxHealth = Mathf.RoundToInt(slider.maxValue);
+        healthText.text = $"{textPrefix}{health}/{maxHealth}";
     }
 }

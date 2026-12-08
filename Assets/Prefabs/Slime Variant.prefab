@@ -1099,6 +1099,10 @@ PrefabInstance:
       propertyPath: floatingTextPrefab
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 6532115966728000311, guid: 6723e9862de9e0f4faed2664d95bb5b9, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 7311791140505862605, guid: 6723e9862de9e0f4faed2664d95bb5b9, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -1106,6 +1110,58 @@ PrefabInstance:
     - target: {fileID: 7311791140505862605, guid: 6723e9862de9e0f4faed2664d95bb5b9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7638120008619584856, guid: 6723e9862de9e0f4faed2664d95bb5b9, type: 3}
+      propertyPath: m_text
+      value: 10/10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7638120008619584856, guid: 6723e9862de9e0f4faed2664d95bb5b9, type: 3}
+      propertyPath: m_fontSize
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 7638120008619584856, guid: 6723e9862de9e0f4faed2664d95bb5b9, type: 3}
+      propertyPath: m_margin.w
+      value: 24.321434
+      objectReference: {fileID: 0}
+    - target: {fileID: 7638120008619584856, guid: 6723e9862de9e0f4faed2664d95bb5b9, type: 3}
+      propertyPath: m_margin.x
+      value: 99.98669
+      objectReference: {fileID: 0}
+    - target: {fileID: 7638120008619584856, guid: 6723e9862de9e0f4faed2664d95bb5b9, type: 3}
+      propertyPath: m_margin.y
+      value: 24.27995
+      objectReference: {fileID: 0}
+    - target: {fileID: 7638120008619584856, guid: 6723e9862de9e0f4faed2664d95bb5b9, type: 3}
+      propertyPath: m_margin.z
+      value: 100.42665
+      objectReference: {fileID: 0}
+    - target: {fileID: 7638120008619584856, guid: 6723e9862de9e0f4faed2664d95bb5b9, type: 3}
+      propertyPath: m_fontSizeMax
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7638120008619584856, guid: 6723e9862de9e0f4faed2664d95bb5b9, type: 3}
+      propertyPath: m_fontSizeMin
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 7638120008619584856, guid: 6723e9862de9e0f4faed2664d95bb5b9, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 7638120008619584856, guid: 6723e9862de9e0f4faed2664d95bb5b9, type: 3}
+      propertyPath: m_overflowMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7638120008619584856, guid: 6723e9862de9e0f4faed2664d95bb5b9, type: 3}
+      propertyPath: m_TextWrappingMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7638120008619584856, guid: 6723e9862de9e0f4faed2664d95bb5b9, type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7638120008619584856, guid: 6723e9862de9e0f4faed2664d95bb5b9, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 3318407517230371316, guid: 6723e9862de9e0f4faed2664d95bb5b9, type: 3}
@@ -1169,6 +1225,7 @@ MonoBehaviour:
   currentHealth: 0
   isDead: 0
   floatingTextPrefab: {fileID: 832821663058982326, guid: d22deb191b5590242b1761fbb27d6d79, type: 3}
+  conditions: 
   attackTurn: 3
   startingDamage: 1
   turnsTaken: 0
@@ -1183,6 +1240,11 @@ MonoBehaviour:
   actionTurn: 2
   specialActionPrefab: {fileID: 2985603598368906665, guid: 4d1c3923768dbd84ba7db1dbcb25eaf2, type: 3}
   junkObjectSpawner: {fileID: 0}
+  attackPulseAmount: 1.12
+  attackPulseDuration: 0.16
+  damageFlashDuration: 0.12
+  attackFlashCount: 2
+  attackFlashDuration: 0.08
   minGoldReward: 10
   maxGoldReward: 20
   goldReward: 0

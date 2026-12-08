@@ -171,6 +171,16 @@ public class CardMovement : MonoBehaviour, IDragHandler, IPointerDownHandler, IP
                 Debug.Log($"Target Pos is" + targetPos);
                 if (gridManager.AddObjectToGrid(GetComponent<CardDisplay>().cardData.spellPrefab, targetPos,GetComponent<CardDisplay>().cardData))
                 {
+                    TutorialManager tutorialManager = FindAnyObjectByType<TutorialManager>();
+
+                    if (tutorialManager != null)
+                    {
+                        tutorialManager.NotifyCardDropped();
+                    }
+                    else
+                    {
+                        Debug.LogWarning("CardMovement could not find TutorialManager.");
+                    }
                     DrawPileManager drawPileManager = FindAnyObjectByType<DrawPileManager>();
                     HandManager handManager = FindAnyObjectByType<HandManager>();
                     DiscardManager discardManager = FindAnyObjectByType<DiscardManager>();
