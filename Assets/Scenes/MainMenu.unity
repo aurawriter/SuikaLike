@@ -828,15 +828,13 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 526051784}
-  - {fileID: 1196273845}
+  m_Children: []
   m_Father: {fileID: 1771705550}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -6.283203, y: -73}
-  m_SizeDelta: {x: 295.6784, y: 349.5348}
+  m_AnchoredPosition: {x: 0, y: -75}
+  m_SizeDelta: {x: 600, y: 350}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &449160584
 MonoBehaviour:
@@ -858,7 +856,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 0}
+  m_Texture: {fileID: 2800000, guid: 33cfc25ce40fe45419b1e983cc404d65, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -1007,16 +1005,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 526051783}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 449160583}
+  m_Father: {fileID: 1771705550}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.00036144, y: 102}
+  m_AnchoredPosition: {x: 0, y: -28}
   m_SizeDelta: {x: 246.1703, y: 100.0134}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &526051785
@@ -2031,7 +2029,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Basic Mage!
+  m_Text: 'Versatile spellcaster who can adapt to whatever the battle demands! '
 --- !u!222 &1196273844
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2047,16 +2045,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1196273842}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 449160583}
+  m_Father: {fileID: 1771705550}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.00035763, y: -58.081}
+  m_AnchoredPosition: {x: 0, y: -131.081}
   m_SizeDelta: {x: 295.68, y: 220.15}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1238995954
@@ -2965,6 +2963,8 @@ RectTransform:
   - {fileID: 920331261}
   - {fileID: 1238995955}
   - {fileID: 449160583}
+  - {fileID: 526051784}
+  - {fileID: 1196273845}
   - {fileID: 1630464036}
   m_Father: {fileID: 94727766}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
